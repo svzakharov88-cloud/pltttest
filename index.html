@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLATTÓ Jewellery</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #ffffff;
+      color: #141820;
+    }
+
+    .hero-brand,
+    .page-content,
+    .third-section {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ================= ХЕДЕР ================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 32px;
+      box-sizing: border-box;
+      background: transparent;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .site-header.is-hidden {
+      opacity: 0;
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    .site-header.is-hidden .header-brand,
+    .site-header.is-hidden .nav-links,
+    .site-header.is-hidden .header-search {
+      pointer-events: none;
+    }
+
+    .header-brand {
+      position: absolute;
+      left: 32px;
+      top: 50%;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      pointer-events: auto;
+      transform: translateY(-50%);
+    }
+
+    .mini-logo-img {
+      height: 38px;
+      width: auto;
+      display: block;
+      margin-top: -12px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 64px;
+      pointer-events: auto;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #000000;
+      font-size: 28px;
+      font-weight: 150;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      line-height: 1.5;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.6;
+    }
+
+    /* Выезжающий поиск в правом углу хедера */
+    .header-search {
+      position: absolute;
+      right: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      pointer-events: auto;
+      z-index: 105;
+    }
+
+    .header-search-input {
+      width: 0;
+      opacity: 0;
+      padding: 8px 0;
+      margin-right: 0;
+      border: 1px solid transparent;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #141820;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      pointer-events: none;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.25s ease,
+                  padding 0.35s ease,
+                  margin-right 0.35s ease,
+                  border-color 0.25s ease;
+    }
+
+    .header-search-input::placeholder {
+      color: rgba(20, 24, 32, 0.5);
+    }
+
+    .header-search.is-open .header-search-input {
+      width: 240px;
+      opacity: 1;
+      padding: 8px 16px;
+      margin-right: 8px;
+      border-color: rgba(229, 63, 226, 0.5);
+      box-shadow: 0 8px 24px rgba(20, 28, 45, 0.12);
+      pointer-events: auto;
+    }
+
+    .header-search-btn {
+      background: none;
+      border: none;
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000000;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .header-search-btn:hover {
+      opacity: 0.65;
+      transform: scale(1.1);
+    }
+
+    .header-search-btn svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    /* ================= ПЕРВАЯ СЕКЦИЯ: ПОЛНОЭКРАННЫЙ 3D-БЛОК (HERO) ================= */
+    .hero-brand {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      box-sizing: border-box;
+      padding: 80px 6vw 42px 6vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .back-mainphoto {
+      position: absolute;
+      inset: -25%;
+      width: 150%;
+      height: 150%;
+      background-image: url('back-mainphoto.png');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      z-index: 1;
+      will-change: transform;
+      transition: transform 0.12s ease-out;
+    }
+
+    .hero-brand::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(20, 24, 32, 0.25) 0%,
+        rgba(20, 24, 32, 0) 35%,
+        rgba(20, 24, 32, 0.35) 100%
+      );
+    }
+
+    .front-mainphoto {
+      position: absolute;
+      bottom: -110%;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 332vh;
+      max-height: 2450px;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      object-position: bottom center;
+      z-index: 3;
+      pointer-events: none;
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.45));
+      will-change: transform;
+    }
+
+    .scroll-down-btn {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      background: none;
+      border: none;
+      padding: 10px 16px;
+      cursor: pointer;
+      color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.85;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .scroll-down-btn:hover {
+      opacity: 1;
+      transform: translateX(-50%) translateY(5px);
+    }
+
+    .scroll-down-btn svg {
+      width: 14px;
+      height: 36px;
+      display: block;
+    }
+
+    /* ================= ВТОРАЯ СЕКЦИЯ: КНОПКА + ДВА БЛОКА ФОТО ================= */
+    .page-content {
+      width: 100%;
+      min-height: 100vh;
+      padding: 96px 32px 48px;
+      box-sizing: border-box;
+      background: #9F9D87;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .catalog-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 28px;
+      text-decoration: none;
+      color: #000000;
+      font-size: 28px;
+      font-weight: 200;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      transition: opacity 0.25s ease;
+    }
+
+    .catalog-cta-link:hover {
+      opacity: 0.65;
+    }
+
+    .catalog-cta-arrow {
+      width: 72px;
+      height: 14px;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .catalog-cta-link:hover .catalog-cta-arrow {
+      transform: translateX(10px);
+    }
+
+    .second-section-row {
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      gap: 40px;
+    }
+
+    .peephole-showcase {
+      position: relative;
+      width: 46vw;
+      max-width: 640px;
+      min-width: 320px;
+      height: calc(100vh - 190px);
+      min-height: 480px;
+      overflow: hidden;
+      background: #0e0e10;
+      border: 1px solid #000000;
+      box-sizing: border-box;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .peephole-back,
+    .peephole-back-inv {
+      position: absolute;
+      inset: -20%;
+      width: 140%;
+      height: 140%;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .peephole-back {
+      background-image: url('back-mainphoto.png');
+      z-index: 1;
+    }
+
+    .peephole-back-inv {
+      background-image: url('back-mainphoto-inv.jpg');
+      z-index: 2;
+      opacity: 0;
+    }
+
+    .peephole-front,
+    .peephole-front-inv {
+      position: absolute;
+      bottom: -15%;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 140%;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      object-position: bottom center;
+      pointer-events: none;
+    }
+
+    .peephole-front {
+      z-index: 3;
+      opacity: 1;
+    }
+
+    .peephole-front-inv {
+      z-index: 4;
+      opacity: 0;
+    }
+
+    .peephole-showcase.is-flashing .peephole-front {
+      opacity: 0;
+    }
+
+    .peephole-showcase.is-flashing .peephole-front-inv,
+    .peephole-showcase.is-flashing .peephole-back-inv {
+      opacity: 1;
+    }
+
+    .peephole-hover-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      background-color: #ffffff;
+      z-index: 6;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(1.03);
+    }
+
+    .peephole-showcase:hover .peephole-hover-photo {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Правый слайдер во второй секции */
+    .secondary-carousel-box {
+      position: relative;
+      width: 18.4vw;
+      max-width: 256px;
+      min-width: 144px;
+      height: calc((100vh - 190px) * 0.4);
+      min-height: 192px;
+      overflow: visible;
+      background: #ffffff;
+      border: 1px solid #000000;
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+
+    .secondary-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+
+    .secondary-slide.is-active {
+      opacity: 1;
+    }
+
+    .secondary-dots {
+      position: absolute;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .secondary-dot {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid #000000;
+      background: #000000;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .secondary-dot:hover {
+      transform: scale(1.75);
+    }
+
+    .secondary-dot.is-active {
+      transform: scale(2.15);
+    }
+
+    .necklace-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: #000000;
+      font-size: 28px;
+      font-weight: 200;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .necklace-cta-link:hover {
+      opacity: 0.65;
+    }
+
+    .necklace-cta-arrow {
+      width: 56px;
+      height: 14px;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .necklace-cta-link:hover .necklace-cta-arrow {
+      transform: translateX(8px);
+    }
+
+    /* Вертикальный стек кнопок «КОЛЬЕ» и «ПОДВЕСКИ» справа от слайдера */
+    .second-cta-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ================= ТРЕТЬЯ СЕКЦИЯ: БРАСЛЕТЫ, КОЛЬЦА, СЕРЬГИ ================= */
+    .third-section {
+      width: 100%;
+      min-height: 100vh;
+      padding: 96px 32px 48px;
+      box-sizing: border-box;
+      background: #9F9D87;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow-x: hidden;
+    }
+
+    .third-section-row {
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .category-column {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .category-column--right {
+      margin-left: auto;
+    }
+
+    .category-card-box {
+      position: relative;
+      width: calc((80vw - 112px) * 0.36);
+      max-width: 480px;
+      min-width: 220px;
+      height: calc((80vh - 154px) * 0.9);
+      min-height: 432px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #000000;
+      box-sizing: border-box;
+      cursor: pointer;
+    }
+
+    .category-card-box--small {
+      width: calc((100vw - 140px) * 0.24);
+      max-width: 320px;
+      min-width: 150px;
+      height: calc((100vh - 190px) * 0.5);
+      min-height: 240px;
+    }
+
+    .category-card-img,
+    .category-card-hover {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      pointer-events: none;
+    }
+
+    .category-card-img {
+      z-index: 1;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .category-card-hover {
+      z-index: 2;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .category-card-box:hover .category-card-img {
+      transform: scale(1.03);
+    }
+
+    .category-card-box:hover .category-card-hover {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .category-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 16px;
+      text-decoration: none;
+      color: #000000;
+      font-size: 35px;
+      font-weight: 70;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      align-self: flex-start;
+      transition: opacity 0.25s ease;
+    }
+
+    .category-cta-link--right {
+      align-self: flex-end;
+    }
+
+    .category-cta-link:hover {
+      opacity: 0.65;
+    }
+
+    .category-cta-arrow {
+      width: 56px;
+      height: 14px;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .category-cta-link:hover .category-cta-arrow {
+      transform: translateX(8px);
+    }
+
+    /* ================= РАЗДЕЛИТЕЛЬ С БОЛЬШИМ ЛОГО ВО ВСЮ ШИРИНУ ================= */
+    .logo-divider {
+      width: 100%;
+      padding: 48px 32px;
+      box-sizing: border-box;
+      background: #9F9D87;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .logo-divider-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ================= ЧЕТВЁРТАЯ СЕКЦИЯ: ПОПУЛЯРНЫЕ (5 ФОТО В ЛИНИЮ) ================= */
+    .fourth-section {
+      width: 100%;
+      min-height: 100vh;
+      padding: 96px 32px 48px;
+      box-sizing: border-box;
+      background: #9F9D87;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .popular-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 32px;
+      text-decoration: none;
+      color: #000000;
+      font-size: 40px;
+      font-weight: 70;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      align-self: flex-start;
+      transition: opacity 0.25s ease;
+    }
+
+    .popular-cta-link:hover {
+      opacity: 0.65;
+    }
+
+    .popular-cta-arrow {
+      width: 72px;
+      height: 14px;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .popular-cta-link:hover .popular-cta-arrow {
+      transform: translateX(10px);
+    }
+
+    /* Линия из 5 фото во всю ширину экрана (с учётом боковых отступов 32px) */
+    .bestsellers-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: auto 0;
+    }
+
+    .bestseller-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #000000;
+      box-sizing: border-box;
+      display: block;
+      text-decoration: none;
+    }
+
+    .bestseller-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bestseller-card:hover img {
+      transform: scale(1.04);
+    }
+
+    /* ================= ПЯТАЯ СЕКЦИЯ: О НАС ================= */
+    .about-section {
+      width: 100%;
+      min-height: 100vh;
+      padding: 96px 32px 48px;
+      box-sizing: border-box;
+      background: #9F9D87;
+      display: flex;
+      align-items: stretch;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-row {
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+      gap: 48px;
+    }
+
+    /* Левая половина экрана — серый блок-заглушка под будущее фото */
+    .about-media-box {
+      position: relative;
+      width: calc(50% - 24px);
+      min-height: calc(100vh - 144px);
+      background: #b5b5b5;
+      border: 1px solid #000000;
+      box-sizing: border-box;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    /* Правая колонка с описанием бренда и кнопкой «ПОДРОБНЕЕ» */
+    .about-content-col {
+      width: calc(50% - 24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding-bottom: 8px;
+      box-sizing: border-box;
+    }
+
+    .about-title {
+      margin: 0 0 24px;
+      font-size: 40px;
+      font-weight: 70;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #000000;
+    }
+
+    .about-description {
+      margin: 0 0 36px;
+      max-width: 520px;
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: #000000;
+    }
+
+    .about-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      text-decoration: none;
+      color: #000000;
+      font-size: 34px;
+      font-weight: 70;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      transition: opacity 0.25s ease;
+    }
+
+    .about-cta-link:hover {
+      opacity: 0.65;
+    }
+
+    .about-cta-arrow {
+      width: 72px;
+      height: 14px;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .about-cta-link:hover .about-cta-arrow {
+      transform: translateX(10px);
+    }
+
+    /* ================= ШЕСТАЯ СЕКЦИЯ: КОНТАКТЫ И КНОПКА «В НАЧАЛО» ================= */
+    .contacts-section {
+      width: 100%;
+      min-height: 100vh;
+      padding: 96px 32px 40px;
+      box-sizing: border-box;
+      background: #9F9D87;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .contacts-center {
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .contacts-short-logo {
+      height: 44px;
+      width: auto;
+      display: block;
+      margin-bottom: 28px;
+    }
+
+    .contacts-title {
+      margin: 0 0 24px;
+      font-size: 32px;
+      font-weight: 70;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #000000;
+    }
+
+    .contacts-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .contact-item-link {
+      text-decoration: none;
+      color: #000000;
+      font-size: 20px;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      transition: opacity 0.25s ease;
+    }
+
+    .contact-item-link--upper {
+      text-transform: uppercase;
+    }
+
+    .contact-item-link:hover {
+      opacity: 0.6;
+    }
+
+    /* Кнопка «В НАЧАЛО» с тонкой стрелкой вверх внизу по центру */
+    .back-to-top-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+      color: #000000;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: opacity 0.25s ease;
+    }
+
+    .back-to-top-btn:hover {
+      opacity: 0.65;
+    }
+
+    .back-to-top-arrow {
+      width: 14px;
+      height: 36px;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .back-to-top-btn:hover .back-to-top-arrow {
+      transform: translateY(-6px);
+    }
+
+    /* ================= СЕДЬМАЯ СЕКЦИЯ: ПОЛНОЭКРАННЫЙ ФУТЕР ================= */
+    .site-footer {
+      width: 100%;
+      min-height: 100vh;
+      padding: 40px 32px 40px;
+      box-sizing: border-box;
+      background: #9F9D87;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-logo-wrap {
+      width: 100%;
+    }
+
+    .footer-logo-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Две колонки ссылок по краям экрана */
+    .footer-columns {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin: auto 0;
+      padding: 36px 0;
+      box-sizing: border-box;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col--left {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .footer-col--right {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .footer-link {
+      text-decoration: none;
+      color: #000000;
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      transition: opacity 0.25s ease;
+    }
+
+    .footer-link--sub {
+      font-size: 17px;
+      opacity: 0.85;
+    }
+
+    .footer-link:hover {
+      opacity: 0.55;
+    }
+
+    /* Нижняя строка футера: реквизиты слева, кнопка «ВВЕРХ» по центру */
+    .footer-bottom {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      min-height: 60px;
+    }
+
+    .footer-legal {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: #000000;
+      text-align: left;
+    }
+
+    .footer-top-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+    }
+
+    /* ================= ЕДИНЫЙ АДАПТИВ ================= */
+    @media (max-width: 768px) {
+      .site-header {
+        justify-content: space-between;
+        padding: 16px 20px;
+      }
+
+      .header-brand {
+        position: static;
+        order: -1;
+        top: auto;
+        transform: none;
+      }
+
+      .nav-links {
+        gap: 20px;
+      }
+
+      .mini-logo-img {
+        height: 19px;
+      }
+
+      .header-search {
+        right: 20px;
+      }
+
+      .header-search.is-open .header-search-input {
+        width: 170px;
+        font-size: 14px;
+      }
+
+      .header-search-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .front-mainphoto {
+        bottom: -22%;
+        height: 485vh;
+        max-height: 1260px;
+      }
+
+      .page-content,
+      .third-section {
+        padding: 76px 20px 36px;
+      }
+
+      .third-section {
+        justify-content: flex-start;
+      }
+
+      .catalog-cta-link {
+        font-size: 15px;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+
+      .catalog-cta-arrow {
+        width: 48px;
+      }
+
+      .second-section-row,
+      .third-section-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .peephole-showcase {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        height: calc(100vh - 150px);
+        min-height: 420px;
+      }
+
+      .secondary-carousel-box {
+        width: 50%;
+        max-width: none;
+        min-width: 180px;
+        height: calc((100vh - 150px) / 2);
+        min-height: 210px;
+      }
+
+      .necklace-cta-link,
+      .category-cta-link {
+        font-size: 15px;
+        gap: 12px;
+      }
+
+      .category-cta-link {
+        margin-top: 12px;
+      }
+
+      .necklace-cta-arrow,
+      .category-cta-arrow {
+        width: 40px;
+      }
+
+      .category-column {
+        width: 90%;
+      }
+
+      .category-column--right {
+        width: 60%;
+        margin-left: auto;
+      }
+
+      .category-card-box {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        height: calc((100vh - 150px) * 0.75);
+        min-height: 300px;
+      }
+
+      .category-card-box--small {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        height: calc((100vh - 150px) * 0.5);
+        min-height: 210px;
+      }
+
+      .logo-divider {
+        padding: 28px 20px;
+      }
+
+      .fourth-section {
+        padding: 76px 20px 36px;
+      }
+
+      .popular-cta-link {
+        font-size: 15px;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+
+      .popular-cta-arrow {
+        width: 48px;
+      }
+
+      .bestsellers-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .about-section {
+        padding: 76px 20px 36px;
+      }
+
+      .about-row {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .about-media-box,
+      .about-content-col {
+        width: 100%;
+      }
+
+      .about-media-box {
+        min-height: 50vh;
+      }
+
+      .about-title {
+        font-size: 24px;
+        margin-bottom: 16px;
+      }
+
+      .about-description {
+        font-size: 15px;
+        margin-bottom: 24px;
+      }
+
+      .about-cta-link {
+        font-size: 15px;
+        gap: 14px;
+      }
+
+      .about-cta-arrow {
+        width: 48px;
+      }
+
+      .contacts-section {
+        padding: 76px 20px 32px;
+      }
+
+      .contacts-short-logo {
+        height: 36px;
+        margin-bottom: 20px;
+      }
+
+      .contacts-title {
+        font-size: 22px;
+        margin-bottom: 18px;
+      }
+
+      .contact-item-link {
+        font-size: 16px;
+      }
+
+      .back-to-top-btn {
+        font-size: 14px;
+      }
+
+      .site-header.is-hidden {
+        transform: translateY(-100%);
+      }
+
+      .site-footer {
+        padding: 28px 20px 32px;
+      }
+
+      .footer-columns {
+        flex-direction: column;
+        gap: 28px;
+        padding: 28px 0;
+      }
+
+      .footer-col--right {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .footer-link {
+        font-size: 17px;
+      }
+
+      .footer-link--sub {
+        font-size: 14px;
+      }
+
+      .footer-bottom {
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .footer-top-btn {
+        position: static;
+        transform: none;
+      }
+
+      .footer-legal {
+        width: 100%;
+        text-align: center;
+        font-size: 12px;
+      }
+
+
+
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 24px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <nav class="nav-links">
+      <a href="#catalog">КАТАЛОГ</a>
+      <a href="#about">О НАС</a>
+      <a href="#contacts">ИНФО</a>
+    </nav>
+
+    <a href="#" class="header-brand" aria-label="PLATTÓ Jewellery — наверх">
+      <img src="logo.svg" alt="PLATTÓ" class="mini-logo-img">
+    </a>
+
+    <div class="header-search" id="headerSearch">
+      <input type="search" class="header-search-input" id="headerSearchInput" placeholder="Поиск по каталогу..." aria-label="Поиск по каталогу">
+      <button type="button" class="header-search-btn" id="headerSearchBtn" title="Поиск" aria-label="Поиск">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7.5"></circle>
+          <line x1="16" y1="16" x2="21.5" y2="21.5"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Первая секция -->
+  <section class="hero-brand" id="heroBrand">
+    <div class="back-mainphoto" id="backMainPhoto" aria-hidden="true"></div>
+    <img src="front-mainphoto.png" alt="PLATTÓ Jewellery" class="front-mainphoto" id="frontMainPhoto">
+
+    <button type="button" class="scroll-down-btn" id="scrollDownBtn" aria-label="Перейти ко второму блоку" title="Вниз">
+      <svg viewBox="0 0 14 36" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+        <line x1="7" y1="0" x2="7" y2="34"></line>
+        <polyline points="2,29 7,34.5 12,29"></polyline>
+      </svg>
+    </button>
+  </section>
+
+  <!-- Вторая секция -->
+  <main class="page-content" id="secondSection">
+    <a href="#catalog" class="catalog-cta-link">
+      <span>Посмотреть каталог изделий</span>
+      <svg class="catalog-cta-arrow" viewBox="0 0 72 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+        <line x1="0" y1="7" x2="70" y2="7"></line>
+        <polyline points="64,1.5 70.5,7 64,12.5"></polyline>
+      </svg>
+    </a>
+
+    <div class="second-section-row">
+      <div class="peephole-showcase" id="peepholeShowcase">
+        <div class="peephole-back" id="peepholeBack" aria-hidden="true"></div>
+        <div class="peephole-back-inv" id="peepholeBackInv" aria-hidden="true"></div>
+        <img src="front-contentphoto.png" alt="PLATTÓ Jewellery" class="peephole-front">
+        <img src="front-contentphoto-inv.png" alt="" class="peephole-front-inv" aria-hidden="true">
+        <img src="contentphoto-1.jpg" alt="Колье PLATTÓ Jewellery" class="peephole-hover-photo">
+      </div>
+
+      <div class="secondary-carousel-box" id="secondaryCarousel">
+        <div class="secondary-dots" aria-label="Слайды подвесок">
+          <button type="button" class="secondary-dot is-active" data-index="0" aria-label="Фото 1"></button>
+          <button type="button" class="secondary-dot" data-index="1" aria-label="Фото 2"></button>
+          <button type="button" class="secondary-dot" data-index="2" aria-label="Фото 3"></button>
+        </div>
+
+        <img src="pendant-gold-%26103702.jpg" alt="Подвеска PLATTÓ 1" class="secondary-slide is-active">
+        <img src="pendant-gold-%26103713_1.jpg" alt="Подвеска PLATTÓ 2" class="secondary-slide">
+        <img src="pendant-gold-2%26103711.jpg" alt="Подвеска PLATTÓ 3" class="secondary-slide">
+      </div>
+
+      <!-- Вертикальный стек кнопок «КОЛЬЕ» и «ПОДВЕСКИ» -->
+      <div class="second-cta-stack">
+        <a href="#necklaces" class="necklace-cta-link">
+          <span>КОЛЬЕ</span>
+          <svg class="necklace-cta-arrow" viewBox="0 0 56 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+            <line x1="0" y1="7" x2="54" y2="7"></line>
+            <polyline points="48,1.5 54.5,7 48,12.5"></polyline>
+          </svg>
+        </a>
+
+        <a href="#pendants" class="necklace-cta-link">
+          <span>ПОДВЕСКИ</span>
+          <svg class="necklace-cta-arrow" viewBox="0 0 56 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+            <line x1="0" y1="7" x2="54" y2="7"></line>
+            <polyline points="48,1.5 54.5,7 48,12.5"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Третья секция -->
+  <section class="third-section" id="thirdSection">
+    <div class="third-section-row">
+      <div class="category-column">
+        <a href="#bracelets" class="category-card-box" aria-label="Браслеты">
+          <img src="contentphoto-bracelet.jpeg" alt="Браслеты PLATTÓ" class="category-card-img">
+          <img src="contentphoto-bracelet-2.jpg" alt="" class="category-card-hover" aria-hidden="true">
+        </a>
+        <a href="#bracelets" class="category-cta-link">
+          <span>БРАСЛЕТЫ</span>
+          <svg class="category-cta-arrow" viewBox="0 0 56 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+            <line x1="0" y1="7" x2="54" y2="7"></line>
+            <polyline points="48,1.5 54.5,7 48,12.5"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="category-column">
+        <a href="#rings" class="category-card-box" aria-label="Кольца">
+          <img src="contentphoto-ring.jpg" alt="Кольца PLATTÓ" class="category-card-img">
+          <img src="contentphoto-ring-2.jpg" alt="" class="category-card-hover" aria-hidden="true">
+        </a>
+        <a href="#rings" class="category-cta-link">
+          <span>КОЛЬЦА</span>
+          <svg class="category-cta-arrow" viewBox="0 0 56 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+            <line x1="0" y1="7" x2="54" y2="7"></line>
+            <polyline points="48,1.5 54.5,7 48,12.5"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="category-column category-column--right">
+        <a href="#earrings" class="category-card-box category-card-box--small" aria-label="Серьги">
+          <img src="contentphoto-earrings.jpg" alt="Серьги PLATTÓ" class="category-card-img">
+          <img src="contentphoto-earrings-2.jpg" alt="" class="category-card-hover" aria-hidden="true">
+        </a>
+        <a href="#earrings" class="category-cta-link">
+          <span>СЕРЬГИ</span>
+          <svg class="category-cta-arrow" viewBox="0 0 56 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+            <line x1="0" y1="7" x2="54" y2="7"></line>
+            <polyline points="48,1.5 54.5,7 48,12.5"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Разделитель с большим логотипом во всю ширину экрана (пролистывается без остановки) -->
+  <div class="logo-divider" aria-hidden="true">
+    <img src="logo.svg" alt="PLATTÓ" class="logo-divider-img">
+  </div>
+
+  <!-- Четвёртая секция: Популярные -->
+  <section class="fourth-section" id="fourthSection">
+    <a href="#popular" class="popular-cta-link">
+      <span>ПОПУЛЯРНЫЕ</span>
+      <svg class="popular-cta-arrow" viewBox="0 0 72 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+        <line x1="0" y1="7" x2="70" y2="7"></line>
+        <polyline points="64,1.5 70.5,7 64,12.5"></polyline>
+      </svg>
+    </a>
+
+    <div class="bestsellers-row">
+      <a href="#bestseller-1" class="bestseller-card" aria-label="Популярное изделие 1">
+        <img src="contentphoto-bestseller-11.jpg" alt="Популярное украшение PLATTÓ 1">
+      </a>
+      <a href="#bestseller-2" class="bestseller-card" aria-label="Популярное изделие 2">
+        <img src="contentphoto-bestseller-21.jpg" alt="Популярное украшение PLATTÓ 2">
+      </a>
+      <a href="#bestseller-3" class="bestseller-card" aria-label="Популярное изделие 3">
+        <img src="contentphoto-bestseller-31.jpg" alt="Популярное украшение PLATTÓ 3">
+      </a>
+      <a href="#bestseller-4" class="bestseller-card" aria-label="Популярное изделие 4">
+        <img src="contentphoto-bestseller-41.jpg" alt="Популярное украшение PLATTÓ 4">
+      </a>
+      <a href="#bestseller-5" class="bestseller-card" aria-label="Популярное изделие 5">
+        <img src="contentphoto-bestseller-51.jpg" alt="Популярное украшение PLATTÓ 5">
+      </a>
+    </div>
+  </section>
+
+  <!-- Пятая секция: О нас -->
+  <section class="about-section" id="about">
+    <div class="about-row">
+      <!-- Левая половина экрана: блок под фото -->
+      <div class="about-media-box" aria-label="Фото бренда PLATTÓ Jewellery"></div>
+
+      <!-- Текстовый блок с описанием и кнопкой «ПОДРОБНЕЕ» -->
+      <div class="about-content-col">
+        <h2 class="about-title">О нас</h2>
+        <p class="about-description">
+          Здесь будет текст с описанием бренда PLATTÓ Jewellery, философии форм и ручной работы над каждым украшением.
+        </p>
+
+        <a href="#about-details" class="about-cta-link">
+          <span>ПОДРОБНЕЕ</span>
+          <svg class="about-cta-arrow" viewBox="0 0 72 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+            <line x1="0" y1="7" x2="70" y2="7"></line>
+            <polyline points="64,1.5 70.5,7 64,12.5"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Шестая секция: Контакты -->
+  <section class="contacts-section" id="contacts">
+    <div class="contacts-center">
+      <img src="logo-short.svg" alt="PLATTÓ" class="contacts-short-logo">
+      <h2 class="contacts-title">КОНТАКТЫ</h2>
+
+      <div class="contacts-list">
+        <a href="tel:+79898459988" class="contact-item-link">+7 989 845 99 88</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="contact-item-link contact-item-link--upper">ТЕЛЕГРАМ</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="contact-item-link contact-item-link--upper">ИНСТАГРАМ</a>
+        <a href="mailto:info@plattojewel.ru" class="contact-item-link">info@plattojewel.ru</a>
+      </div>
+    </div>
+
+    <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Вернуться в начало страницы">
+      <svg class="back-to-top-arrow" viewBox="0 0 14 36" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+        <line x1="7" y1="36" x2="7" y2="2"></line>
+        <polyline points="2,7 7,1.5 12,7"></polyline>
+      </svg>
+      <span>В НАЧАЛО</span>
+    </button>
+  </section>
+
+  <!-- Седьмая секция: Полноэкранный футер -->
+  <footer class="site-footer" id="footerSection">
+    <div class="footer-logo-wrap">
+      <img src="logo.svg" alt="PLATTÓ" class="footer-logo-img">
+    </div>
+
+    <div class="footer-columns">
+      <!-- Левая колонка: Каталог и категории -->
+      <nav class="footer-col footer-col--left" aria-label="Категории каталога">
+        <a href="#catalog" class="footer-link">КАТАЛОГ</a>
+        <a href="#necklaces" class="footer-link footer-link--sub">КОЛЬЕ</a>
+        <a href="#pendants" class="footer-link footer-link--sub">ПОДВЕСКИ</a>
+        <a href="#rings" class="footer-link footer-link--sub">КОЛЬЦА</a>
+        <a href="#bracelets" class="footer-link footer-link--sub">БРАСЛЕТЫ</a>
+        <a href="#earrings" class="footer-link footer-link--sub">СЕРЬГИ</a>
+      </nav>
+
+      <!-- Правая колонка: Информация и соцсети -->
+      <nav class="footer-col footer-col--right" aria-label="Информация">
+        <a href="#contacts" class="footer-link">КОНТАКТЫ</a>
+        <a href="#about" class="footer-link">О НАС</a>
+        <a href="#delivery" class="footer-link">ДОСТАВКА И ВОЗВРАТ</a>
+        <a href="#privacy" class="footer-link">ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="footer-link">ИНСТАГРАМ</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        © Platto (Платто) 2026.<br>
+        ИП Козлов Олег Игоревич, ИНН 772970872862
+      </div>
+
+      <button type="button" class="back-to-top-btn footer-top-btn" id="footerBackToTopBtn" aria-label="Вернуться в начало страницы">
+        <svg class="back-to-top-arrow" viewBox="0 0 14 36" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          <line x1="7" y1="36" x2="7" y2="2"></line>
+          <polyline points="2,7 7,1.5 12,7"></polyline>
+        </svg>
+        <span>ВВЕРХ</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      // === 1. ВЫЕЗЖАЮЩИЙ ПОИСК В ХЭДДЕРЕ ===
+      const searchBox = document.getElementById('headerSearch');
+      const searchBtn = document.getElementById('headerSearchBtn');
+      const searchInput = document.getElementById('headerSearchInput');
+
+      if (searchBox && searchBtn && searchInput) {
+        searchBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = searchBox.classList.toggle('is-open');
+          if (isOpen) {
+            searchInput.focus();
+          } else {
+            searchInput.value = '';
+          }
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!searchBox.contains(e.target) && searchBox.classList.contains('is-open')) {
+            searchBox.classList.remove('is-open');
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && searchBox.classList.contains('is-open')) {
+            searchBox.classList.remove('is-open');
+          }
+        });
+      }
+
+      // === 2. ПАРАЛЛАКС ФОНА В СТОРОНУ ДВИЖЕНИЯ КУРСОРА ===
+      const heroSection = document.getElementById('heroBrand');
+      const backPhoto = document.getElementById('backMainPhoto');
+      const frontPhoto = document.getElementById('frontMainPhoto');
+
+      if (heroSection && backPhoto && frontPhoto) {
+        let mouseX = 0, mouseY = 0;
+        let currentX = 0, currentY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = (e.clientX / window.innerWidth) - 0.5;
+          mouseY = (e.clientY / window.innerHeight) - 0.5;
+        }, { passive: true });
+
+        function animateParallax() {
+          currentX += (mouseX - currentX) * 0.08;
+          currentY += (mouseY - currentY) * 0.08;
+
+          const scrollY = window.scrollY;
+          const heroHeight = heroSection.offsetHeight || window.innerHeight;
+          const scrollProgress = Math.min(Math.max(scrollY / heroHeight, 0), 1);
+
+          const backX = currentX * 42;
+          const backY = currentY * 28 + scrollY * 0.25;
+          const backScale = 1.08 + scrollProgress * 0.06;
+          backPhoto.style.transform = `translate3d(${backX}px, ${backY}px, 0) scale(${backScale})`;
+
+          const frontY = scrollY * 0.1;
+          frontPhoto.style.transform = `translate3d(-50%, ${frontY}px, 0)`;
+
+          requestAnimationFrame(animateParallax);
+        }
+
+        animateParallax();
+      }
+
+      // === 3. ПАРАЛЛАКС И СИНХРОННОЕ МЕРЦАНИЕ ВТОРОГО БЛОКА ===
+      const peepholeBox = document.getElementById('peepholeShowcase');
+      const peepholeBack = document.getElementById('peepholeBack');
+      const peepholeBackInv = document.getElementById('peepholeBackInv');
+
+      if (peepholeBox && peepholeBack && peepholeBackInv) {
+        let pMouseX = 0, pMouseY = 0;
+        let pCurrentX = 0, pCurrentY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+          pMouseX = (e.clientX / window.innerWidth) - 0.5;
+          pMouseY = (e.clientY / window.innerHeight) - 0.5;
+        }, { passive: true });
+
+        function animatePeepholeParallax() {
+          pCurrentX += (pMouseX - pCurrentX) * 0.08;
+          pCurrentY += (pMouseY - pCurrentY) * 0.08;
+
+          const bgTransform = `translate3d(${pCurrentX * 38}px, ${pCurrentY * 26}px, 0) scale(1.06)`;
+          peepholeBack.style.transform = bgTransform;
+          peepholeBackInv.style.transform = bgTransform;
+
+          requestAnimationFrame(animatePeepholeParallax);
+        }
+
+        animatePeepholeParallax();
+
+        const triggerPeepholeFlash = () => {
+          const nextDelay = 1500 + Math.random() * 3200;
+
+          setTimeout(() => {
+            if (!peepholeBox.matches(':hover')) {
+              const duration = 65 + Math.random() * 85;
+              peepholeBox.classList.add('is-flashing');
+
+              setTimeout(() => {
+                peepholeBox.classList.remove('is-flashing');
+
+                if (Math.random() < 0.35 && !peepholeBox.matches(':hover')) {
+                  setTimeout(() => {
+                    peepholeBox.classList.add('is-flashing');
+                    setTimeout(() => {
+                      peepholeBox.classList.remove('is-flashing');
+                      triggerPeepholeFlash();
+                    }, 50 + Math.random() * 60);
+                  }, 70 + Math.random() * 80);
+                } else {
+                  triggerPeepholeFlash();
+                }
+              }, duration);
+            } else {
+              triggerPeepholeFlash();
+            }
+          }, nextDelay);
+        };
+
+        triggerPeepholeFlash();
+      }
+
+      // === 4. КНОПКА ВНИЗ И ПЛАВНАЯ ПОЭКРАННАЯ ДОВОДКА ПРИ СКРОЛЛИНГЕ ===
+      const siteHeader = document.querySelector('.site-header');
+      const secondSection = document.getElementById('secondSection');
+      const thirdSection = document.getElementById('thirdSection');
+      const fourthSection = document.getElementById('fourthSection');
+      const aboutSection = document.getElementById('about');
+      const contactsSection = document.getElementById('contacts');
+      const footerSection = document.getElementById('footerSection');
+      const scrollDownBtn = document.getElementById('scrollDownBtn');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const footerBackToTopBtn = document.getElementById('footerBackToTopBtn');
+      const sections = [heroSection, secondSection, thirdSection, fourthSection, aboutSection, contactsSection, footerSection].filter(Boolean);
+
+      if (sections.length >= 2) {
+        let isAutoScrolling = false;
+        let wheelLockTimer = null;
+        let touchStartY = 0;
+
+        function updateHeaderVisibility() {
+          if (!siteHeader || !footerSection) return;
+          const isOnFooter = window.scrollY + window.innerHeight * 0.5 >= footerSection.offsetTop;
+          siteHeader.classList.toggle('is-hidden', isOnFooter);
+        }
+
+        window.addEventListener('scroll', updateHeaderVisibility, { passive: true });
+        updateHeaderVisibility();
+
+        if (footerBackToTopBtn) {
+          footerBackToTopBtn.addEventListener('click', () => smoothScrollToSection(0));
+        }
+
+        // Плавный переход ко всем ссылкам на #about и #contacts (в хедере и футере)
+        document.querySelectorAll('a[href="#about"]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const idx = sections.indexOf(aboutSection);
+            if (idx !== -1) smoothScrollToSection(idx);
+          });
+        });
+
+        document.querySelectorAll('a[href="#contacts"]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const idx = sections.indexOf(contactsSection);
+            if (idx !== -1) smoothScrollToSection(idx);
+          });
+        });
+
+
+        function getCurrentSectionIndex() {
+          const scrollPos = window.scrollY + window.innerHeight * 0.5;
+          let activeIdx = 0;
+          sections.forEach((sec, idx) => {
+            if (scrollPos >= sec.offsetTop) activeIdx = idx;
+          });
+          return activeIdx;
+        }
+
+        function smoothScrollToSection(index) {
+          const target = sections[index];
+          if (!target || isAutoScrolling) return;
+
+          isAutoScrolling = true;
+          const startY = window.scrollY;
+          const targetY = target.offsetTop;
+          const distance = targetY - startY;
+          const duration = 700;
+          let startTime = null;
+
+          function step(timestamp) {
+            if (!startTime) startTime = timestamp;
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const ease = progress < 0.5
+              ? 4 * progress * progress * progress
+              : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+            window.scrollTo(0, startY + distance * ease);
+
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              window.scrollTo(0, targetY);
+              clearTimeout(wheelLockTimer);
+              wheelLockTimer = setTimeout(() => {
+                isAutoScrolling = false;
+              }, 250);
+            }
+          }
+
+          requestAnimationFrame(step);
+        }
+
+        if (scrollDownBtn) {
+          scrollDownBtn.addEventListener('click', () => smoothScrollToSection(1));
+        }
+
+        if (backToTopBtn) {
+          backToTopBtn.addEventListener('click', () => smoothScrollToSection(0));
+        }
+
+
+
+        window.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          if (isAutoScrolling || Math.abs(e.deltaY) < 10) return;
+
+          const currentIdx = getCurrentSectionIndex();
+          if (e.deltaY > 0 && currentIdx < sections.length - 1) {
+            smoothScrollToSection(currentIdx + 1);
+          } else if (e.deltaY < 0 && currentIdx > 0) {
+            smoothScrollToSection(currentIdx - 1);
+          }
+        }, { passive: false });
+
+        window.addEventListener('touchstart', (e) => {
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+          if (isAutoScrolling) return;
+          const deltaY = touchStartY - e.touches[0].clientY;
+          if (Math.abs(deltaY) < 30) return;
+
+          const currentIdx = getCurrentSectionIndex();
+          if (deltaY > 0 && currentIdx < sections.length - 1) {
+            smoothScrollToSection(currentIdx + 1);
+          } else if (deltaY < 0 && currentIdx > 0) {
+            smoothScrollToSection(currentIdx - 1);
+          }
+        }, { passive: true });
+      }
+
+      // === 5. КАРУСЕЛЬ В ПРАВОМ БЛОКЕ ВТОРОЙ СЕКЦИИ ===
+      const secBox = document.getElementById('secondaryCarousel');
+      if (secBox) {
+        const secSlides = secBox.querySelectorAll('.secondary-slide');
+        const secDots = secBox.querySelectorAll('.secondary-dot');
+        let secIndex = 0;
+        let secTimer = null;
+
+        function showSecSlide(idx) {
+          secIndex = (idx + secSlides.length) % secSlides.length;
+          secSlides.forEach((s, i) => s.classList.toggle('is-active', i === secIndex));
+          secDots.forEach((d, i) => d.classList.toggle('is-active', i === secIndex));
+        }
+
+        function startSecAuto() {
+          clearInterval(secTimer);
+          secTimer = setInterval(() => showSecSlide(secIndex + 1), 3500);
+        }
+
+        secDots.forEach((dot) => {
+          dot.addEventListener('click', () => {
+            showSecSlide(Number(dot.dataset.index));
+            startSecAuto();
+          });
+        });
+
+        startSecAuto();
+      }
+    });
+  </script>
+</body>
+</html>

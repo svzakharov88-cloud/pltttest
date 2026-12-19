@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Администратор — PLATTÓ Jewellery</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #9F9D87;
+      color: #000000;
+      padding: 32px;
+    }
+    .admin-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid #000;
+    }
+    .admin-header h1 {
+      font-size: 28px;
+      font-weight: 200;
+      text-transform: uppercase;
+    }
+    .admin-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .btn {
+      padding: 10px 18px;
+      border: 1px solid #000;
+      background: #fff;
+      color: #000;
+      font-family: inherit;
+      font-size: 13px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn--dark {
+      background: #000;
+      color: #fff;
+    }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .panel {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid #000;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .panel h2 {
+      font-size: 18px;
+      font-weight: 400;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #000;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      font-size: 12px;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+    .field input, .field select, .field textarea {
+      padding: 10px 12px;
+      border: 1px solid #000;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      width: 100%;
+    }
+    .field textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: #fff;
+      border: 1px solid #000;
+      font-size: 14px;
+    }
+    .del-btn {
+      background: none;
+      border: none;
+      color: #b00020;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .products-table {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .product-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid #000;
+    }
+    .product-row-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .product-row-thumb {
+      width: 48px;
+      height: 64px;
+      object-fit: cover;
+      border: 1px solid #000;
+      background: #eee;
+    }
+    @media (max-width: 860px) {
+      .admin-grid { grid-template-columns: 1fr; }
+      body { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="admin-header">
+    <h1>Кабинет администратора — PLATTÓ</h1>
+    <div class="admin-actions">
+      <a href="catalog.html" target="_blank" class="btn">Открыть каталог →</a>
+      <button type="button" class="btn btn--dark" id="exportJsonBtn">Скачать JSON-базу</button>
+    </div>
+  </header>
+
+  <div class="admin-grid">
+    <!-- Левая колонка: Разделы каталога и Контакты -->
+    <div>
+      <div class="panel">
+        <h2>Разделы каталога</h2>
+        <div class="cat-list" id="adminCatList"></div>
+        <div class="field">
+          <label>Новый раздел (например: Моносерьги)</label>
+          <input type="text" id="newCatName" placeholder="Название раздела">
+        </div>
+        <button type="button" class="btn btn--dark" id="addCatBtn" style="width:100%;">Добавить раздел</button>
+      </div>
+
+      <div class="panel">
+        <h2>Контакты для кнопки «Купить»</h2>
+        <div class="field">
+          <label>Телефон</label>
+          <input type="text" id="contactPhone" placeholder="+7 989 845 99 88">
+        </div>
+        <div class="field">
+          <label>Ссылка на Телеграмм</label>
+          <input type="url" id="contactTg" placeholder="https://t.me...">
+        </div>
+        <div class="field">
+          <label>Ссылка на Макс</label>
+          <input type="url" id="contactMax" placeholder="https://max.ru...">
+        </div>
+        <button type="button" class="btn btn--dark" id="saveContactsBtn" style="width:100%;">Сохранить контакты</button>
+      </div>
+    </div>
+
+    <!-- Правая колонка: Форма товара и список карточек -->
+    <div>
+      <div class="panel">
+        <h2 id="formHeading">Добавить карточку товара</h2>
+        <form id="productForm">
+          <input type="hidden" id="editProductId">
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="field">
+              <label>Раздел каталога</label>
+              <select id="prodCategory" required></select>
+            </div>
+            <div class="field">
+              <label>Цена</label>
+              <input type="text" id="prodPrice" placeholder="18 500 ₽" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Наименование товара</label>
+            <input type="text" id="prodTitle" placeholder="Колье Sculpted Bone" required>
+          </div>
+
+          <div class="field">
+            <label>Фото товара (выберите файлы с ПК или впишите имена файлов через запятую)</label>
+            <input type="file" id="prodFiles" accept="image/*" multiple style="margin-bottom:6px;">
+            <input type="text" id="prodPhotoPaths" placeholder="contentphoto-1.jpg, contentphoto-2.jpg">
+          </div>
+
+          <div class="field">
+            <label>Описание</label>
+            <textarea id="prodDesc" placeholder="Описание изделия..."></textarea>
+          </div>
+
+          <div class="field">
+            <label>Характеристики (каждая с новой строки)</label>
+            <textarea id="prodSpecs" placeholder="Материал: Серебро 925&#10;Вес: 12 г"></textarea>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+            <div class="field">
+              <label>Ссылка на ВБ (если есть)</label>
+              <input type="url" id="linkWb" placeholder="https://wildberries.ru...">
+            </div>
+            <div class="field">
+              <label>Ссылка на ОЗОН (если есть)</label>
+              <input type="url" id="linkOzon" placeholder="https://ozon.ru...">
+            </div>
+            <div class="field">
+              <label>Ссылка на ЛАМОДА (если есть)</label>
+              <input type="url" id="linkLamoda" placeholder="https://lamoda.ru...">
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px;">
+            <button type="submit" class="btn btn--dark">Сохранить товар</button>
+            <button type="button" class="btn" id="cancelEditBtn" style="display:none;">Отмена</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Товары в каталоге (<span id="prodCount">0</span>)</h2>
+        <div class="products-table" id="adminProductsList"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const INITIAL_DATA = {
+      categories: [
+        { id: 'necklaces', name: 'Колье' },
+        { id: 'pendants', name: 'Подвески' },
+        { id: 'rings', name: 'Кольца' },
+        { id: 'bracelets', name: 'Браслеты' },
+        { id: 'earrings', name: 'Серьги' }
+      ],
+      contacts: {
+        phone: '+7 989 845 99 88',
+        telegram: 'https://t.me',
+        max: 'https://max.ru'
+      },
+      products: []
+    };
+
+    let data = (() => {
+      try {
+        const saved = localStorage.getItem('platto_store_data');
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return INITIAL_DATA;
+    })();
+
+    function saveData() {
+      localStorage.setItem('platto_store_data', JSON.stringify(data));
+      renderAll();
+    }
+
+    function renderAll() {
+      // 1. Разделы каталога
+      const catList = document.getElementById('adminCatList');
+      const prodCatSelect = document.getElementById('prodCategory');
+      catList.innerHTML = data.categories.map((c) => `
+        <div class="cat-item">
+          <span>${c.name}</span>
+          <button type="button" class="del-btn" data-del-cat="${c.id}">Удалить</button>
+        </div>
+      `).join('');
+
+      prodCatSelect.innerHTML = data.categories.map((c) => `<option value="${c.id}">${c.name}</option>`).join('');
+
+      catList.querySelectorAll('[data-del-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          data.categories = data.categories.filter((c) => c.id !== btn.dataset.delCat);
+          saveData();
+        });
+      });
+
+      // 2. Контакты
+      document.getElementById('contactPhone').value = data.contacts.phone || '';
+      document.getElementById('contactTg').value = data.contacts.telegram || '';
+      document.getElementById('contactMax').value = data.contacts.max || '';
+
+      // 3. Список товаров
+      document.getElementById('prodCount').textContent = data.products.length;
+      const prodList = document.getElementById('adminProductsList');
+      prodList.innerHTML = data.products.map((p) => {
+        const cat = data.categories.find((c) => c.id === p.categoryId);
+        const thumb = (p.photos && p.photos[0]) || '';
+        const photoCount = (p.photos || []).length;
+        return `
+          <div class="product-row">
+            <div class="product-row-info">
+              <img src="${thumb}" alt="" class="product-row-thumb">
+              <div>
+                <strong>${p.title}</strong> (${p.price})<br>
+                <span style="font-size:12px; opacity:0.7;">Раздел: ${cat ? cat.name : '—'} | Фото: ${photoCount} шт.</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button type="button" class="btn" data-edit-prod="${p.id}">Изменить</button>
+              <button type="button" class="del-btn" data-del-prod="${p.id}">Удалить</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      prodList.querySelectorAll('[data-del-prod]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          data.products = data.products.filter((p) => p.id !== btn.dataset.delProd);
+          saveData();
+        });
+      });
+
+      prodList.querySelectorAll('[data-edit-prod]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = data.products.find((item) => item.id === btn.dataset.editProd);
+          if (!p) return;
+          document.getElementById('formHeading').textContent = 'Редактировать товар';
+          document.getElementById('editProductId').value = p.id;
+          document.getElementById('prodCategory').value = p.categoryId;
+          document.getElementById('prodTitle').value = p.title;
+          document.getElementById('prodPrice').value = p.price;
+          document.getElementById('prodPhotoPaths').value = (p.photos || []).filter((s) => !s.startsWith('data:')).join(', ');
+          document.getElementById('prodDesc').value = p.description || '';
+          document.getElementById('prodSpecs').value = p.specs || '';
+          document.getElementById('linkWb').value = (p.links && p.links.wb) || '';
+          document.getElementById('linkOzon').value = (p.links && p.links.ozon) || '';
+          document.getElementById('linkLamoda').value = (p.links && p.links.lamoda) || '';
+          document.getElementById('cancelEditBtn').style.display = 'inline-block';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    // Добавление раздела
+    document.getElementById('addCatBtn').addEventListener('click', () => {
+      const nameInput = document.getElementById('newCatName');
+      const name = nameInput.value.trim();
+      if (!name) return;
+      data.categories.push({ id: 'cat_' + Date.now(), name });
+      nameInput.value = '';
+      saveData();
+    });
+
+    // Сохранение контактов
+    document.getElementById('saveContactsBtn').addEventListener('click', () => {
+      data.contacts = {
+        phone: document.getElementById('contactPhone').value.trim(),
+        telegram: document.getElementById('contactTg').value.trim(),
+        max: document.getElementById('contactMax').value.trim()
+      };
+      saveData();
+      alert('Контакты сохранены');
+    });
+
+    // Чтение загруженных файлов как DataURL
+    function readFilesAsDataURLs(fileList) {
+      const files = Array.from(fileList || []);
+      return Promise.all(files.map((file) => new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      })));
+    }
+
+    // Сохранение карточки товара
+    document.getElementById('productForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editProductId').value;
+      const uploadedPhotos = await readFilesAsDataURLs(document.getElementById('prodFiles').files);
+      const pathPhotos = document.getElementById('prodPhotoPaths').value
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      let finalPhotos = [...uploadedPhotos, ...pathPhotos];
+      if (finalPhotos.length === 0 && editId) {
+        const existing = data.products.find((p) => p.id === editId);
+        if (existing) finalPhotos = existing.photos || [];
+      }
+
+      const productObj = {
+        id: editId || 'prod_' + Date.now(),
+        categoryId: document.getElementById('prodCategory').value,
+        title: document.getElementById('prodTitle').value.trim(),
+        price: document.getElementById('prodPrice').value.trim(),
+        description: document.getElementById('prodDesc').value.trim(),
+        specs: document.getElementById('prodSpecs').value.trim(),
+        photos: finalPhotos,
+        links: {
+          wb: document.getElementById('linkWb').value.trim(),
+          ozon: document.getElementById('linkOzon').value.trim(),
+          lamoda: document.getElementById('linkLamoda').value.trim()
+        }
+      };
+
+      if (editId) {
+        data.products = data.products.map((p) => (p.id === editId ? productObj : p));
+      } else {
+        data.products.unshift(productObj);
+      }
+
+      resetForm();
+      saveData();
+    });
+
+    function resetForm() {
+      document.getElementById('productForm').reset();
+      document.getElementById('editProductId').value = '';
+      document.getElementById('formHeading').textContent = 'Добавить карточку товара';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
+    document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+
+    // Экспорт JSON-базы
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'platto-catalog-data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

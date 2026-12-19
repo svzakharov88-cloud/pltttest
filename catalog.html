@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Каталог — PLATTÓ Jewellery</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #9F9D87;
+      color: #000000;
+      overflow-x: hidden;
+    }
+
+    /* ================= ХЕДЕР ================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 64px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      background: #9F9D87;
+      border-bottom: 1px solid #000000;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .header-brand {
+      position: absolute;
+      left: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .mini-logo-img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #000000;
+      font-size: 22px;
+      font-weight: 200;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.6;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      padding: 6px;
+      cursor: pointer;
+      color: #000000;
+    }
+
+    .mobile-menu-btn svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .header-search {
+      position: absolute;
+      right: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      z-index: 105;
+    }
+
+    .header-search-input {
+      width: 0;
+      opacity: 0;
+      padding: 6px 0;
+      border: 1px solid transparent;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #000;
+      font-size: 14px;
+      outline: none;
+      pointer-events: none;
+      transition: 0.3s ease;
+    }
+
+    .header-search.is-open .header-search-input {
+      width: 210px;
+      opacity: 1;
+      padding: 6px 14px;
+      margin-right: 8px;
+      border-color: #000;
+      pointer-events: auto;
+    }
+
+    .header-search-btn {
+      background: none;
+      border: none;
+      padding: 6px;
+      cursor: pointer;
+      color: #000000;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-search-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Мобильное выезжающее меню */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      background: #9F9D87;
+      z-index: 200;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(-100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .mobile-drawer-close {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      font-size: 28px;
+      font-weight: 200;
+      cursor: pointer;
+      color: #000;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mobile-drawer-links a {
+      text-decoration: none;
+      color: #000;
+      font-size: 28px;
+      font-weight: 200;
+      text-transform: uppercase;
+    }
+
+    /* ================= СЕТКА КАТАЛОГА ================= */
+    .catalog-view {
+      padding: 96px 32px 64px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .catalog-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 20px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid #000000;
+    }
+
+    .catalog-title {
+      font-size: 38px;
+      font-weight: 150;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .category-tab {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 300;
+      text-transform: uppercase;
+      color: rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .category-tab:hover,
+    .category-tab.is-active {
+      color: #000000;
+      border-bottom-color: #000000;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px 24px;
+    }
+
+    .grid-card {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      text-decoration: none;
+      color: #000;
+    }
+
+    .grid-card-media {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #ffffff;
+      border: 1px solid #000000;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .grid-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .grid-card:hover .grid-card-media img {
+      transform: scale(1.04);
+    }
+
+    .grid-card-title {
+      font-size: 16px;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+    /* ================= КАРТОЧКА ТОВАРА НА ПК (ГОРИЗОНТАЛЬНАЯ КАРУСЕЛЬ СПРАВА) ================= */
+    .product-view {
+      display: none;
+      width: 100%;
+      height: 100vh;
+      padding-top: 64px;
+      overflow: hidden;
+    }
+
+    .product-view.is-active {
+      display: block;
+    }
+
+    .desktop-product-layout {
+      display: flex;
+      width: 100%;
+      height: calc(100vh - 64px);
+    }
+
+    .desktop-product-info {
+      width: 46%;
+      height: 100%;
+      padding: 36px 48px 48px 32px;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #000000;
+      overflow-y: auto;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: none;
+      padding: 0;
+      margin-bottom: 20px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 300;
+      text-transform: uppercase;
+      color: #000000;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    .back-btn:hover {
+      opacity: 0.6;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 300;
+      text-transform: uppercase;
+      color: rgba(0, 0, 0, 0.65);
+      margin-bottom: 28px;
+    }
+
+    .breadcrumbs span.crumb-link {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .desktop-product-title {
+      font-size: 36px;
+      font-weight: 200;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+    }
+
+    .accordion-group {
+      width: 100%;
+      border-top: 1px solid #000000;
+    }
+
+    .accordion-item {
+      border-bottom: 1px solid #000000;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      padding: 18px 0;
+      background: none;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 300;
+      text-transform: uppercase;
+      color: #000000;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion-icon {
+      font-size: 20px;
+      font-weight: 200;
+      transition: transform 0.3s ease;
+    }
+
+    .accordion-item.is-open .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .accordion-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-item.is-open .accordion-panel {
+      max-height: 600px;
+    }
+
+    .accordion-content {
+      padding: 0 0 22px;
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: #000000;
+    }
+
+    .buy-links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .buy-channel-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border: 1px solid #000000;
+      background: rgba(255, 255, 255, 0.35);
+      text-decoration: none;
+      color: #000000;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .buy-channel-btn:hover {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    /* Горизонтальная карусель фото на ПК справа */
+    .desktop-product-gallery {
+      position: relative;
+      width: 54%;
+      height: 100%;
+      padding: 28px 32px 54px;
+      background: #9F9D87;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .desktop-h-carousel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      border: 1px solid #000000;
+      overflow: hidden;
+    }
+
+    .desktop-h-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .desktop-h-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .desktop-h-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .desktop-h-dots {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .desktop-h-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid #000000;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .desktop-h-dot.is-active {
+      background: #000000;
+      transform: scale(1.25);
+    }
+
+    .mobile-reels-feed {
+      display: none;
+    }
+    /* ================= МОБИЛЬНАЯ ВЕРСИЯ (REELS) ================= */
+    @media (max-width: 768px) {
+      .site-header {
+        padding: 0 16px;
+        justify-content: space-between;
+      }
+
+      .site-header.is-transparent {
+        background: transparent;
+        border-bottom-color: transparent;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .header-brand {
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .mini-logo-img {
+        height: 24px;
+      }
+
+      .header-search {
+        position: static;
+        transform: none;
+      }
+
+      .header-search.is-open .header-search-input {
+        position: absolute;
+        right: 52px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: calc(100vw - 110px);
+        z-index: 120;
+      }
+
+      .catalog-view {
+        padding: 84px 16px 40px;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 12px;
+      }
+
+      .desktop-product-layout {
+        display: none;
+      }
+
+      .product-view.is-active {
+        padding-top: 0;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+      }
+
+      .mobile-reels-feed {
+        display: block;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        overflow-y: scroll;
+        scroll-snap-type: y mandatory;
+        -webkit-overflow-scrolling: touch;
+        position: relative;
+      }
+
+      .mobile-reels-feed::-webkit-scrollbar {
+        display: none;
+      }
+
+      .reel-item {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        background: #ffffff;
+        overflow: hidden;
+      }
+
+      .reel-photos-track {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        overflow-x: scroll;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .reel-photos-track::-webkit-scrollbar {
+        display: none;
+      }
+
+      .reel-photo-slide {
+        flex: 0 0 100%;
+        width: 100%;
+        height: 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+      }
+
+      .reel-photo-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Круглые точки-индикаторы фото вверху */
+      .reel-photo-dots {
+        position: absolute;
+        top: 66px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        z-index: 15;
+        pointer-events: none;
+      }
+
+      .reel-photo-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        border: 1px solid #000000;
+        background: rgba(255, 255, 255, 0.5);
+        transition: background 0.2s ease, transform 0.2s ease;
+      }
+
+      .reel-photo-dot.is-active {
+        background: #000000;
+        transform: scale(1.2);
+      }
+
+      /* Кнопка возврата в каталог без круга и с крупной стрелкой */
+      .reel-exit-btn {
+        position: absolute;
+        top: 74px;
+        left: 14px;
+        z-index: 20;
+        background: none;
+        border: none;
+        padding: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #000000;
+        cursor: pointer;
+      }
+
+      .reel-exit-btn svg {
+        width: 32px;
+        height: 18px;
+        display: block;
+      }
+
+      /* Наименование товара над нижней панелью с лёгким размытием фото под ним */
+      .reel-product-title {
+        position: absolute;
+        left: 14px;
+        bottom: 68px;
+        z-index: 25;
+        padding: 6px 12px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        font-size: 19px;
+        font-weight: 400;
+        text-transform: uppercase;
+        color: #000000;
+        pointer-events: none;
+        transition: bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* При разворачивании разделов название поднимается вместе с ними */
+      .reel-item.is-sheet-open .reel-product-title {
+        bottom: calc(40vh + 10px);
+        bottom: calc(40dvh + 10px);
+      }
+
+      /* Нижний блок разделов (чуть выше — 58px) */
+      .reel-bottom-sheet {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 58px;
+        z-index: 30;
+        background: #9F9D87;
+        border-top: 1px solid #000000;
+        display: flex;
+        flex-direction: column;
+        transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reel-item.is-sheet-open .reel-bottom-sheet {
+        height: 40vh;
+        height: 40dvh;
+      }
+
+      .reel-tabs-bar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        height: 58px;
+        flex-shrink: 0;
+      }
+
+      .reel-tab-btn {
+        height: 100%;
+        background: transparent;
+        border: none;
+        border-right: 1px solid #000000;
+        border-bottom: 1px solid transparent;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: rgba(0, 0, 0, 0.7);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 4px;
+      }
+
+      .reel-tab-btn:last-child {
+        border-right: none;
+      }
+
+      /* При открытой панели у НЕактивных вкладок остаётся линия снизу, а у активной она исчезает */
+      .reel-item.is-sheet-open .reel-tab-btn {
+        border-bottom-color: #000000;
+      }
+
+      .reel-item.is-sheet-open .reel-tab-btn.is-active {
+        border-bottom-color: transparent;
+        color: #000000;
+        font-weight: 600;
+      }
+
+      .reel-sheet-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px 16px 24px;
+        font-size: 14px;
+        font-weight: 300;
+        line-height: 1.55;
+        color: #000000;
+        display: none;
+      }
+
+      .reel-item.is-sheet-open .reel-sheet-body {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <nav class="nav-links">
+      <a href="catalog.html">КАТАЛОГ</a>
+      <a href="index.html#about">О НАС</a>
+      <a href="index.html#contacts">КОНТАКТЫ</a>
+    </nav>
+
+    <a href="index.html" class="header-brand" aria-label="PLATTÓ Jewellery — на главную">
+      <img src="logo.svg" alt="PLATTÓ" class="mini-logo-img">
+    </a>
+
+    <div class="header-search" id="headerSearch">
+      <input type="search" class="header-search-input" id="headerSearchInput" placeholder="Поиск изделий...">
+      <button type="button" class="header-search-btn" id="headerSearchBtn" aria-label="Поиск">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="10.5" cy="10.5" r="7.5"></circle>
+          <line x1="16" y1="16" x2="21.5" y2="21.5"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <button type="button" class="mobile-drawer-close" id="mobileDrawerClose">✕</button>
+    <nav class="mobile-drawer-links">
+      <a href="index.html">ГЛАВНАЯ</a>
+      <a href="catalog.html" id="drawerCatalogLink">КАТАЛОГ</a>
+      <a href="index.html#about">О НАС</a>
+      <a href="index.html#contacts">КОНТАКТЫ</a>
+    </nav>
+    <div style="font-size:12px; opacity:0.6;">© PLATTÓ Jewellery 2026</div>
+  </div>
+
+  <main class="catalog-view" id="catalogView">
+    <div class="catalog-header-bar">
+      <h1 class="catalog-title">Каталог</h1>
+      <div class="category-tabs" id="categoryTabs"></div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <section class="product-view" id="productView">
+    <div class="desktop-product-layout">
+      <div class="desktop-product-info">
+        <button type="button" class="back-btn" id="desktopBackBtn">
+          <span>← НАЗАД В КАТАЛОГ</span>
+        </button>
+
+        <div class="breadcrumbs" id="desktopBreadcrumbs"></div>
+
+        <h2 class="desktop-product-title" id="desktopTitle"></h2>
+
+        <div class="accordion-group">
+          <div class="accordion-item is-open">
+            <button type="button" class="accordion-trigger">
+              <span>Описание</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-content" id="desktopDescription"></div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger">
+              <span>Характеристики</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-content" id="desktopSpecs"></div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger">
+              <span>Купить</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-content">
+                <div class="buy-links-grid" id="desktopBuyLinks"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Горизонтальная карусель фото на компьютере справа -->
+      <div class="desktop-product-gallery" id="desktopGalleryWrap">
+        <div class="desktop-h-carousel">
+          <div class="desktop-h-track" id="desktopHTrack"></div>
+        </div>
+        <div class="desktop-h-dots" id="desktopHDots"></div>
+      </div>
+    </div>
+
+    <!-- Мобильная лента Reels -->
+    <div class="mobile-reels-feed" id="mobileReelsFeed"></div>
+  </section>
+  <script>
+    const DEFAULT_STORE_DATA = {
+      categories: [
+        { id: 'necklaces', name: 'Колье' },
+        { id: 'pendants', name: 'Подвески' },
+        { id: 'rings', name: 'Кольца' },
+        { id: 'bracelets', name: 'Браслеты' },
+        { id: 'earrings', name: 'Серьги' }
+      ],
+      contacts: {
+        phone: '+7 989 845 99 88',
+        telegram: 'https://t.me',
+        max: 'https://max.ru'
+      },
+      products: [
+        {
+          id: 'p1',
+          categoryId: 'necklaces',
+          title: 'Колье Sculpted Bone',
+          description: 'Скульптурное колье ручной работы из серебра 925 пробы с органической фактурой.',
+          specs: 'Материал: Серебро 925 пробы\nПокрытие: Родий / Позолота 18К\nВес: 14.2 г\nДлина цепи: 42–47 см',
+          photos: ['contentphoto-1.jpg', 'pendant-gold-%26103702.jpg'],
+          links: { wb: 'https://wildberries.ru', ozon: 'https://ozon.ru', lamoda: '' }
+        },
+        {
+          id: 'p2',
+          categoryId: 'rings',
+          title: 'Кольцо Raw Signet',
+          description: 'Массивное кольцо-печатка с неровными краями, отлитое вручную.',
+          specs: 'Материал: Серебро 925 пробы\nВес: 9.8 г\nРазмеры: 16.5 – 19.5',
+          photos: ['contentphoto-ring.jpg', 'contentphoto-ring-2.jpg'],
+          links: { wb: 'https://wildberries.ru', ozon: '', lamoda: 'https://lamoda.ru' }
+        },
+        {
+          id: 'p3',
+          categoryId: 'bracelets',
+          title: 'Браслет Fluid Link',
+          description: 'Браслет со звеньями плавной формы и фирменной застёжкой PLATTÓ.',
+          specs: 'Материал: Серебро 925 пробы\nДлина: 17–20 см\nРучная полировка',
+          photos: ['contentphoto-bracelet.jpeg', 'contentphoto-bracelet-2.jpg'],
+          links: { wb: '', ozon: 'https://ozon.ru', lamoda: '' }
+        },
+        {
+          id: 'p4',
+          categoryId: 'earrings',
+          title: 'Серьги Drop Form',
+          description: 'Лёгкие пустотелые серьги с зеркальной поверхностью.',
+          specs: 'Материал: Серебро 925 пробы\nЗастёжка: Конго\nВес пары: 6.4 г',
+          photos: ['contentphoto-earrings.jpg', 'contentphoto-earrings-2.jpg'],
+          links: { wb: 'https://wildberries.ru', ozon: 'https://ozon.ru', lamoda: 'https://lamoda.ru' }
+        }
+      ]
+    };
+
+    function loadStoreData() {
+      try {
+        const saved = localStorage.getItem('platto_store_data');
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return DEFAULT_STORE_DATA;
+    }
+
+    const storeData = loadStoreData();
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    const siteHeader = document.getElementById('siteHeader');
+    const catalogView = document.getElementById('catalogView');
+    const productView = document.getElementById('productView');
+    const categoryTabsEl = document.getElementById('categoryTabs');
+    const productsGridEl = document.getElementById('productsGrid');
+
+    function buildBuyChannelsHTML(product) {
+      const links = product.links || {};
+      const contacts = storeData.contacts || DEFAULT_STORE_DATA.contacts;
+      let html = '';
+
+      if (links.wb) html += `<a href="${links.wb}" target="_blank" rel="noopener" class="buy-channel-btn"><span>WILDBERRIES</span><span>→</span></a>`;
+      if (links.ozon) html += `<a href="${links.ozon}" target="_blank" rel="noopener" class="buy-channel-btn"><span>OZON</span><span>→</span></a>`;
+      if (links.lamoda) html += `<a href="${links.lamoda}" target="_blank" rel="noopener" class="buy-channel-btn"><span>LAMODA</span><span>→</span></a>`;
+      if (contacts.telegram) html += `<a href="${contacts.telegram}" target="_blank" rel="noopener" class="buy-channel-btn"><span>ТЕЛЕГРАММ</span><span>→</span></a>`;
+      if (contacts.max) html += `<a href="${contacts.max}" target="_blank" rel="noopener" class="buy-channel-btn"><span>МАКС</span><span>→</span></a>`;
+      if (contacts.phone) {
+        const cleanTel = contacts.phone.replace(/[^+\d]/g, '');
+        html += `<a href="tel:${cleanTel}" class="buy-channel-btn"><span>${contacts.phone}</span><span>ПОЗВОНИТЬ</span></a>`;
+      }
+      return html;
+    }
+
+    function getFilteredProducts() {
+      return storeData.products.filter((p) => {
+        const matchCat = activeCategory === 'all' || p.categoryId === activeCategory;
+        const matchSearch = !searchQuery || p.title.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+    }
+
+    function renderCategoryTabs() {
+      let html = `<button type="button" class="category-tab ${activeCategory === 'all' ? 'is-active' : ''}" data-cat="all">Все</button>`;
+      storeData.categories.forEach((cat) => {
+        html += `<button type="button" class="category-tab ${activeCategory === cat.id ? 'is-active' : ''}" data-cat="${cat.id}">${cat.name}</button>`;
+      });
+      categoryTabsEl.innerHTML = html;
+
+      categoryTabsEl.querySelectorAll('.category-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategoryTabs();
+          renderCatalogGrid();
+        });
+      });
+    }
+
+    function renderCatalogGrid() {
+      const items = getFilteredProducts();
+      if (items.length === 0) {
+        productsGridEl.innerHTML = `<div style="grid-column: 1/-1; padding: 40px 0; opacity: 0.6;">Товары не найдены</div>`;
+        return;
+      }
+
+      productsGridEl.innerHTML = items.map((item) => `
+        <article class="grid-card" data-id="${item.id}">
+          <div class="grid-card-media">
+            <img src="${(item.photos && item.photos[0]) || ''}" alt="${item.title}">
+          </div>
+          <h3 class="grid-card-title">${item.title}</h3>
+        </article>
+      `).join('');
+
+      productsGridEl.querySelectorAll('.grid-card').forEach((card) => {
+        card.addEventListener('click', () => openProductCard(card.dataset.id));
+      });
+    }
+
+    // Горизонтальная карусель на ПК
+    let hSlideIndex = 0;
+    let hTotalSlides = 0;
+    let hWheelLock = false;
+
+    function goToDesktopSlide(idx) {
+      if (hTotalSlides === 0) return;
+      hSlideIndex = (idx + hTotalSlides) % hTotalSlides;
+      const track = document.getElementById('desktopHTrack');
+      const dots = document.querySelectorAll('.desktop-h-dot');
+      track.style.transform = `translateX(-${hSlideIndex * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === hSlideIndex));
+    }
+
+    const galleryWrap = document.getElementById('desktopGalleryWrap');
+    galleryWrap.addEventListener('wheel', (e) => {
+      if (hTotalSlides <= 1) return;
+      e.preventDefault();
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (hWheelLock || Math.abs(delta) < 12) return;
+      hWheelLock = true;
+      goToDesktopSlide(delta > 0 ? hSlideIndex + 1 : hSlideIndex - 1);
+      setTimeout(() => { hWheelLock = false; }, 550);
+    }, { passive: false });
+    function openProductCard(productId) {
+      const filtered = getFilteredProducts();
+      const product = filtered.find((p) => p.id === productId) || storeData.products[0];
+      if (!product) return;
+
+      const catObj = storeData.categories.find((c) => c.id === product.categoryId);
+      const catName = catObj ? catObj.name : 'Каталог';
+
+      document.getElementById('desktopBreadcrumbs').innerHTML = `
+        <span class="crumb-link" id="crumbHome">Главная</span> /
+        <span class="crumb-link" id="crumbCatalog">Каталог</span> /
+        <span class="crumb-link" id="crumbCat">${catName}</span> /
+        <span>${product.title}</span>
+      `;
+      document.getElementById('desktopTitle').textContent = product.title;
+      document.getElementById('desktopDescription').textContent = product.description || '';
+      document.getElementById('desktopSpecs').innerHTML = (product.specs || '').replace(/\n/g, '<br>');
+      document.getElementById('desktopBuyLinks').innerHTML = buildBuyChannelsHTML(product);
+
+      const photos = product.photos && product.photos.length ? product.photos : [''];
+      hTotalSlides = photos.length;
+      hSlideIndex = 0;
+
+      const hTrack = document.getElementById('desktopHTrack');
+      const hDots = document.getElementById('desktopHDots');
+      hTrack.style.transform = 'translateX(0)';
+      hTrack.innerHTML = photos.map((src) => `
+        <div class="desktop-h-slide">
+          <img src="${src}" alt="${product.title}">
+        </div>
+      `).join('');
+
+      hDots.innerHTML = photos.length > 1
+        ? photos.map((_, i) => `<button type="button" class="desktop-h-dot ${i === 0 ? 'is-active' : ''}" data-hidx="${i}" aria-label="Фото ${i + 1}"></button>`).join('')
+        : '';
+
+      hDots.querySelectorAll('.desktop-h-dot').forEach((dot) => {
+        dot.addEventListener('click', () => goToDesktopSlide(Number(dot.dataset.hidx)));
+      });
+
+      document.getElementById('crumbHome').onclick = () => window.location.href = 'index.html';
+      document.getElementById('crumbCatalog').onclick = closeProductCard;
+      document.getElementById('crumbCat').onclick = () => {
+        activeCategory = product.categoryId;
+        closeProductCard();
+      };
+
+      const reelsFeed = document.getElementById('mobileReelsFeed');
+      reelsFeed.innerHTML = filtered.map((item) => {
+        const itemPhotos = item.photos && item.photos.length ? item.photos : [''];
+        return `
+          <div class="reel-item" data-product-id="${item.id}">
+            ${itemPhotos.length > 1 ? `
+              <div class="reel-photo-dots">
+                ${itemPhotos.map((_, idx) => `<div class="reel-photo-dot ${idx === 0 ? 'is-active' : ''}"></div>`).join('')}
+              </div>
+            ` : ''}
+
+            <button type="button" class="reel-exit-btn" aria-label="Вернуться в каталог">
+              <svg viewBox="0 0 32 18" fill="none" stroke="currentColor" stroke-width="1.3">
+                <line x1="31" y1="9" x2="2" y2="9"></line>
+                <polyline points="9,2 2,9 9,16"></polyline>
+              </svg>
+            </button>
+
+            <div class="reel-photos-track">
+              ${itemPhotos.map((src) => `<div class="reel-photo-slide"><img src="${src}" alt="${item.title}"></div>`).join('')}
+            </div>
+
+            <div class="reel-product-title">${item.title}</div>
+
+            <div class="reel-bottom-sheet">
+              <div class="reel-tabs-bar">
+                <button type="button" class="reel-tab-btn" data-tab="desc">Описание</button>
+                <button type="button" class="reel-tab-btn" data-tab="specs">Характеристики</button>
+                <button type="button" class="reel-tab-btn" data-tab="buy">Купить</button>
+              </div>
+              <div class="reel-sheet-body"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      reelsFeed.querySelectorAll('.reel-item').forEach((reel) => {
+        const itemData = filtered.find((p) => p.id === reel.dataset.productId);
+        const track = reel.querySelector('.reel-photos-track');
+        const dots = reel.querySelectorAll('.reel-photo-dot');
+        const sheet = reel.querySelector('.reel-bottom-sheet');
+        const sheetBody = reel.querySelector('.reel-sheet-body');
+        const tabBtns = reel.querySelectorAll('.reel-tab-btn');
+
+        reel.querySelector('.reel-exit-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeProductCard();
+        });
+
+        track.addEventListener('scroll', () => {
+          const slideIdx = Math.round(track.scrollLeft / track.clientWidth);
+          dots.forEach((d, i) => d.classList.toggle('is-active', i === slideIdx));
+        }, { passive: true });
+
+        tabBtns.forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const tab = btn.dataset.tab;
+            const alreadyActive = btn.classList.contains('is-active');
+            tabBtns.forEach((b) => b.classList.remove('is-active'));
+
+            if (alreadyActive) {
+              reel.classList.remove('is-sheet-open');
+              return;
+            }
+
+            btn.classList.add('is-active');
+            if (tab === 'desc') {
+              sheetBody.textContent = itemData.description || '';
+            } else if (tab === 'specs') {
+              sheetBody.innerHTML = (itemData.specs || '').replace(/\n/g, '<br>');
+            } else if (tab === 'buy') {
+              sheetBody.innerHTML = `<div class="buy-links-grid">${buildBuyChannelsHTML(itemData)}</div>`;
+            }
+            reel.classList.add('is-sheet-open');
+          });
+        });
+
+        // Сворачивание разделов при нажатии на любую область вне самого развёрнутого блока
+        reel.addEventListener('click', (e) => {
+          if (reel.classList.contains('is-sheet-open') && !sheet.contains(e.target)) {
+            reel.classList.remove('is-sheet-open');
+            tabBtns.forEach((b) => b.classList.remove('is-active'));
+          }
+        });
+      });
+
+      catalogView.style.display = 'none';
+      productView.classList.add('is-active');
+      siteHeader.classList.add('is-transparent');
+      window.scrollTo(0, 0);
+
+      const targetReel = reelsFeed.querySelector(`.reel-item[data-product-id="${product.id}"]`);
+      if (targetReel) targetReel.scrollIntoView({ behavior: 'auto' });
+    }
+
+    function closeProductCard() {
+      productView.classList.remove('is-active');
+      siteHeader.classList.remove('is-transparent');
+      catalogView.style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => trigger.parentElement.classList.toggle('is-open'));
+    });
+
+    document.getElementById('desktopBackBtn').addEventListener('click', closeProductCard);
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileDrawerClose = document.getElementById('mobileDrawerClose');
+
+    mobileMenuBtn.addEventListener('click', () => mobileDrawer.classList.add('is-open'));
+    mobileDrawerClose.addEventListener('click', () => mobileDrawer.classList.remove('is-open'));
+    document.getElementById('drawerCatalogLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      mobileDrawer.classList.remove('is-open');
+      closeProductCard();
+    });
+
+    const searchBox = document.getElementById('headerSearch');
+    const searchBtn = document.getElementById('headerSearchBtn');
+    const searchInput = document.getElementById('headerSearchInput');
+
+    searchBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = searchBox.classList.toggle('is-open');
+      if (isOpen) {
+        searchInput.focus();
+      } else {
+        searchInput.value = '';
+        searchQuery = '';
+        renderCatalogGrid();
+      }
+    });
+
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value.trim();
+      if (productView.classList.contains('is-active')) closeProductCard();
+      renderCatalogGrid();
+    });
+
+    const initialHash = window.location.hash.replace('#', '');
+    if (storeData.categories.some((c) => c.id === initialHash)) {
+      activeCategory = initialHash;
+    }
+
+    renderCategoryTabs();
+    renderCatalogGrid();
+  </script>
+</body>
+</html>
