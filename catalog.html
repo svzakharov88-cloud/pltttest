@@ -4,10 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Каталог — PLATTÓ Jewellery</title>
-  <!-- Фавикон для современных браузеров -->
   <link rel="icon" type="image/svg+xml" href="logo-short.svg" />
-  
-  <!-- Иконка при сохранении сайта на экран iPhone / iPad -->
   <link rel="apple-touch-icon" sizes="180x180" href="logo-short.svg" />
   <style>
     * {
@@ -23,6 +20,11 @@
       background: #9F9D87;
       color: #000000;
       overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
     }
 
     /* ================= ХЕДЕР ================= */
@@ -185,6 +187,8 @@
 
     /* ================= СЕТКА КАТАЛОГА ================= */
     .catalog-view {
+      flex: 1;
+      width: 100%;
       padding: 96px 32px 64px;
       max-width: 1440px;
       margin: 0 auto;
@@ -273,13 +277,11 @@
       font-weight: 400;
       text-transform: uppercase;
     }
-    /* ================= КАРТОЧКА ТОВАРА НА ПК (ГОРИЗОНТАЛЬНАЯ КАРУСЕЛЬ СПРАВА) ================= */
+    /* ================= КАРТОЧКА ТОВАРА НА ПК ================= */
     .product-view {
       display: none;
       width: 100%;
-      height: 100vh;
       padding-top: 64px;
-      overflow: hidden;
     }
 
     .product-view.is-active {
@@ -430,7 +432,6 @@
       color: #ffffff;
     }
 
-    /* Горизонтальная карусель фото на ПК справа */
     .desktop-product-gallery {
       position: relative;
       width: 54%;
@@ -504,6 +505,95 @@
     .mobile-reels-feed {
       display: none;
     }
+    /* ================= ФУТЕР ================= */
+    .site-footer {
+      width: 100%;
+      padding: 40px 32px 28px;
+      background: #9F9D87;
+      border-top: 1px solid #000000;
+      color: #000000;
+    }
+
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .footer-brand-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-logo-img {
+      height: 26px;
+      width: auto;
+      display: block;
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      font-weight: 300;
+      opacity: 0.75;
+    }
+
+    .footer-cols {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.6;
+    }
+
+    .footer-col a {
+      text-decoration: none;
+      color: #000000;
+      font-size: 15px;
+      font-weight: 300;
+      text-transform: uppercase;
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-col a:hover {
+      opacity: 0.6;
+    }
+
+    .footer-bottom {
+      padding-top: 18px;
+      border-top: 1px solid rgba(0, 0, 0, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 300;
+      opacity: 0.75;
+    }
+
     /* ================= МОБИЛЬНАЯ ВЕРСИЯ (REELS) ================= */
     @media (max-width: 768px) {
       .site-header {
@@ -570,6 +660,10 @@
         overflow: hidden;
       }
 
+      body.is-mobile-reel-open .site-footer {
+        display: none;
+      }
+
       .mobile-reels-feed {
         display: block;
         width: 100%;
@@ -627,7 +721,6 @@
         object-fit: cover;
       }
 
-      /* Круглые точки-индикаторы фото вверху */
       .reel-photo-dots {
         position: absolute;
         top: 66px;
@@ -654,7 +747,6 @@
         transform: scale(1.2);
       }
 
-      /* Кнопка возврата в каталог без круга и с крупной стрелкой */
       .reel-exit-btn {
         position: absolute;
         top: 74px;
@@ -676,32 +768,74 @@
         display: block;
       }
 
-      /* Наименование товара над нижней панелью с лёгким размытием фото под ним */
+      /* 1. Наименование товара над нижней панелью БЕЗ полупрозрачной подложки */
       .reel-product-title {
         position: absolute;
-        left: 14px;
-        bottom: 68px;
+        left: 16px;
+        right: 68px;
+        bottom: 70px;
         z-index: 25;
-        padding: 6px 12px;
-        border-radius: 6px;
-        background: rgba(255, 255, 255, 0.35);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        font-size: 19px;
+        padding: 0;
+        background: transparent;
+        font-size: 20px;
         font-weight: 400;
+        line-height: 1.2;
         text-transform: uppercase;
         color: #000000;
         pointer-events: none;
         transition: bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      /* При разворачивании разделов название поднимается вместе с ними */
       .reel-item.is-sheet-open .reel-product-title {
-        bottom: calc(40vh + 10px);
-        bottom: calc(40dvh + 10px);
+        bottom: calc(40vh + 12px);
+        bottom: calc(40dvh + 12px);
       }
 
-      /* Нижний блок разделов (чуть выше — 58px) */
+      /* 3. Кнопки справа без фона: Избранное и Переслать */
+      .reel-side-actions {
+        position: absolute;
+        right: 14px;
+        bottom: 72px;
+        z-index: 26;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        transition: bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reel-item.is-sheet-open .reel-side-actions {
+        bottom: calc(40vh + 14px);
+        bottom: calc(40dvh + 14px);
+      }
+
+      .reel-action-btn {
+        background: transparent;
+        border: none;
+        padding: 4px;
+        cursor: pointer;
+        color: #000000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+
+      .reel-action-btn:active {
+        transform: scale(0.9);
+      }
+
+      .reel-action-btn svg {
+        width: 26px;
+        height: 26px;
+        display: block;
+      }
+
+      .reel-fav-btn.is-liked svg path {
+        fill: #000000;
+      }
+
+      /* 2 & 4. Нижний блок вкладок: полупрозрачный в свёрнутом виде, непрозрачный при разворачивании, верхние углы закруглены */
       .reel-bottom-sheet {
         position: absolute;
         left: 0;
@@ -709,16 +843,23 @@
         bottom: 0;
         height: 58px;
         z-index: 30;
-        background: #9F9D87;
+        background: rgba(159, 157, 135, 0.65);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
         border-top: 1px solid #000000;
+        border-radius: 14px 14px 0 0;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
-        transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
       }
 
       .reel-item.is-sheet-open .reel-bottom-sheet {
         height: 40vh;
         height: 40dvh;
+        background: #9F9D87;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
       }
 
       .reel-tabs-bar {
@@ -734,12 +875,13 @@
         border: none;
         border-right: 1px solid #000000;
         border-bottom: 1px solid transparent;
+        border-radius: 14px 14px 0 0;
         font-family: inherit;
         font-size: 11px;
         font-weight: 400;
         letter-spacing: 0.03em;
         text-transform: uppercase;
-        color: rgba(0, 0, 0, 0.7);
+        color: rgba(0, 0, 0, 0.8);
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -751,7 +893,6 @@
         border-right: none;
       }
 
-      /* При открытой панели у НЕактивных вкладок остаётся линия снизу, а у активной она исчезает */
       .reel-item.is-sheet-open .reel-tab-btn {
         border-bottom-color: #000000;
       }
@@ -776,36 +917,45 @@
       .reel-item.is-sheet-open .reel-sheet-body {
         display: block;
       }
+
+      .site-footer {
+        padding: 32px 16px 24px;
+      }
+
+      .footer-cols {
+        gap: 28px;
+      }
     }
   </style>
 </head>
 <body>
 
+  <!-- ХЕДЕР -->
   <header class="site-header" id="siteHeader">
     <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <line x1="3" y1="7" x2="21" y2="7"></line>
         <line x1="3" y1="12" x2="21" y2="12"></line>
         <line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
     </button>
 
-    <nav class="nav-links">
-      <a href="catalog.html">КАТАЛОГ</a>
-      <a href="index.html#about">О НАС</a>
-      <a href="index.html#contacts">КОНТАКТЫ</a>
-    </nav>
-
-    <a href="index.html" class="header-brand" aria-label="PLATTÓ Jewellery — на главную">
-      <img src="logo.svg" alt="PLATTÓ" class="mini-logo-img">
+    <a href="index.html" class="header-brand" aria-label="PLATTÓ">
+      <img src="mini-logo.svg" alt="PLATTÓ" class="mini-logo-img" />
     </a>
 
+    <nav class="nav-links">
+      <a href="catalog.html" id="headerCatalogLink">КАТАЛОГ</a>
+      <a href="index.html#about">О НАС</a>
+      <a href="#info">ИНФО</a>
+    </nav>
+
     <div class="header-search" id="headerSearch">
-      <input type="search" class="header-search-input" id="headerSearchInput" placeholder="Поиск изделий...">
-      <button type="button" class="header-search-btn" id="headerSearchBtn" aria-label="Поиск">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <circle cx="10.5" cy="10.5" r="7.5"></circle>
-          <line x1="16" y1="16" x2="21.5" y2="21.5"></line>
+      <input type="search" class="header-search-input" id="headerSearchInput" placeholder="Поиск по названию..." aria-label="Поиск" />
+      <button type="button" class="header-search-btn" id="headerSearchBtn" aria-label="Открыть поиск">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
         </svg>
       </button>
     </div>
@@ -819,7 +969,7 @@
       <a href="index.html#about">О НАС</a>
       <a href="index.html#contacts">КОНТАКТЫ</a>
     </nav>
-    <div style="font-size:12px; opacity:0.6;">© PLATTÓ Jewellery 2026</div>
+    <div style="font-size: 13px; opacity: 0.7;">© PLATTÓ Jewellery 2026</div>
   </div>
 
   <main class="catalog-view" id="catalogView">
@@ -833,12 +983,8 @@
   <section class="product-view" id="productView">
     <div class="desktop-product-layout">
       <div class="desktop-product-info">
-        <button type="button" class="back-btn" id="desktopBackBtn">
-          <span>← НАЗАД В КАТАЛОГ</span>
-        </button>
-
+        <button type="button" class="back-btn" id="desktopBackBtn">← НАЗАД В КАТАЛОГ</button>
         <div class="breadcrumbs" id="desktopBreadcrumbs"></div>
-
         <h2 class="desktop-product-title" id="desktopTitle"></h2>
 
         <div class="accordion-group">
@@ -876,7 +1022,6 @@
         </div>
       </div>
 
-      <!-- Горизонтальная карусель фото на компьютере справа -->
       <div class="desktop-product-gallery" id="desktopGalleryWrap">
         <div class="desktop-h-carousel">
           <div class="desktop-h-track" id="desktopHTrack"></div>
@@ -885,9 +1030,38 @@
       </div>
     </div>
 
-    <!-- Мобильная лента Reels -->
     <div class="mobile-reels-feed" id="mobileReelsFeed"></div>
   </section>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <img src="mini-logo.svg" alt="PLATTÓ" class="footer-logo-img" />
+          <p class="footer-tagline">Украшения ручной работы из серебра 925 пробы</p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <span class="footer-col-title">Навигация</span>
+            <a href="index.html">Главная</a>
+            <a href="catalog.html" id="footerCatalogLink">Каталог</a>
+            <a href="index.html#about">О нас</a>
+            <a href="index.html#contacts">Контакты</a>
+          </div>
+
+          <div class="footer-col" id="footerContactsCol">
+            <span class="footer-col-title">Связаться с нами</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© PLATTÓ Jewellery, 2026</span>
+        <span>Все права защищены</span>
+      </div>
+    </div>
+  </footer>
   <script>
     const DEFAULT_STORE_DATA = {
       categories: [
@@ -950,7 +1124,23 @@
       return DEFAULT_STORE_DATA;
     }
 
+    function loadFavorites() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem('platto_favorites') || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveFavorites(list) {
+      try {
+        localStorage.setItem('platto_favorites', JSON.stringify(list));
+      } catch (e) {}
+    }
+
     const storeData = loadStoreData();
+    let favorites = loadFavorites();
     let activeCategory = 'all';
     let searchQuery = '';
 
@@ -959,6 +1149,24 @@
     const productView = document.getElementById('productView');
     const categoryTabsEl = document.getElementById('categoryTabs');
     const productsGridEl = document.getElementById('productsGrid');
+
+    function renderFooterContacts() {
+      const contacts = storeData.contacts || DEFAULT_STORE_DATA.contacts;
+      const col = document.getElementById('footerContactsCol');
+      if (!col) return;
+      let html = `<span class="footer-col-title">Связаться с нами</span>`;
+      if (contacts.phone) {
+        const cleanTel = contacts.phone.replace(/[^+\d]/g, '');
+        html += `<a href="tel:${cleanTel}">${contacts.phone}</a>`;
+      }
+      if (contacts.telegram) {
+        html += `<a href="${contacts.telegram}" target="_blank" rel="noopener">Telegram</a>`;
+      }
+      if (contacts.max) {
+        html += `<a href="${contacts.max}" target="_blank" rel="noopener">MAX</a>`;
+      }
+      col.innerHTML = html;
+    }
 
     function buildBuyChannelsHTML(product) {
       const links = product.links || {};
@@ -1021,8 +1229,6 @@
         card.addEventListener('click', () => openProductCard(card.dataset.id));
       });
     }
-
-    // Горизонтальная карусель на ПК
     let hSlideIndex = 0;
     let hTotalSlides = 0;
     let hWheelLock = false;
@@ -1046,18 +1252,19 @@
       goToDesktopSlide(delta > 0 ? hSlideIndex + 1 : hSlideIndex - 1);
       setTimeout(() => { hWheelLock = false; }, 550);
     }, { passive: false });
+
     function openProductCard(productId) {
       const filtered = getFilteredProducts();
-      const product = filtered.find((p) => p.id === productId) || storeData.products[0];
+      const product = filtered.find((p) => p.id === productId) || storeData.products.find((p) => p.id === productId);
       if (!product) return;
 
       const catObj = storeData.categories.find((c) => c.id === product.categoryId);
       const catName = catObj ? catObj.name : 'Каталог';
 
       document.getElementById('desktopBreadcrumbs').innerHTML = `
-        <span class="crumb-link" id="crumbHome">Главная</span> /
-        <span class="crumb-link" id="crumbCatalog">Каталог</span> /
-        <span class="crumb-link" id="crumbCat">${catName}</span> /
+        <span class="crumb-link" id="crumbHome">Главная</span> / 
+        <span class="crumb-link" id="crumbCatalog">Каталог</span> / 
+        <span class="crumb-link" id="crumbCat">${catName}</span> / 
         <span>${product.title}</span>
       `;
       document.getElementById('desktopTitle').textContent = product.title;
@@ -1096,6 +1303,7 @@
       const reelsFeed = document.getElementById('mobileReelsFeed');
       reelsFeed.innerHTML = filtered.map((item) => {
         const itemPhotos = item.photos && item.photos.length ? item.photos : [''];
+        const isLiked = favorites.includes(item.id);
         return `
           <div class="reel-item" data-product-id="${item.id}">
             ${itemPhotos.length > 1 ? `
@@ -1104,10 +1312,10 @@
               </div>
             ` : ''}
 
-            <button type="button" class="reel-exit-btn" aria-label="Вернуться в каталог">
-              <svg viewBox="0 0 32 18" fill="none" stroke="currentColor" stroke-width="1.3">
-                <line x1="31" y1="9" x2="2" y2="9"></line>
-                <polyline points="9,2 2,9 9,16"></polyline>
+            <button type="button" class="reel-exit-btn" aria-label="Назад в каталог">
+              <svg viewBox="0 0 32 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="30" y1="9" x2="2" y2="9"></line>
+                <polyline points="9 2 2 9 9 16"></polyline>
               </svg>
             </button>
 
@@ -1116,6 +1324,21 @@
             </div>
 
             <div class="reel-product-title">${item.title}</div>
+
+            <div class="reel-side-actions">
+              <button type="button" class="reel-action-btn reel-fav-btn ${isLiked ? 'is-liked' : ''}" aria-label="Добавить в избранное">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+
+              <button type="button" class="reel-action-btn reel-share-btn" aria-label="Поделиться товаром">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
 
             <div class="reel-bottom-sheet">
               <div class="reel-tabs-bar">
@@ -1128,7 +1351,6 @@
           </div>
         `;
       }).join('');
-
       reelsFeed.querySelectorAll('.reel-item').forEach((reel) => {
         const itemData = filtered.find((p) => p.id === reel.dataset.productId);
         const track = reel.querySelector('.reel-photos-track');
@@ -1136,10 +1358,43 @@
         const sheet = reel.querySelector('.reel-bottom-sheet');
         const sheetBody = reel.querySelector('.reel-sheet-body');
         const tabBtns = reel.querySelectorAll('.reel-tab-btn');
+        const favBtn = reel.querySelector('.reel-fav-btn');
+        const shareBtn = reel.querySelector('.reel-share-btn');
 
         reel.querySelector('.reel-exit-btn').addEventListener('click', (e) => {
           e.stopPropagation();
           closeProductCard();
+        });
+
+        favBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = favorites.indexOf(itemData.id);
+          if (idx === -1) {
+            favorites.push(itemData.id);
+            favBtn.classList.add('is-liked');
+          } else {
+            favorites.splice(idx, 1);
+            favBtn.classList.remove('is-liked');
+          }
+          saveFavorites(favorites);
+        });
+
+        shareBtn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const shareUrl = `${window.location.origin}${window.location.pathname}#${itemData.id}`;
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: `${itemData.title} — PLATTÓ Jewellery`,
+                text: itemData.description || itemData.title,
+                url: shareUrl
+              });
+            } catch (err) {}
+          } else if (navigator.clipboard) {
+            try {
+              await navigator.clipboard.writeText(shareUrl);
+            } catch (err) {}
+          }
         });
 
         track.addEventListener('scroll', () => {
@@ -1171,7 +1426,6 @@
           });
         });
 
-        // Сворачивание разделов при нажатии на любую область вне самого развёрнутого блока
         reel.addEventListener('click', (e) => {
           if (reel.classList.contains('is-sheet-open') && !sheet.contains(e.target)) {
             reel.classList.remove('is-sheet-open');
@@ -1183,6 +1437,7 @@
       catalogView.style.display = 'none';
       productView.classList.add('is-active');
       siteHeader.classList.add('is-transparent');
+      document.body.classList.add('is-mobile-reel-open');
       window.scrollTo(0, 0);
 
       const targetReel = reelsFeed.querySelector(`.reel-item[data-product-id="${product.id}"]`);
@@ -1192,6 +1447,7 @@
     function closeProductCard() {
       productView.classList.remove('is-active');
       siteHeader.classList.remove('is-transparent');
+      document.body.classList.remove('is-mobile-reel-open');
       catalogView.style.display = 'block';
       window.scrollTo(0, 0);
     }
@@ -1212,6 +1468,30 @@
       e.preventDefault();
       mobileDrawer.classList.remove('is-open');
       closeProductCard();
+    });
+
+    const headerCatalogLink = document.getElementById('headerCatalogLink');
+    if (headerCatalogLink) {
+      headerCatalogLink.addEventListener('click', (e) => {
+        if (productView.classList.contains('is-active')) {
+          e.preventDefault();
+          closeProductCard();
+        }
+      });
+    }
+
+    const footerCatalogLink = document.getElementById('footerCatalogLink');
+    if (footerCatalogLink) {
+      footerCatalogLink.addEventListener('click', (e) => {
+        if (productView.classList.contains('is-active')) {
+          e.preventDefault();
+          closeProductCard();
+        }
+      });
+    }
+
+    document.querySelectorAll('a[href="#info"]').forEach((link) => {
+      link.addEventListener('click', (e) => e.preventDefault());
     });
 
     const searchBox = document.getElementById('headerSearch');
@@ -1241,8 +1521,13 @@
       activeCategory = initialHash;
     }
 
+    renderFooterContacts();
     renderCategoryTabs();
     renderCatalogGrid();
+
+    if (storeData.products.some((p) => p.id === initialHash)) {
+      openProductCard(initialHash);
+    }
   </script>
 </body>
 </html>
