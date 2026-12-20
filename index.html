@@ -1259,7 +1259,7 @@
     <nav class="nav-links">
       <a href="catalog.html">КАТАЛОГ</a>
       <a href="#about">О НАС</a>
-      <a href="#contacts">ИНФО</a>
+      <a href="#info">ИНФО</a>
     </nav>
 
     <a href="#" class="header-brand" aria-label="PLATTÓ Jewellery — наверх">
@@ -1687,6 +1687,12 @@
           });
         });
 
+        // Заглушка для кнопки ИНФО в хедере, пока не добавлена ссылка на страницу
+        document.querySelectorAll('a[href="#info"]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+          });
+        });
 
         function getCurrentSectionIndex() {
           const scrollPos = window.scrollY + window.innerHeight * 0.5;
