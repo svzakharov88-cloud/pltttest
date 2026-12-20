@@ -817,12 +817,12 @@
         display: block;
       }
 
-      /* 1. Наименование товара над нижней панелью БЕЗ полупрозрачной подложки */
+            /* Наименование товара над нижней капсулой (без подложки) */
       .reel-product-title {
         position: absolute;
         left: 16px;
         right: 68px;
-        bottom: 70px;
+        bottom: 84px;
         z-index: 25;
         padding: 0;
         background: transparent;
@@ -836,15 +836,15 @@
       }
 
       .reel-item.is-sheet-open .reel-product-title {
-        bottom: calc(40vh + 12px);
-        bottom: calc(40dvh + 12px);
+        bottom: calc(33.33vh + 36px);
+        bottom: calc(33.33dvh + 36px);
       }
 
-      /* 3. Кнопки справа без фона: Избранное и Переслать */
+      /* Кнопки справа без фона: Избранное и Переслать */
       .reel-side-actions {
         position: absolute;
         right: 14px;
-        bottom: 72px;
+        bottom: 86px;
         z-index: 26;
         display: flex;
         flex-direction: column;
@@ -854,8 +854,8 @@
       }
 
       .reel-item.is-sheet-open .reel-side-actions {
-        bottom: calc(40vh + 14px);
-        bottom: calc(40dvh + 14px);
+        bottom: calc(33.33vh + 38px);
+        bottom: calc(33.33dvh + 38px);
       }
 
       .reel-action-btn {
@@ -867,7 +867,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: transform 0.2s ease, opacity 0.2s ease;
+        transition: transform 0.2s ease;
       }
 
       .reel-action-btn:active {
@@ -884,76 +884,110 @@
         fill: #000000;
       }
 
-            /* 2 & 4. Каждая вкладка отдельно закруглена сверху с обеих сторон */
+      /* Чёрный треугольник вершиной вниз над блоком (появляется при открытии) */
+      .reel-collapse-triangle {
+        position: absolute;
+        left: 50%;
+        bottom: calc(33.33vh + 16px);
+        bottom: calc(33.33dvh + 16px);
+        transform: translateX(-50%) translateY(8px);
+        z-index: 32;
+        background: transparent;
+        border: none;
+        padding: 8px 16px;
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reel-item.is-sheet-open .reel-collapse-triangle {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .reel-collapse-triangle svg {
+        width: 18px;
+        height: 11px;
+        display: block;
+      }
+
+      /* Вытянутая полоса-капсула, закруглённая с двух сторон, полупрозрачный основной фон */
       .reel-bottom-sheet {
         position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 58px;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        height: 54px;
         z-index: 30;
-        background: transparent;
+        background: rgba(159, 157, 135, 0.65);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid #000000;
+        border-radius: 27px;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
         transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
+      /* При нажатии на кнопку блок раздвигается на 1/3 экрана */
       .reel-item.is-sheet-open .reel-bottom-sheet {
-        height: 40vh;
-        height: 40dvh;
+        height: 33.33vh;
+        height: 33.33dvh;
       }
 
+      /* Полоса с тремя графическими кнопками остаётся вверху блока */
       .reel-tabs-bar {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0;
-        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        height: 52px;
+        padding: 0 12px;
         flex-shrink: 0;
       }
 
+      /* Кнопки на основном фоне, но НЕ прозрачном (#9F9D87) */
       .reel-tab-btn {
-        height: 100%;
-        background: rgba(159, 157, 135, 0.65);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #9F9D87;
         border: 1px solid #000000;
-        border-bottom: none;
-        border-radius: 14px 14px 0 0;
-        font-family: inherit;
-        font-size: 11px;
-        font-weight: 400;
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
-        color: rgba(0, 0, 0, 0.85);
+        color: #000000;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 0 4px;
-        transition: background 0.25s ease;
+        padding: 0;
+        transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
       }
 
-      .reel-item.is-sheet-open .reel-tab-btn {
-        background: #9F9D87;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        border-bottom: 1px solid #000000;
+      .reel-tab-btn:active {
+        transform: scale(0.92);
       }
 
-      .reel-item.is-sheet-open .reel-tab-btn.is-active {
-        border-bottom-color: transparent;
-        color: #000000;
-        font-weight: 600;
+      .reel-tab-btn svg {
+        width: 18px;
+        height: 18px;
+        display: block;
       }
 
+      .reel-tab-btn.is-active {
+        background: #000000;
+        color: #9F9D87;
+      }
+
+      /* Контент внутри раскрытого полупрозрачного блока */
       .reel-sheet-body {
         flex: 1;
         overflow-y: auto;
-        padding: 16px 16px 24px;
-        background: #9F9D87;
+        padding: 8px 18px 18px;
+        border-top: 1px solid rgba(0, 0, 0, 0.25);
         font-size: 14px;
-        font-weight: 300;
-        line-height: 1.55;
+        font-weight: 400;
+        line-height: 1.5;
         color: #000000;
         display: none;
       }
@@ -1442,17 +1476,41 @@
               </button>
             </div>
 
+            <button type="button" class="reel-collapse-triangle" aria-label="Свернуть описание">
+              <svg viewBox="0 0 18 11" fill="#000000">
+                <polygon points="0,0 18,0 9,11"></polygon>
+              </svg>
+            </button>
+
             <div class="reel-bottom-sheet">
               <div class="reel-tabs-bar">
-                <button type="button" class="reel-tab-btn" data-tab="desc">Описание</button>
-                <button type="button" class="reel-tab-btn" data-tab="specs">Характеристики</button>
-                <button type="button" class="reel-tab-btn" data-tab="buy">Купить</button>
+                <button type="button" class="reel-tab-btn" data-tab="desc" aria-label="Описание">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                  </svg>
+                </button>
+
+                <button type="button" class="reel-tab-btn" data-tab="specs" aria-label="Характеристики">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="4" x2="12" y2="15"></line>
+                    <circle cx="12" cy="19.5" r="1" fill="currentColor"></circle>
+                  </svg>
+                </button>
+
+                <button type="button" class="reel-tab-btn" data-tab="buy" aria-label="Купить">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 20V4h5.5a4.5 4.5 0 0 1 0 9H6"></path>
+                    <line x1="6" y1="16.5" x2="14" y2="16.5"></line>
+                  </svg>
+                </button>
               </div>
               <div class="reel-sheet-body"></div>
             </div>
           </div>
         `;
       }).join('');
+      
       reelsFeed.querySelectorAll('.reel-item').forEach((reel) => {
         const itemData = filtered.find((p) => p.id === reel.dataset.productId);
         const track = reel.querySelector('.reel-photos-track');
@@ -1534,6 +1592,26 @@
             tabBtns.forEach((b) => b.classList.remove('is-active'));
           }
         });
+
+        const collapseTriangle = reel.querySelector('.reel-collapse-triangle');
+
+        const closeSheet = () => {
+          reel.classList.remove('is-sheet-open');
+          tabBtns.forEach((b) => b.classList.remove('is-active'));
+        };
+
+        collapseTriangle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeSheet();
+        });
+
+        reel.addEventListener('click', (e) => {
+          if (reel.classList.contains('is-sheet-open') && !sheet.contains(e.target)) {
+            closeSheet();
+          }
+        });
+
+        
       });
 
       catalogView.style.display = 'none';
