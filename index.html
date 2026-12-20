@@ -1549,24 +1549,78 @@
         });
       }
 
-      // === 2. ПАРАЛЛАКС ФОНА В СТОРОНУ ДВИЖЕНИЯ КУРСОРА ===
+            // === 2 & 3. ПАРАЛЛАКС ОТ МЫШИ (ДЕСКТОП) И ГИРОСКОПА (МОБИЛЬНЫЕ) ===
       const heroSection = document.getElementById('heroBrand');
       const backPhoto = document.getElementById('backMainPhoto');
       const frontPhoto = document.getElementById('frontMainPhoto');
 
-      if (heroSection && backPhoto && frontPhoto) {
-        let mouseX = 0, mouseY = 0;
-        let currentX = 0, currentY = 0;
+      const peepholeBox = document.getElementById('peepholeShowcase');
+      const peepholeBack = document.getElementById('peepholeBack');
+      const peepholeBackInv = document.getElementById('peepholeBackInv');
 
-        window.addEventListener('mousemove', (e) => {
-          mouseX = (e.clientX / window.innerWidth) - 0.5;
-          mouseY = (e.clientY / window.innerHeight) - 0.5;
-        }, { passive: true });
+      let targetX = 0, targetY = 0;
+      let currentX = 0, currentY = 0;
 
-        function animateParallax() {
-          currentX += (mouseX - currentX) * 0.08;
-          currentY += (mouseY - currentY) * 0.08;
+      // 1) Управление мышью на десктопе
+      window.addEventListener('mousemove', (e) => {
+        targetX = (e.clientX / window.innerWidth) - 0.5;
+        targetY = (e.clientY / window.innerHeight) - 0.5;
+      }, { passive: true });
 
+      // 2) Управление гироскопом на мобильных устройствах
+      let baseBeta = null;
+      let baseGamma = null;
+
+      function handleOrientation(e) {
+        if (e.gamma === null || e.beta === null) return;
+
+        // Запоминаем естественный угол наклона руки при первом считывании
+        if (baseGamma === null) baseGamma = e.gamma;
+        if (baseBeta === null) baseBeta = e.beta;
+
+        const deltaGamma = e.gamma - baseGamma; // наклон влево-вправо
+        const deltaBeta = e.beta - baseBeta;    // наклон вперёд-назад
+
+        // Ограничиваем диапазон +-25 градусов и нормализуем в [-0.5 ... 0.5]
+        const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+        targetX = clamp(deltaGamma, -25, 25) / 50;
+        targetY = clamp(deltaBeta, -25, 25) / 50;
+      }
+
+      function enableGyroscope() {
+        if (typeof DeviceOrientationEvent === 'undefined') return;
+
+        // Для iOS 13+ требуется запрос разрешения по клику/касанию
+        if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+          const requestIOSPermission = () => {
+            DeviceOrientationEvent.requestPermission()
+              .then((state) => {
+                if (state === 'granted') {
+                  window.addEventListener('deviceorientation', handleOrientation, { passive: true });
+                }
+              })
+              .catch(() => {});
+            window.removeEventListener('touchstart', requestIOSPermission);
+            window.removeEventListener('click', requestIOSPermission);
+          };
+
+          window.addEventListener('touchstart', requestIOSPermission, { once: true, passive: true });
+          window.addEventListener('click', requestIOSPermission, { once: true });
+        } else {
+          // Android и остальные браузеры
+          window.addEventListener('deviceorientation', handleOrientation, { passive: true });
+        }
+      }
+
+      enableGyroscope();
+
+      // Единый цикл анимации для обеих сцен
+      function animateParallax() {
+        currentX += (targetX - currentX) * 0.08;
+        currentY += (targetY - currentY) * 0.08;
+
+        // Первый экран (Hero)
+        if (heroSection && backPhoto && frontPhoto) {
           const scrollY = window.scrollY;
           const heroHeight = heroSection.offsetHeight || window.innerHeight;
           const scrollProgress = Math.min(Math.max(scrollY / heroHeight, 0), 1);
@@ -1578,40 +1632,22 @@
 
           const frontY = scrollY * 0.1;
           frontPhoto.style.transform = `translate3d(-50%, ${frontY}px, 0)`;
-
-          requestAnimationFrame(animateParallax);
         }
 
-        animateParallax();
-      }
-
-      // === 3. ПАРАЛЛАКС И СИНХРОННОЕ МЕРЦАНИЕ ВТОРОГО БЛОКА ===
-      const peepholeBox = document.getElementById('peepholeShowcase');
-      const peepholeBack = document.getElementById('peepholeBack');
-      const peepholeBackInv = document.getElementById('peepholeBackInv');
-
-      if (peepholeBox && peepholeBack && peepholeBackInv) {
-        let pMouseX = 0, pMouseY = 0;
-        let pCurrentX = 0, pCurrentY = 0;
-
-        window.addEventListener('mousemove', (e) => {
-          pMouseX = (e.clientX / window.innerWidth) - 0.5;
-          pMouseY = (e.clientY / window.innerHeight) - 0.5;
-        }, { passive: true });
-
-        function animatePeepholeParallax() {
-          pCurrentX += (pMouseX - pCurrentX) * 0.08;
-          pCurrentY += (pMouseY - pCurrentY) * 0.08;
-
-          const bgTransform = `translate3d(${pCurrentX * 38}px, ${pCurrentY * 26}px, 0) scale(1.06)`;
+        // Второй экран (Peephole)
+        if (peepholeBox && peepholeBack && peepholeBackInv) {
+          const bgTransform = `translate3d(${currentX * 38}px, ${currentY * 26}px, 0) scale(1.06)`;
           peepholeBack.style.transform = bgTransform;
           peepholeBackInv.style.transform = bgTransform;
-
-          requestAnimationFrame(animatePeepholeParallax);
         }
 
-        animatePeepholeParallax();
+        requestAnimationFrame(animateParallax);
+      }
 
+      animateParallax();
+
+      // Мерцание второго блока (остаётся без изменений)
+      if (peepholeBox) {
         const triggerPeepholeFlash = () => {
           const nextDelay = 1500 + Math.random() * 3200;
 
