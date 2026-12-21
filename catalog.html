@@ -55,7 +55,7 @@
     }
 
     .mini-logo-img {
-      height: 32px;
+      height: 30px;
       width: auto;
       display: block;
     }
@@ -671,7 +671,7 @@
       }
 
       .mini-logo-img {
-        height: 24px;
+        height: 28px;
       }
 
       .header-search {
@@ -833,6 +833,44 @@
         color: #000000;
         pointer-events: none;
         transition: bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+            .reel-side-actions {
+        position: absolute;
+        right: 14px;
+        bottom: 86px;
+        z-index: 26;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        transition: bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reel-action-btn {
+        background: transparent;
+        border: none;
+        padding: 4px;
+        cursor: pointer;
+        color: #000000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease;
+      }
+
+      .reel-action-btn:active {
+        transform: scale(0.9);
+      }
+
+      .reel-action-btn svg {
+        width: 26px;
+        height: 26px;
+        display: block;
+      }
+
+      .reel-fav-btn.is-liked svg path {
+        fill: #000000;
       }
 
       .reel-item.is-sheet-open .reel-product-title {
@@ -1553,13 +1591,6 @@
           });
         });
 
-        reel.addEventListener('click', (e) => {
-          if (reel.classList.contains('is-sheet-open') && !sheet.contains(e.target)) {
-            reel.classList.remove('is-sheet-open');
-            tabBtns.forEach((b) => b.classList.remove('is-active'));
-          }
-        });
-
         const collapseTriangle = reel.querySelector('.reel-collapse-triangle');
 
         const closeSheet = () => {
@@ -1578,7 +1609,6 @@
           }
         });
 
-        
       });
 
       // Автоматическое сворачивание блока с информацией при перелистывании на другой товар
