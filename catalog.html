@@ -1576,6 +1576,24 @@
         
       });
 
+      // Автоматическое сворачивание блока с информацией при перелистывании на другой товар
+      let lastActiveReelIdx = filtered.findIndex((p) => p.id === product.id);
+      if (lastActiveReelIdx < 0) lastActiveReelIdx = 0;
+
+      reelsFeed.onscroll = () => {
+        const reelHeight = reelsFeed.clientHeight;
+        if (!reelHeight) return;
+
+        const currentIdx = Math.round(reelsFeed.scrollTop / reelHeight);
+        if (currentIdx !== lastActiveReelIdx) {
+          lastActiveReelIdx = currentIdx;
+          reelsFeed.querySelectorAll('.reel-item.is-sheet-open').forEach((openReel) => {
+            openReel.classList.remove('is-sheet-open');
+            openReel.querySelectorAll('.reel-tab-btn').forEach((b) => b.classList.remove('is-active'));
+          });
+        }
+      };
+
       catalogView.style.display = 'none';
       productView.classList.add('is-active');
       siteHeader.classList.add('is-transparent');
