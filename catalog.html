@@ -1598,6 +1598,30 @@
           tabBtns.forEach((b) => b.classList.remove('is-active'));
         };
 
+        let sheetTouchStartY = 0;
+        let sheetStartScrollTop = 0;
+
+        sheet.addEventListener('touchstart', (e) => {
+          if (!reel.classList.contains('is-sheet-open')) return;
+          sheetTouchStartY = e.touches[0].clientY;
+          sheetStartScrollTop = sheetBody.scrollTop;
+        }, { passive: true });
+
+        sheet.addEventListener('touchend', (e) => {
+          if (!reel.classList.contains('is-sheet-open')) return;
+          const deltaY = e.changedTouches[0].clientY - sheetTouchStartY;
+
+          if (deltaY > 45 && sheetStartScrollTop <= 0) {
+            closeSheet();
+          }
+        }, { passive: true });
+        // ---> КОНЕЦ ВСТАВКИ <---
+
+        collapseTriangle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeSheet();
+        });
+
         collapseTriangle.addEventListener('click', (e) => {
           e.stopPropagation();
           closeSheet();
