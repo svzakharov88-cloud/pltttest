@@ -845,32 +845,37 @@
         bottom: calc(50dvh + 38px);
       }
 
-      /* Чёрный треугольник вершиной вниз над развёрнутым блоком (на 1/2 экрана) */
+      /* Чёрный треугольник вершиной вниз — движется и появляется как часть анимации блока */
       .reel-collapse-triangle {
         position: absolute;
         left: 50%;
-        bottom: calc(50vh + 16px);
-        bottom: calc(50dvh + 16px);
-        transform: translateX(-50%) translateY(8px);
+        bottom: 66px;
+        transform: translateX(-50%) scaleY(0.4);
+        transform-origin: bottom center;
         z-index: 32;
         background: transparent;
         border: none;
-        padding: 8px 16px;
+        padding: 8px 16px 4px;
         cursor: pointer;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        transition:
+          bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.25s ease,
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .reel-item.is-sheet-open .reel-collapse-triangle {
+        bottom: calc(50vh + 12px);
+        bottom: calc(50dvh + 12px);
         opacity: 1;
         pointer-events: auto;
-        transform: translateX(-50%) translateY(0);
+        transform: translateX(-50%) scaleY(1);
       }
 
       .reel-collapse-triangle svg {
         width: 18px;
-        height: 11px;
+        height: 8px;
         display: block;
       }
 
@@ -1438,8 +1443,8 @@
             </div>
 
             <button type="button" class="reel-collapse-triangle" aria-label="Свернуть описание">
-              <svg viewBox="0 0 18 11" fill="#000000">
-                <polygon points="0,0 18,0 9,11"></polygon>
+              <svg viewBox="0 0 18 8" fill="#000000">
+                <polygon points="0,0 18,0 9,8"></polygon>
               </svg>
             </button>
 
