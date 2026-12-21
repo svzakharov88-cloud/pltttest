@@ -931,6 +931,8 @@
         border: 1px solid #000000;
         border-radius: 27px;
         overflow: hidden;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
         display: flex;
         flex-direction: column;
         transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1607,15 +1609,24 @@
           sheetStartScrollTop = sheetBody.scrollTop;
         }, { passive: true });
 
+        sheet.addEventListener('touchmove', (e) => {
+          if (!reel.classList.contains('is-sheet-open')) return;
+          const deltaY = e.touches[0].clientY - sheetTouchStartY;
+
+          // Блокируем прокрутку ленты/экрана, если тянем вниз из верхней точки текста или по панели кнопок
+          if (deltaY > 0 && (sheetStartScrollTop <= 0 || !sheetBody.contains(e.target))) {
+            if (e.cancelable) e.preventDefault();
+          }
+        }, { passive: false });
+
         sheet.addEventListener('touchend', (e) => {
           if (!reel.classList.contains('is-sheet-open')) return;
           const deltaY = e.changedTouches[0].clientY - sheetTouchStartY;
 
-          if (deltaY > 45 && sheetStartScrollTop <= 0) {
+          if (deltaY > 45 && (sheetStartScrollTop <= 0 || !sheetBody.contains(e.target))) {
             closeSheet();
           }
         }, { passive: true });
-        // ---> КОНЕЦ ВСТАВКИ <---
 
         collapseTriangle.addEventListener('click', (e) => {
           e.stopPropagation();
