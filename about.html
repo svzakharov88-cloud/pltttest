@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>О нас — PLATTÓ Jewellery</title>
+  <link rel="icon" type="image/svg+xml" href="logo-short.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="logo-short.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #9F9D87;
+      color: #000000;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= ХЕДЕР ================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 64px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      background: #9F9D87;
+      border-bottom: 1px solid #000000;
+      transition: background 0.3s ease, border-color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .site-header.is-hidden {
+      opacity: 0;
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    .header-brand {
+      position: absolute;
+      left: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .mini-logo-img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #000000;
+      font-size: 22px;
+      font-weight: 200;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.6;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      padding: 6px;
+      cursor: pointer;
+      color: #000000;
+    }
+
+    .mobile-menu-btn svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .header-search {
+      position: absolute;
+      right: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      z-index: 105;
+    }
+
+    .header-search-input {
+      width: 0;
+      opacity: 0;
+      padding: 6px 0;
+      border: 1px solid transparent;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #000;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      pointer-events: none;
+      transition: 0.3s ease;
+    }
+
+    .header-search.is-open .header-search-input {
+      width: 210px;
+      opacity: 1;
+      padding: 6px 14px;
+      margin-right: 8px;
+      border-color: #000;
+      pointer-events: auto;
+    }
+
+    .header-search-btn {
+      background: none;
+      border: none;
+      padding: 6px;
+      cursor: pointer;
+      color: #000000;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-search-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Мобильное выезжающее меню */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      background: #9F9D87;
+      z-index: 200;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(-100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .mobile-drawer-close {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      font-size: 28px;
+      font-weight: 200;
+      cursor: pointer;
+      color: #000;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mobile-drawer-links a {
+      text-decoration: none;
+      color: #000;
+      font-size: 28px;
+      font-weight: 200;
+      text-transform: uppercase;
+    }
+
+    /* ================= ОСНОВНОЙ БЛОК О НАС ================= */
+    .about-view {
+      flex: 1 0 auto;
+      width: 100%;
+      min-height: 100vh;
+      padding: 96px 32px 80px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .about-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid #000000;
+    }
+
+    .about-title {
+      font-size: 38px;
+      font-weight: 150;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .about-subtitle {
+      font-size: 14px;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.7;
+    }
+
+    .about-manifesto {
+      max-width: 960px;
+      font-size: 32px;
+      font-weight: 200;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      margin-bottom: 64px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #000000;
+      border-bottom: 1px solid #000000;
+      margin-bottom: 64px;
+    }
+
+    .about-pillar {
+      padding: 32px 28px 36px 0;
+      border-right: 1px solid #000000;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .about-pillar:not(:first-child) {
+      padding-left: 28px;
+    }
+
+    .about-pillar:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .about-pillar-num {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      opacity: 0.6;
+    }
+
+    .about-pillar-title {
+      font-size: 20px;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .about-pillar-text {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    .about-story {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-story-label {
+      font-size: 15px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .about-story-body {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .about-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 14px 24px;
+      border: 1px solid #000000;
+      text-decoration: none;
+      color: #000000;
+      font-size: 14px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      align-self: flex-start;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .about-cta-link:hover {
+      background: #000000;
+      color: #9F9D87;
+    }
+    /* ================= ПОЛНОЭКРАННЫЙ ФУТЕР (КАК В КАТАЛОГЕ И НА ГЛАВНОЙ) ================= */
+    .site-footer {
+      width: 100%;
+      min-height: 100vh;
+      padding: 40px 32px;
+      background: #9F9D87;
+      border-top: 1px solid #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+      color: #000000;
+    }
+
+    .footer-logo-wrap {
+      width: 100%;
+    }
+
+    .footer-logo-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .footer-columns {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin: auto 0;
+      padding: 36px 0;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col--left {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .footer-col--right {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .footer-link {
+      text-decoration: none;
+      color: #000000;
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      transition: opacity 0.25s ease;
+    }
+
+    .footer-link--sub {
+      font-size: 17px;
+      opacity: 0.85;
+    }
+
+    .footer-link:hover {
+      opacity: 0.55;
+    }
+
+    .footer-bottom {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      min-height: 60px;
+    }
+
+    .footer-legal {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: #000000;
+      text-align: left;
+    }
+
+    .back-to-top-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+      color: #000000;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: opacity 0.25s ease;
+    }
+
+    .back-to-top-btn:hover {
+      opacity: 0.65;
+    }
+
+    .back-to-top-arrow {
+      width: 14px;
+      height: 36px;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .back-to-top-btn:hover .back-to-top-arrow {
+      transform: translateY(-6px);
+    }
+
+    .footer-top-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+    }
+
+    /* ================= МОБИЛЬНАЯ ВЕРСИЯ ================= */
+    @media (max-width: 768px) {
+      .site-header {
+        padding: 0 16px;
+        justify-content: space-between;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .header-brand {
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .mini-logo-img {
+        height: 30px;
+      }
+
+      .header-search {
+        position: static;
+        transform: none;
+      }
+
+      .header-search.is-open .header-search-input {
+        position: absolute;
+        right: 52px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: calc(100vw - 110px);
+        z-index: 120;
+      }
+
+      .about-view {
+        padding: 84px 16px 56px;
+      }
+
+      .about-header-bar {
+        margin-bottom: 32px;
+      }
+
+      .about-manifesto {
+        font-size: 22px;
+        line-height: 1.4;
+        margin-bottom: 40px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        margin-bottom: 44px;
+      }
+
+      .about-pillar {
+        padding: 24px 0;
+        border-right: none;
+        border-bottom: 1px solid #000000;
+      }
+
+      .about-pillar:not(:first-child) {
+        padding-left: 0;
+      }
+
+      .about-pillar:last-child {
+        border-bottom: none;
+      }
+
+      .about-story {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .about-story-body {
+        font-size: 15px;
+      }
+
+      .site-footer {
+        padding: 28px 20px 32px;
+      }
+
+      .footer-columns {
+        flex-direction: column;
+        gap: 28px;
+        padding: 28px 0;
+      }
+
+      .footer-col--right {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .footer-link {
+        font-size: 17px;
+      }
+
+      .footer-link--sub {
+        font-size: 14px;
+      }
+
+      .footer-bottom {
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .footer-top-btn {
+        position: static;
+        transform: none;
+      }
+
+      .footer-legal {
+        width: 100%;
+        text-align: center;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ХЕДЕР -->
+  <header class="site-header" id="siteHeader">
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <line x1="3" y1="7" x2="21" y2="7"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="17" x2="21" y2="17"></line>
+      </svg>
+    </button>
+
+    <a href="index.html" class="header-brand" aria-label="PLATTÓ">
+      <img src="logo.svg" alt="PLATTÓ" class="mini-logo-img" />
+    </a>
+
+    <nav class="nav-links">
+      <a href="catalog.html">КАТАЛОГ</a>
+      <a href="about.html">О НАС</a>
+      <a href="info.html">ИНФО</a>
+    </nav>
+
+    <div class="header-search" id="headerSearch">
+      <input type="search" class="header-search-input" id="headerSearchInput" placeholder="Поиск по каталогу..." aria-label="Поиск" />
+      <button type="button" class="header-search-btn" id="headerSearchBtn" aria-label="Открыть поиск">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- МОБИЛЬНОЕ ВЫЕЗЖАЮЩЕЕ МЕНЮ -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <button type="button" class="mobile-drawer-close" id="mobileDrawerClose">✕</button>
+    <nav class="mobile-drawer-links">
+      <a href="index.html">ГЛАВНАЯ</a>
+      <a href="catalog.html">КАТАЛОГ</a>
+      <a href="about.html" id="drawerAboutLink">О НАС</a>
+      <a href="info.html">ИНФО</a>
+      <a href="index.html#contacts">КОНТАКТЫ</a>
+    </nav>
+    <div style="font-size: 13px; opacity: 0.7;">© PLATTÓ Jewellery 2026</div>
+  </div>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ СТРАНИЦЫ О НАС -->
+  <main class="about-view" id="aboutView">
+    <div class="about-header-bar">
+      <h1 class="about-title">О нас</h1>
+      <span class="about-subtitle">PLATTÓ Jewellery — авторские украшения из серебра</span>
+    </div>
+
+    <p class="about-manifesto">
+      PLATTÓ — ювелирный бренд на стыке скульптуры и телесной пластики. Мы работаем с серебром 925 пробы так, словно оно сохраняет память о прикосновении: без избыточной декоративности, с уважением к неровностям, живым линиям и весу металла.
+    </p>
+
+    <section class="about-grid" aria-label="Философия бренда">
+      <div class="about-pillar">
+        <span class="about-pillar-num">01</span>
+        <h2 class="about-pillar-title">Органическая форма</h2>
+        <p class="about-pillar-text">
+          В основе каждого изделия лежат природные силуэты — обточенные водой камни, костяная пластика, слепки и следы ручной лепки в воске. Форма рождается из тактильного ощущения, а не из чертёжной симметрии.
+        </p>
+      </div>
+
+      <div class="about-pillar">
+        <span class="about-pillar-num">02</span>
+        <h2 class="about-pillar-title">Ручная работа</h2>
+        <p class="about-pillar-text">
+          Все модели создаются вручную и выпускаются небольшими партиями. Каждое кольцо, колье или пара серёг проходит индивидуальную доработку и полировку, поэтому двух абсолютно одинаковых изделий не существует.
+        </p>
+      </div>
+
+      <div class="about-pillar">
+        <span class="about-pillar-num">03</span>
+        <h2 class="about-pillar-title">Честный материал</h2>
+        <p class="about-pillar-text">
+          Мы используем стерлинговое серебро 925 пробы с защитным родированием или стойкой позолотой 18К. Украшения созданы для ежедневного контакта с кожей и со временем только глубже раскрывают свой характер.
+        </p>
+      </div>
+    </section>
+
+    <section class="about-story">
+      <h2 class="about-story-label">Подход и мастерская</h2>
+      <div class="about-story-body">
+        <p>
+          Для нас украшение — это не сезонный аксессуар, а самостоятельный арт-объект, который становится продолжением тела. В коллекциях PLATTÓ массивные литые объёмы соседствуют с вытянутыми, почти графичными линиями, позволяя сочетать изделия между собой в любом ритме.
+        </p>
+        <p>
+          От первого эскиза в воске до финальной полировки и фирменной упаковки каждое изделие проходит контроль в нашей мастерской. Мы также выполняем индивидуальную подгонку размеров и принимаем заказы на персональные серии.
+        </p>
+        <a href="catalog.html" class="about-cta-link">
+          <span>Перейти в каталог</span>
+          <span>→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ПОЛНОЭКРАННЫЙ ФУТЕР -->
+  <footer class="site-footer" id="footerSection">
+    <div class="footer-logo-wrap">
+      <img src="logo.svg" alt="PLATTÓ" class="footer-logo-img">
+    </div>
+
+    <div class="footer-columns">
+      <nav class="footer-col footer-col--left" aria-label="Категории каталога">
+        <a href="catalog.html" class="footer-link">КАТАЛОГ</a>
+        <a href="catalog.html#necklaces" class="footer-link footer-link--sub">КОЛЬЕ</a>
+        <a href="catalog.html#pendants" class="footer-link footer-link--sub">ПОДВЕСКИ</a>
+        <a href="catalog.html#rings" class="footer-link footer-link--sub">КОЛЬЦА</a>
+        <a href="catalog.html#bracelets" class="footer-link footer-link--sub">БРАСЛЕТЫ</a>
+        <a href="catalog.html#earrings" class="footer-link footer-link--sub">СЕРЬГИ</a>
+      </nav>
+
+      <nav class="footer-col footer-col--right" aria-label="Информация">
+        <a href="index.html#contacts" class="footer-link">КОНТАКТЫ</a>
+        <a href="about.html" class="footer-link">О НАС</a>
+        <a href="info.html#return" class="footer-link">ДОСТАВКА И ВОЗВРАТ</a>
+        <a href="info.html#privacy" class="footer-link">ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="footer-link">ИНСТАГРАМ</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        © Platto (Платто) 2026.<br>
+        ИП Козлов Олег Игоревич, ИНН 772970872862
+      </div>
+
+      <button type="button" class="back-to-top-btn footer-top-btn" id="footerBackToTopBtn" aria-label="Вернуться в начало страницы">
+        <svg class="back-to-top-arrow" viewBox="0 0 14 36" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          <line x1="7" y1="36" x2="7" y2="2"></line>
+          <polyline points="2,7 7,1.5 12,7"></polyline>
+        </svg>
+        <span>ВВЕРХ</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const siteHeader = document.getElementById('siteHeader');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileDrawerClose = document.getElementById('mobileDrawerClose');
+
+    mobileMenuBtn.addEventListener('click', () => mobileDrawer.classList.add('is-open'));
+    mobileDrawerClose.addEventListener('click', () => mobileDrawer.classList.remove('is-open'));
+    document.getElementById('drawerAboutLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      mobileDrawer.classList.remove('is-open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Поиск в хедере перенаправляет в каталог
+    const searchBox = document.getElementById('headerSearch');
+    const searchBtn = document.getElementById('headerSearchBtn');
+    const searchInput = document.getElementById('headerSearchInput');
+
+    searchBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = searchBox.classList.toggle('is-open');
+      if (isOpen) searchInput.focus();
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && searchInput.value.trim()) {
+        window.location.href = `catalog.html`;
+      }
+    });
+
+    // Скрытие хедера на футере и кнопка «ВВЕРХ»
+    const footerSection = document.getElementById('footerSection');
+    const footerBackToTopBtn = document.getElementById('footerBackToTopBtn');
+
+    function updateHeaderVisibility() {
+      if (!siteHeader || !footerSection) return;
+      const isOnFooter = window.scrollY + window.innerHeight * 0.5 >= footerSection.offsetTop;
+      siteHeader.classList.toggle('is-hidden', isOnFooter);
+    }
+
+    window.addEventListener('scroll', updateHeaderVisibility, { passive: true });
+
+    if (footerBackToTopBtn) {
+      footerBackToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  </script>
+</body>
+</html>
