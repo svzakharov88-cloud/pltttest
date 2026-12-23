@@ -280,15 +280,34 @@
     .info-cards-list {
       display: flex;
       flex-direction: column;
-      gap: 24px;
-      max-width: 960px;
+      gap: 28px;
+      width: 100%;
+    }
+
+    /* Строка на десктопе: заголовок слева по центру высоты + блок с рамкой справа */
+    .info-row {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 820px);
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      scroll-margin-top: 165px;
+    }
+
+    .info-row-heading {
+      font-size: 26px;
+      font-weight: 200;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: #000000;
+      transition: opacity 0.25s ease;
     }
 
     .info-card {
-      scroll-margin-top: 165px;
-      padding: 80px 80px;
+      padding: 32px 36px;
       border: 1px solid #000000;
-      border-radius: 48px;
+      border-radius: 16px;
       background: transparent;
       transition: background 0.3s ease;
     }
@@ -297,14 +316,8 @@
       background: rgba(255, 255, 255, 0.16);
     }
 
-    .info-card-heading {
-      font-size: 24px;
-      font-weight: 200;
-      text-transform: uppercase;
-      letter-spacing: -0.01em;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+    .info-row.is-active .info-card {
+      background: rgba(255, 255, 255, 0.16);
     }
 
     .info-card-body {
@@ -528,16 +541,31 @@
         gap: 16px;
       }
 
-      .info-card {
-        scroll-margin-top: 195px;
-        padding: 22px 20px;
+      .info-row {
+        display: block;
+        border: 1px solid #000000;
         border-radius: 14px;
+        padding: 22px 20px;
+        background: transparent;
+        transition: background 0.3s ease;
       }
 
-      .info-card-heading {
+      .info-row.is-active {
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .info-row-heading {
         font-size: 19px;
-        padding-bottom: 12px;
         margin-bottom: 14px;
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .info-card {
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        background: transparent !important;
       }
 
       .info-card-body {
@@ -798,8 +826,8 @@
       infoTabsEl.querySelectorAll('.info-tab').forEach((link) => {
         link.classList.toggle('is-active', link.dataset.target === id);
       });
-      infoCardsListEl.querySelectorAll('.info-card').forEach((card) => {
-        card.classList.toggle('is-active', card.id === id);
+      infoCardsListEl.querySelectorAll('.info-row').forEach((row) => {
+        row.classList.toggle('is-active', row.id === id);
       });
     }
 
@@ -810,15 +838,27 @@
         renderInfoPage();
       }
 
-      const targetCard = document.getElementById(targetId);
-      if (!targetCard) return;
+      const targetRow = document.getElementById(targetId);
+      if (!targetRow) return;
 
       isAutoScrolling = true;
       clearTimeout(scrollReleaseTimer);
 
       setActiveSection(targetId);
       history.replaceState(null, '', `#${targetId}`);
-      targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Точно вычисляем нижнюю границу закреплённой панели навигации + расстояние между блоками (gap)
+      const listGap = parseFloat(getComputedStyle(infoCardsListEl).rowGap) || 16;
+      const barBottom = infoHeaderBar
+        ? infoHeaderBar.getBoundingClientRect().bottom
+        : (siteHeader ? siteHeader.offsetHeight : 64);
+
+      const targetTop = window.scrollY + targetRow.getBoundingClientRect().top - barBottom - listGap;
+
+      window.scrollTo({
+        top: Math.max(0, targetTop),
+        behavior: 'smooth'
+      });
 
       scrollReleaseTimer = setTimeout(() => {
         isAutoScrolling = false;
@@ -843,9 +883,11 @@
       }
 
       infoCardsListEl.innerHTML = visibleSections.map((sec, idx) => `
-        <section class="info-card ${idx === 0 ? 'is-active' : ''}" id="${sec.id}">
-          <h2 class="info-card-heading">${sec.title}</h2>
-          <div class="info-card-body">${sec.content}</div>
+        <section class="info-row ${idx === 0 ? 'is-active' : ''}" id="${sec.id}">
+          <h2 class="info-row-heading">${sec.title}</h2>
+          <div class="info-card">
+            <div class="info-card-body">${sec.content}</div>
+          </div>
         </section>
       `).join('');
 
@@ -860,20 +902,20 @@
     function updateActiveTabOnScroll() {
       if (isAutoScrolling) return;
 
-      const cards = document.querySelectorAll('.info-card');
-      if (!cards.length) return;
+      const rows = document.querySelectorAll('.info-row');
+      if (!rows.length) return;
 
-      const headerOffset = (infoHeaderBar ? infoHeaderBar.getBoundingClientRect().bottom : 140) + 32;
-      let currentId = cards[0].id;
+      const listGap = parseFloat(getComputedStyle(infoCardsListEl).rowGap) || 16;
+      const headerOffset = (infoHeaderBar ? infoHeaderBar.getBoundingClientRect().bottom : 140) + listGap + 12;
+      let currentId = rows[0].id;
 
-      // Если доскроллили до конца блока карточек — активируем последний раздел
-      const lastCard = cards[cards.length - 1];
-      if (lastCard.getBoundingClientRect().top <= window.innerHeight * 0.45) {
-        currentId = lastCard.id;
+      const lastRow = rows[rows.length - 1];
+      if (lastRow.getBoundingClientRect().top <= window.innerHeight * 0.45) {
+        currentId = lastRow.id;
       } else {
-        cards.forEach((card) => {
-          if (card.getBoundingClientRect().top <= headerOffset) {
-            currentId = card.id;
+        rows.forEach((row) => {
+          if (row.getBoundingClientRect().top <= headerOffset) {
+            currentId = row.id;
           }
         });
       }
