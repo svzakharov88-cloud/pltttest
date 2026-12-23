@@ -18,6 +18,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     html, body {
       width: 100%;
       min-height: 100vh;
@@ -27,7 +31,7 @@
       overflow-x: hidden;
     }
 
-    body {
+   body {
       display: flex;
       flex-direction: column;
     }
@@ -197,12 +201,12 @@
       text-transform: uppercase;
     }
 
-    /* ================= ОСНОВНОЙ БЛОК ИНФО ================= */
+    /* ================= ОСНОВНОЙ БЛОК ИНФО И КАРТОЧКИ РАЗДЕЛОВ ================= */
     .info-view {
       flex: 1 0 auto;
       width: 100%;
       min-height: 100vh;
-      padding: 96px 32px 64px;
+      padding: 96px 32px 80px;
       max-width: 1440px;
       margin: 0 auto;
     }
@@ -214,7 +218,7 @@
       align-items: flex-end;
       gap: 20px;
       padding-bottom: 20px;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
       border-bottom: 1px solid #000000;
     }
 
@@ -232,17 +236,18 @@
     }
 
     .info-tab {
+      text-decoration: none;
       background: none;
       border: none;
       font-family: inherit;
       font-size: 16px;
       font-weight: 300;
       text-transform: uppercase;
-      color: rgba(0, 0, 0, 0.5);
+      color: rgba(0, 0, 0, 0.55);
       cursor: pointer;
       padding-bottom: 4px;
       border-bottom: 1.5px solid transparent;
-      transition: 0.2s ease;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
     .info-tab:hover,
@@ -251,43 +256,61 @@
       border-bottom-color: #000000;
     }
 
-    .info-content-box {
-      max-width: 820px;
+    .info-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 960px;
     }
 
-    .info-section-heading {
-      font-size: 26px;
+    .info-card {
+      scroll-margin-top: 88px;
+      padding: 32px 36px;
+      border: 1px solid #000000;
+      border-radius: 16px;
+      background: transparent;
+      transition: background 0.25s ease;
+    }
+
+    .info-card:target {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .info-card-heading {
+      font-size: 24px;
       font-weight: 200;
       text-transform: uppercase;
       letter-spacing: -0.01em;
-      margin-bottom: 24px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.25);
     }
 
-    .info-body {
+    .info-card-body {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
       font-size: 16px;
       font-weight: 300;
       line-height: 1.65;
       color: #000000;
     }
 
-    .info-body h3 {
-      font-size: 15px;
+    .info-card-body h3 {
+      font-size: 14px;
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.03em;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
-    .info-body ul {
+    .info-card-body ul {
       padding-left: 18px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    /* ================= ПОЛНОЭКРАННЫЙ ФУТЕР (КАК В КАТАЛОГЕ И НА ГЛАВНОЙ) ================= */
+        /* ================= ПОЛНОЭКРАННЫЙ ФУТЕР (КАК В КАТАЛОГЕ И НА ГЛАВНОЙ) ================= */
     .site-footer {
       width: 100%;
       min-height: 100vh;
@@ -455,11 +478,11 @@
       }
 
       .info-view {
-        padding: 84px 16px 48px;
+        padding: 84px 16px 56px;
       }
 
       .info-header-bar {
-        margin-bottom: 28px;
+        margin-bottom: 24px;
       }
 
       .info-tabs {
@@ -471,12 +494,23 @@
         padding-bottom: 2px;
       }
 
-      .info-section-heading {
-        font-size: 21px;
-        margin-bottom: 18px;
+      .info-cards-list {
+        gap: 16px;
       }
 
-      .info-body {
+      .info-card {
+        scroll-margin-top: 76px;
+        padding: 22px 20px;
+        border-radius: 14px;
+      }
+
+      .info-card-heading {
+        font-size: 19px;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+      }
+
+      .info-card-body {
         font-size: 14px;
         line-height: 1.6;
       }
@@ -523,7 +557,6 @@
     }
   </style>
 </head>
-
 <body>
 
   <!-- ХЕДЕР -->
@@ -537,7 +570,7 @@
     </button>
 
     <a href="index.html" class="header-brand" aria-label="PLATTÓ">
-      <img src="logo.svg" alt="PLATTÓ" class="mini-logo-img" />
+      <img src="mini-logo.svg" alt="PLATTÓ" class="mini-logo-img" />
     </a>
 
     <nav class="nav-links">
@@ -563,8 +596,8 @@
     <nav class="mobile-drawer-links">
       <a href="index.html">ГЛАВНАЯ</a>
       <a href="catalog.html">КАТАЛОГ</a>
+      <a href="about.html">О НАС</a>
       <a href="info.html" id="drawerInfoLink">ИНФО</a>
-      <a href="index.html#about">О НАС</a>
       <a href="index.html#contacts">КОНТАКТЫ</a>
     </nav>
     <div style="font-size: 13px; opacity: 0.7;">© PLATTÓ Jewellery 2026</div>
@@ -574,23 +607,19 @@
   <main class="info-view" id="infoView">
     <div class="info-header-bar">
       <h1 class="info-title">Инфо</h1>
-      <div class="info-tabs" id="infoTabs"></div>
+      <nav class="info-tabs" id="infoTabs" aria-label="Навигация по разделам"></nav>
     </div>
 
-    <article class="info-content-box" id="infoContentBox">
-      <h2 class="info-section-heading" id="infoSectionHeading"></h2>
-      <div class="info-body" id="infoBody"></div>
-    </article>
+    <div class="info-cards-list" id="infoCardsList"></div>
   </main>
 
-  <!-- ПОЛНОЭКРАННЫЙ ФУТЕР (КАК В КАТАЛОГЕ И НА ГЛАВНОЙ) -->
+  <!-- ПОЛНОЭКРАННЫЙ ФУТЕР -->
   <footer class="site-footer" id="footerSection">
     <div class="footer-logo-wrap">
       <img src="logo.svg" alt="PLATTÓ" class="footer-logo-img">
     </div>
 
     <div class="footer-columns">
-      <!-- Левая колонка: Каталог и категории -->
       <nav class="footer-col footer-col--left" aria-label="Категории каталога">
         <a href="catalog.html" class="footer-link">КАТАЛОГ</a>
         <a href="catalog.html#necklaces" class="footer-link footer-link--sub">КОЛЬЕ</a>
@@ -600,12 +629,11 @@
         <a href="catalog.html#earrings" class="footer-link footer-link--sub">СЕРЬГИ</a>
       </nav>
 
-      <!-- Правая колонка: Информация и соцсети -->
       <nav class="footer-col footer-col--right" aria-label="Информация">
         <a href="index.html#contacts" class="footer-link">КОНТАКТЫ</a>
-        <a href="index.html#about" class="footer-link">О НАС</a>
-        <a href="#return" class="footer-link" data-info-tab="return">ДОСТАВКА И ВОЗВРАТ</a>
-        <a href="#privacy" class="footer-link" data-info-tab="privacy">ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ</a>
+        <a href="about.html" class="footer-link">О НАС</a>
+        <a href="#return" class="footer-link">ДОСТАВКА И ВОЗВРАТ</a>
+        <a href="#privacy" class="footer-link">ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ</a>
         <a href="#" target="_blank" rel="noopener noreferrer" class="footer-link">ИНСТАГРАМ</a>
       </nav>
     </div>
@@ -703,7 +731,7 @@
           <p>Согласно Постановлению Правительства РФ № 2463, ювелирные изделия из драгоценных металлов надлежащего качества не подлежат обязательному обмену и возврату.</p>
           <p>Тем не менее мы всегда идём навстречу нашим клиентам при дистанционной покупке:</p>
           <ul>
-            <li>Если размер кольца или длина цепи из наличия вам не подошли, мы поможем обменять изделие на другой размер в течение 7 дней с момента получения при сохранении товарного вида, пломбы и бирке.</li>
+            <li>Если размер кольца или длина цепи из наличия вам не подошли, мы поможем обменять изделие на другой размер в течение 7 дней с момента получения при сохранении товарного вида, пломбы и бирки.</li>
             <li>Изделия, изготовленные по индивидуальному заказу (с персональной гравировкой или нестандартными параметрами), обмену и возврату не подлежат, за исключением случаев производственного брака.</li>
             <li>Возврат украшений, приобретённых на Wildberries, Ozon или Lamoda, оформляется через личный кабинет соответствующего маркетплейса.</li>
           </ul>
@@ -727,57 +755,81 @@
         `
       }
     ];
-
-    let activeSectionId = INFO_SECTIONS[0].id;
     let searchQuery = '';
-
     const siteHeader = document.getElementById('siteHeader');
     const infoTabsEl = document.getElementById('infoTabs');
-    const infoHeadingEl = document.getElementById('infoSectionHeading');
-    const infoBodyEl = document.getElementById('infoBody');
+    const infoCardsListEl = document.getElementById('infoCardsList');
 
-    function renderInfoTabs() {
-      infoTabsEl.innerHTML = INFO_SECTIONS.map((sec) => `
-        <button type="button" class="info-tab ${sec.id === activeSectionId ? 'is-active' : ''}" data-sec="${sec.id}">
+    function renderInfoPage() {
+      const q = searchQuery.toLowerCase();
+      const visibleSections = INFO_SECTIONS.filter((sec) =>
+        !q || sec.title.toLowerCase().includes(q) || sec.content.toLowerCase().includes(q)
+      );
+
+      // Верхняя панель навигации по разделам
+      infoTabsEl.innerHTML = INFO_SECTIONS.map((sec, idx) => `
+        <a href="#${sec.id}" class="info-tab ${idx === 0 ? 'is-active' : ''}" data-target="${sec.id}">
           ${sec.title}
-        </button>
+        </a>
       `).join('');
 
-      infoTabsEl.querySelectorAll('.info-tab').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeSectionId = btn.dataset.sec;
-          history.replaceState(null, '', `#${activeSectionId}`);
-          renderInfoTabs();
-          renderInfoContent();
+      // Карточки разделов с тонкой рамкой и скруглёнными углами
+      if (visibleSections.length === 0) {
+        infoCardsListEl.innerHTML = `<div style="padding: 32px 0; opacity: 0.6;">По вашему запросу ничего не найдено.</div>`;
+        return;
+      }
+
+      infoCardsListEl.innerHTML = visibleSections.map((sec) => `
+        <section class="info-card" id="${sec.id}">
+          <h2 class="info-card-heading">${sec.title}</h2>
+          <div class="info-card-body">${sec.content}</div>
+        </section>
+      `).join('');
+
+      // Плавный переход к выбранному блоку по клику на кнопку навигации
+      infoTabsEl.querySelectorAll('.info-tab').forEach((tabLink) => {
+        tabLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = tabLink.dataset.target;
+
+          if (searchQuery) {
+            searchQuery = '';
+            searchInput.value = '';
+            renderInfoPage();
+          }
+
+          const targetCard = document.getElementById(targetId);
+          if (targetCard) {
+            setActiveTab(targetId);
+            history.replaceState(null, '', `#${targetId}`);
+            targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         });
       });
     }
 
-    function renderInfoContent() {
-      if (searchQuery) {
-        const q = searchQuery.toLowerCase();
-        const matches = INFO_SECTIONS.filter((sec) =>
-          sec.title.toLowerCase().includes(q) || sec.content.toLowerCase().includes(q)
-        );
+    function setActiveTab(id) {
+      infoTabsEl.querySelectorAll('.info-tab').forEach((link) => {
+        link.classList.toggle('is-active', link.dataset.target === id);
+      });
+    }
 
-        infoHeadingEl.textContent = `Результаты поиска: «${searchQuery}»`;
-        if (matches.length === 0) {
-          infoBodyEl.innerHTML = `<p style="opacity: 0.6;">По вашему запросу ничего не найдено.</p>`;
-          return;
+    // Подсветка активной кнопки при ручной прокрутке страницы
+    function updateActiveTabOnScroll() {
+      const cards = document.querySelectorAll('.info-card');
+      if (!cards.length) return;
+
+      const triggerLine = 140;
+      let currentId = cards[0].id;
+
+      cards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top <= triggerLine) {
+          currentId = card.id;
         }
+      });
 
-        infoBodyEl.innerHTML = matches.map((sec) => `
-          <div style="padding-bottom: 24px; border-bottom: 1px solid rgba(0, 0, 0, 0.25);">
-            <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 12px;">${sec.title}</h3>
-            ${sec.content}
-          </div>
-        `).join('');
-        return;
-      }
-
-      const current = INFO_SECTIONS.find((sec) => sec.id === activeSectionId) || INFO_SECTIONS[0];
-      infoHeadingEl.textContent = current.title;
-      infoBodyEl.innerHTML = current.content;
+      setActiveTab(currentId);
     }
 
     // Мобильное меню
@@ -806,13 +858,13 @@
       } else {
         searchInput.value = '';
         searchQuery = '';
-        renderInfoContent();
+        renderInfoPage();
       }
     });
 
     searchInput.addEventListener('input', () => {
       searchQuery = searchInput.value.trim();
-      renderInfoContent();
+      renderInfoPage();
     });
 
     // Скрытие хедера при прокрутке до футера и кнопка «ВВЕРХ»
@@ -825,7 +877,10 @@
       siteHeader.classList.toggle('is-hidden', isOnFooter);
     }
 
-    window.addEventListener('scroll', updateHeaderVisibility, { passive: true });
+    window.addEventListener('scroll', () => {
+      updateHeaderVisibility();
+      updateActiveTabOnScroll();
+    }, { passive: true });
 
     if (footerBackToTopBtn) {
       footerBackToTopBtn.addEventListener('click', () => {
@@ -833,29 +888,31 @@
       });
     }
 
-    // Переключение вкладок из футера
-    document.querySelectorAll('#footerSection a[data-info-tab]').forEach((link) => {
+    // Плавный скролл из ссылок в футере (#return, #privacy)
+    document.querySelectorAll('#footerSection a[href^="#"]').forEach((link) => {
       link.addEventListener('click', (e) => {
-        e.preventDefault();
-        activeSectionId = link.dataset.infoTab;
-        searchQuery = '';
-        searchInput.value = '';
-        history.replaceState(null, '', `#${activeSectionId}`);
-        renderInfoTabs();
-        renderInfoContent();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const targetId = link.getAttribute('href').replace('#', '');
+        const targetCard = document.getElementById(targetId);
+        if (targetCard) {
+          e.preventDefault();
+          setActiveTab(targetId);
+          history.replaceState(null, '', `#${targetId}`);
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
     });
 
-    // Открытие раздела по хэшу в URL (например, info.html#privacy)
-    const initialHash = window.location.hash.replace('#', '');
-    if (INFO_SECTIONS.some((sec) => sec.id === initialHash)) {
-      activeSectionId = initialHash;
-    }
+    renderInfoPage();
 
-    renderInfoTabs();
-    renderInfoContent();
+    // Если открыли страницу по прямой ссылке с якорем (например, info.html#privacy)
+    const initialHash = window.location.hash.replace('#', '');
+    if (initialHash) {
+      const initialCard = document.getElementById(initialHash);
+      if (initialCard) {
+        setActiveTab(initialHash);
+        setTimeout(() => initialCard.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+      }
+    }
   </script>
 </body>
 </html>
-
