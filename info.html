@@ -284,13 +284,13 @@
       width: 100%;
     }
 
-    /* Строка на десктопе: заголовок слева по центру высоты + блок с рамкой справа */
+    /* Строка на десктопе: заголовок ближе к блоку справа + блок с рамкой */
     .info-row {
       display: grid;
-      grid-template-columns: 320px minmax(0, 820px);
-      justify-content: flex-end;
+      grid-template-columns: minmax(260px, 1fr) minmax(0, 820px);
+      justify-content: end;
       align-items: center;
-      gap: 40px;
+      gap: 32px;
       scroll-margin-top: 165px;
     }
 
