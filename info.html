@@ -212,14 +212,30 @@
     }
 
     .info-header-bar {
+      position: sticky;
+      top: 64px;
+      z-index: 90;
+      background: #9F9D87;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
       gap: 20px;
-      padding-bottom: 20px;
+      padding: 16px 0 20px;
       margin-bottom: 36px;
       border-bottom: 1px solid #000000;
+      transition: padding 0.25s ease, opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* При скролле блок навигации немного сужается по высоте */
+    .info-header-bar.is-stuck {
+      padding: 10px 0 12px;
+    }
+
+    /* Прячем панель навигации вместе с хедером при прокрутке до футера */
+    .info-header-bar.is-hidden {
+      opacity: 0;
+      pointer-events: none;
     }
 
     .info-title {
@@ -227,6 +243,11 @@
       font-weight: 150;
       text-transform: uppercase;
       letter-spacing: -0.02em;
+      transition: font-size 0.25s ease;
+    }
+
+    .info-header-bar.is-stuck .info-title {
+      font-size: 26px;
     }
 
     .info-tabs {
@@ -264,16 +285,16 @@
     }
 
     .info-card {
-      scroll-margin-top: 88px;
+      scroll-margin-top: 165px;
       padding: 32px 36px;
       border: 1px solid #000000;
       border-radius: 16px;
       background: transparent;
-      transition: background 0.25s ease;
+      transition: background 0.3s ease;
     }
 
-    .info-card:target {
-      background: rgba(255, 255, 255, 0.14);
+    .info-card.is-active {
+      background: rgba(255, 255, 255, 0.16);
     }
 
     .info-card-heading {
@@ -482,7 +503,16 @@
       }
 
       .info-header-bar {
+        padding: 10px 0 12px;
         margin-bottom: 24px;
+      }
+
+      .info-header-bar.is-stuck {
+        padding: 8px 0 10px;
+      }
+
+      .info-header-bar.is-stuck .info-title {
+        font-size: 22px;
       }
 
       .info-tabs {
@@ -499,7 +529,7 @@
       }
 
       .info-card {
-        scroll-margin-top: 76px;
+        scroll-margin-top: 195px;
         padding: 22px 20px;
         border-radius: 14px;
       }
@@ -756,9 +786,44 @@
       }
     ];
     let searchQuery = '';
+    let isAutoScrolling = false;
+    let scrollReleaseTimer = null;
+
     const siteHeader = document.getElementById('siteHeader');
+    const infoHeaderBar = document.querySelector('.info-header-bar');
     const infoTabsEl = document.getElementById('infoTabs');
     const infoCardsListEl = document.getElementById('infoCardsList');
+
+    function setActiveSection(id) {
+      infoTabsEl.querySelectorAll('.info-tab').forEach((link) => {
+        link.classList.toggle('is-active', link.dataset.target === id);
+      });
+      infoCardsListEl.querySelectorAll('.info-card').forEach((card) => {
+        card.classList.toggle('is-active', card.id === id);
+      });
+    }
+
+    function scrollToSection(targetId) {
+      if (searchQuery) {
+        searchQuery = '';
+        searchInput.value = '';
+        renderInfoPage();
+      }
+
+      const targetCard = document.getElementById(targetId);
+      if (!targetCard) return;
+
+      isAutoScrolling = true;
+      clearTimeout(scrollReleaseTimer);
+
+      setActiveSection(targetId);
+      history.replaceState(null, '', `#${targetId}`);
+      targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      scrollReleaseTimer = setTimeout(() => {
+        isAutoScrolling = false;
+      }, 750);
+    }
 
     function renderInfoPage() {
       const q = searchQuery.toLowerCase();
@@ -766,70 +831,54 @@
         !q || sec.title.toLowerCase().includes(q) || sec.content.toLowerCase().includes(q)
       );
 
-      // Верхняя панель навигации по разделам
       infoTabsEl.innerHTML = INFO_SECTIONS.map((sec, idx) => `
         <a href="#${sec.id}" class="info-tab ${idx === 0 ? 'is-active' : ''}" data-target="${sec.id}">
           ${sec.title}
         </a>
       `).join('');
 
-      // Карточки разделов с тонкой рамкой и скруглёнными углами
       if (visibleSections.length === 0) {
         infoCardsListEl.innerHTML = `<div style="padding: 32px 0; opacity: 0.6;">По вашему запросу ничего не найдено.</div>`;
         return;
       }
 
-      infoCardsListEl.innerHTML = visibleSections.map((sec) => `
-        <section class="info-card" id="${sec.id}">
+      infoCardsListEl.innerHTML = visibleSections.map((sec, idx) => `
+        <section class="info-card ${idx === 0 ? 'is-active' : ''}" id="${sec.id}">
           <h2 class="info-card-heading">${sec.title}</h2>
           <div class="info-card-body">${sec.content}</div>
         </section>
       `).join('');
 
-      // Плавный переход к выбранному блоку по клику на кнопку навигации
       infoTabsEl.querySelectorAll('.info-tab').forEach((tabLink) => {
         tabLink.addEventListener('click', (e) => {
           e.preventDefault();
-          const targetId = tabLink.dataset.target;
-
-          if (searchQuery) {
-            searchQuery = '';
-            searchInput.value = '';
-            renderInfoPage();
-          }
-
-          const targetCard = document.getElementById(targetId);
-          if (targetCard) {
-            setActiveTab(targetId);
-            history.replaceState(null, '', `#${targetId}`);
-            targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+          scrollToSection(tabLink.dataset.target);
         });
       });
     }
 
-    function setActiveTab(id) {
-      infoTabsEl.querySelectorAll('.info-tab').forEach((link) => {
-        link.classList.toggle('is-active', link.dataset.target === id);
-      });
-    }
-
-    // Подсветка активной кнопки при ручной прокрутке страницы
     function updateActiveTabOnScroll() {
+      if (isAutoScrolling) return;
+
       const cards = document.querySelectorAll('.info-card');
       if (!cards.length) return;
 
-      const triggerLine = 140;
+      const headerOffset = (infoHeaderBar ? infoHeaderBar.getBoundingClientRect().bottom : 140) + 32;
       let currentId = cards[0].id;
 
-      cards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        if (rect.top <= triggerLine) {
-          currentId = card.id;
-        }
-      });
+      // Если доскроллили до конца блока карточек — активируем последний раздел
+      const lastCard = cards[cards.length - 1];
+      if (lastCard.getBoundingClientRect().top <= window.innerHeight * 0.45) {
+        currentId = lastCard.id;
+      } else {
+        cards.forEach((card) => {
+          if (card.getBoundingClientRect().top <= headerOffset) {
+            currentId = card.id;
+          }
+        });
+      }
 
-      setActiveTab(currentId);
+      setActiveSection(currentId);
     }
 
     // Мобильное меню
@@ -867,18 +916,24 @@
       renderInfoPage();
     });
 
-    // Скрытие хедера при прокрутке до футера и кнопка «ВВЕРХ»
+    // Скрытие хедера при прокрутке до футера, сужение панели навигации и кнопка «ВВЕРХ»
     const footerSection = document.getElementById('footerSection');
     const footerBackToTopBtn = document.getElementById('footerBackToTopBtn');
 
-    function updateHeaderVisibility() {
-      if (!siteHeader || !footerSection) return;
-      const isOnFooter = window.scrollY + window.innerHeight * 0.5 >= footerSection.offsetTop;
-      siteHeader.classList.toggle('is-hidden', isOnFooter);
+    function updateStickyBars() {
+      const scrollY = window.scrollY;
+      if (infoHeaderBar) {
+        infoHeaderBar.classList.toggle('is-stuck', scrollY > 24);
+      }
+      if (siteHeader && footerSection) {
+        const isOnFooter = scrollY + window.innerHeight * 0.5 >= footerSection.offsetTop;
+        siteHeader.classList.toggle('is-hidden', isOnFooter);
+        if (infoHeaderBar) infoHeaderBar.classList.toggle('is-hidden', isOnFooter);
+      }
     }
 
     window.addEventListener('scroll', () => {
-      updateHeaderVisibility();
+      updateStickyBars();
       updateActiveTabOnScroll();
     }, { passive: true });
 
@@ -892,26 +947,19 @@
     document.querySelectorAll('#footerSection a[href^="#"]').forEach((link) => {
       link.addEventListener('click', (e) => {
         const targetId = link.getAttribute('href').replace('#', '');
-        const targetCard = document.getElementById(targetId);
-        if (targetCard) {
+        if (document.getElementById(targetId)) {
           e.preventDefault();
-          setActiveTab(targetId);
-          history.replaceState(null, '', `#${targetId}`);
-          targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          scrollToSection(targetId);
         }
       });
     });
 
     renderInfoPage();
+    updateStickyBars();
 
-    // Если открыли страницу по прямой ссылке с якорем (например, info.html#privacy)
     const initialHash = window.location.hash.replace('#', '');
-    if (initialHash) {
-      const initialCard = document.getElementById(initialHash);
-      if (initialCard) {
-        setActiveTab(initialHash);
-        setTimeout(() => initialCard.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
-      }
+    if (initialHash && document.getElementById(initialHash)) {
+      setTimeout(() => scrollToSection(initialHash), 100);
     }
   </script>
 </body>
