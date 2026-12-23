@@ -472,6 +472,22 @@
       transform: translateX(-50%);
     }
 
+    /* ================= ПЛАНШЕТЫ И НЕБОЛЬШИЕ НОУТБУКИ (769px – 1150px) ================= */
+    @media (min-width: 769px) and (max-width: 1150px) {
+      .info-row {
+        grid-template-columns: minmax(270px, 1fr) minmax(0, 560px);
+        gap: 24px;
+      }
+
+      .info-row-heading {
+        font-size: 20px;
+      }
+
+      .info-card {
+        padding: 24px 28px;
+      }
+    }
+
     /* ================= МОБИЛЬНАЯ ВЕРСИЯ ================= */
     @media (max-width: 768px) {
       .site-header {
