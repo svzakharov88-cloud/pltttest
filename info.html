@@ -847,7 +847,6 @@
       clearTimeout(scrollReleaseTimer);
 
       setActiveSection(targetId);
-      history.replaceState(null, '', `#${targetId}`);
 
       // Точно вычисляем нижнюю границу закреплённой панели навигации + расстояние между блоками (gap)
       const listGap = parseFloat(getComputedStyle(infoCardsListEl).rowGap) || 16;
@@ -1001,8 +1000,24 @@
     renderInfoPage();
     updateStickyBars();
 
+        if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
+    renderInfoPage();
+
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isReload = navEntry && navEntry.type === 'reload';
     const initialHash = window.location.hash.replace('#', '');
-    if (initialHash && document.getElementById(initialHash)) {
+
+    if (isReload || !initialHash || !document.getElementById(initialHash)) {
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+      setActiveSection(INFO_SECTIONS[0].id);
+      updateStickyBars();
+    } else {
       setTimeout(() => scrollToSection(initialHash), 100);
     }
   </script>
