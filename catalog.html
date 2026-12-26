@@ -4,1098 +4,271 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Каталог — PLATTÓ Jewellery</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="logo-short.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="logo-short.svg" />
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 100%;
-      min-height: 100vh;
+      width: 100%; min-height: 100vh;
       font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #9F9D87;
-      color: #000000;
-      overflow-x: hidden;
+      background: #9F9D87; color: #000000; overflow-x: hidden;
     }
-
-
-    body {
-      display: flex;
-      flex-direction: column;
-    }
+    body { display: flex; flex-direction: column; }
 
     /* ================= ХЕДЕР ================= */
     .site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 64px;
-      padding: 0 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      background: #9F9D87;
-      border-bottom: 1px solid #000000;
-      transition: background 0.3s ease, border-color 0.3s ease;
+      position: fixed; top: 0; left: 0; width: 100%; height: 64px;
+      padding: 0 32px; display: flex; align-items: center; justify-content: center;
+      z-index: 100; background: #9F9D87; border-bottom: 1px solid #000000;
+      transition: background 0.3s ease, border-color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
     }
+    .header-brand { position: absolute; left: 32px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; text-decoration: none; }
+    .mini-logo-img { height: 30px; width: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 56px; }
+    .nav-links a { text-decoration: none; color: #000000; font-size: 22px; font-weight: 200; letter-spacing: -0.04em; text-transform: uppercase; transition: opacity 0.2s ease; }
+    .nav-links a:hover { opacity: 0.6; }
+    .mobile-menu-btn { display: none; background: none; border: none; padding: 6px; cursor: pointer; color: #000000; }
+    .mobile-menu-btn svg { width: 24px; height: 24px; display: block; }
 
-    .header-brand {
-      position: absolute;
-      left: 32px;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-    }
-
-    .mini-logo-img {
-      height: 30px;
-      width: auto;
-      display: block;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 56px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: #000000;
-      font-size: 22px;
-      font-weight: 200;
-      letter-spacing: -0.04em;
-      text-transform: uppercase;
-      transition: opacity 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      opacity: 0.6;
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      background: none;
-      border: none;
-      padding: 6px;
-      cursor: pointer;
-      color: #000000;
-    }
-
-    .mobile-menu-btn svg {
-      width: 24px;
-      height: 24px;
-      display: block;
-    }
-
-    .header-search {
-      position: absolute;
-      right: 32px;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      align-items: center;
-      z-index: 105;
-    }
-
+    .header-search { position: absolute; right: 32px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; z-index: 105; }
     .header-search-input {
-      width: 0;
-      opacity: 0;
-      padding: 6px 0;
-      border: 1px solid transparent;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.85);
-      color: #000;
-      font-size: 14px;
-      outline: none;
-      pointer-events: none;
-      transition: 0.3s ease;
+      width: 0; opacity: 0; padding: 6px 0; border: 1px solid transparent; border-radius: 20px;
+      background: rgba(255, 255, 255, 0.85); color: #000; font-size: 14px; outline: none; pointer-events: none; transition: 0.3s ease;
     }
-
-    .header-search.is-open .header-search-input {
-      width: 210px;
-      opacity: 1;
-      padding: 6px 14px;
-      margin-right: 8px;
-      border-color: #000;
-      pointer-events: auto;
-    }
-
-    .header-search-btn {
-      background: none;
-      border: none;
-      padding: 6px;
-      cursor: pointer;
-      color: #000000;
-      display: flex;
-      align-items: center;
-    }
-
-    .header-search-btn svg {
-      width: 22px;
-      height: 22px;
-    }
+    .header-search.is-open .header-search-input { width: 210px; opacity: 1; padding: 6px 14px; margin-right: 8px; border-color: #000; pointer-events: auto; }
+    .header-search-btn { background: none; border: none; padding: 6px; cursor: pointer; color: #000000; display: flex; align-items: center; }
+    .header-search-btn svg { width: 22px; height: 22px; }
 
     /* Мобильное выезжающее меню */
     .mobile-drawer {
-      position: fixed;
-      inset: 0;
-      background: #9F9D87;
-      z-index: 200;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transform: translateX(-100%);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      position: fixed; inset: 0; background: #9F9D87; z-index: 200; padding: 24px 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transform: translateX(-100%); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .mobile-drawer.is-open {
-      transform: translateX(0);
-    }
-
-    .mobile-drawer-close {
-      align-self: flex-start;
-      background: none;
-      border: none;
-      font-size: 28px;
-      font-weight: 200;
-      cursor: pointer;
-      color: #000;
-    }
-
-    .mobile-drawer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .mobile-drawer-links a {
-      text-decoration: none;
-      color: #000;
-      font-size: 28px;
-      font-weight: 200;
-      text-transform: uppercase;
-    }
+    .mobile-drawer.is-open { transform: translateX(0); }
+    .mobile-drawer-close { align-self: flex-start; background: none; border: none; font-size: 28px; font-weight: 200; cursor: pointer; color: #000; }
+    .mobile-drawer-links { display: flex; flex-direction: column; gap: 20px; }
+    .mobile-drawer-links a { text-decoration: none; color: #000; font-size: 28px; font-weight: 200; text-transform: uppercase; }
 
     /* ================= СЕТКА КАТАЛОГА ================= */
-    .catalog-view {
-      flex: 1 0 auto;
-      width: 100%;
-      min-height: 100vh;
-      padding: 96px 32px 64px;
-      max-width: 1440px;
-      margin: 0 auto;
-      box-sizing: border-box;
-    }
-
-    .catalog-header-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      padding-bottom: 20px;
-      margin-bottom: 36px;
-      border-bottom: 1px solid #000000;
-    }
-
-    .catalog-title {
-      font-size: 38px;
-      font-weight: 150;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-    }
-
-    .category-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
+    .catalog-view { flex: 1 0 auto; width: 100%; min-height: 100vh; padding: 96px 32px 64px; max-width: 1440px; margin: 0 auto; }
+    .catalog-header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; padding-bottom: 20px; margin-bottom: 36px; border-bottom: 1px solid #000000; }
+    .catalog-title { font-size: 38px; font-weight: 150; text-transform: uppercase; letter-spacing: -0.02em; }
+    .category-tabs { display: flex; flex-wrap: wrap; gap: 20px; }
     .category-tab {
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 300;
-      text-transform: uppercase;
-      color: rgba(0, 0, 0, 0.5);
-      cursor: pointer;
-      padding-bottom: 4px;
-      border-bottom: 1.5px solid transparent;
-      transition: 0.2s ease;
+      background: none; border: none; font-family: inherit; font-size: 16px; font-weight: 300;
+      text-transform: uppercase; color: rgba(0, 0, 0, 0.5); cursor: pointer; padding-bottom: 4px;
+      border-bottom: 1.5px solid transparent; transition: 0.2s ease;
     }
-
-    .category-tab:hover,
-    .category-tab.is-active {
-      color: #000000;
-      border-bottom-color: #000000;
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 32px 24px;
-    }
-
-    .grid-card {
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      text-decoration: none;
-      color: #000;
-    }
-
-    .grid-card-media {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      background: #ffffff;
-      border: 1px solid #000000;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-
-    .grid-card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .grid-card:hover .grid-card-media img {
-      transform: scale(1.04);
-    }
-
-    .grid-card-title {
-      font-size: 16px;
-      font-weight: 400;
-      text-transform: uppercase;
-    }
+    .category-tab:hover, .category-tab.is-active { color: #000000; border-bottom-color: #000000; }
+    .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; }
+    .grid-card { display: flex; flex-direction: column; cursor: pointer; text-decoration: none; color: #000; }
+    .grid-card-media { width: 100%; aspect-ratio: 3 / 4; background: #ffffff; border: 1px solid #000000; overflow: hidden; margin-bottom: 12px; }
+    .grid-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .grid-card:hover .grid-card-media img { transform: scale(1.04); }
+    .grid-card-title { font-size: 16px; font-weight: 400; text-transform: uppercase; }
+    
     /* ================= КАРТОЧКА ТОВАРА НА ПК ================= */
-    .product-view {
-      display: none;
-      width: 100%;
-      padding-top: 64px;
-    }
-
-    .product-view.is-active {
-      display: block;
-    }
-
-    .desktop-product-layout {
-      display: flex;
-      width: 100%;
-      height: calc(100vh - 64px);
-    }
-
-    .desktop-product-info {
-      width: 46%;
-      height: 100%;
-      padding: 36px 48px 48px 32px;
-      display: flex;
-      flex-direction: column;
-      border-right: 1px solid #000000;
-      overflow-y: auto;
-    }
-
+    .product-view { display: none; width: 100%; padding-top: 64px; }
+    .product-view.is-active { display: block; }
+    .desktop-product-layout { display: flex; width: 100%; height: calc(100vh - 64px); }
+    .desktop-product-info { width: 46%; height: 100%; padding: 36px 48px 48px 32px; display: flex; flex-direction: column; border-right: 1px solid #000000; overflow-y: auto; }
     .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background: none;
-      border: none;
-      padding: 0;
-      margin-bottom: 20px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 300;
-      text-transform: uppercase;
-      color: #000000;
-      cursor: pointer;
-      align-self: flex-start;
+      display: inline-flex; align-items: center; gap: 12px; background: none; border: none; padding: 0; margin-bottom: 20px;
+      font-family: inherit; font-size: 15px; font-weight: 300; text-transform: uppercase; color: #000000; cursor: pointer; align-self: flex-start;
     }
+    .back-btn:hover { opacity: 0.6; }
+    .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; font-weight: 300; text-transform: uppercase; color: rgba(0, 0, 0, 0.65); margin-bottom: 28px; }
+    .breadcrumbs span.crumb-link { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .desktop-product-title { font-size: 36px; font-weight: 200; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 32px; }
 
-    .back-btn:hover {
-      opacity: 0.6;
-    }
-
-    .breadcrumbs {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 300;
-      text-transform: uppercase;
-      color: rgba(0, 0, 0, 0.65);
-      margin-bottom: 28px;
-    }
-
-    .breadcrumbs span.crumb-link {
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .desktop-product-title {
-      font-size: 36px;
-      font-weight: 200;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-      margin-bottom: 32px;
-    }
-
-    .accordion-group {
-      width: 100%;
-      border-top: 1px solid #000000;
-    }
-
-    .accordion-item {
-      border-bottom: 1px solid #000000;
-    }
-
+    .accordion-group { width: 100%; border-top: 1px solid #000000; }
+    .accordion-item { border-bottom: 1px solid #000000; }
     .accordion-trigger {
-      width: 100%;
-      padding: 18px 0;
-      background: none;
-      border: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: inherit;
-      font-size: 18px;
-      font-weight: 300;
-      text-transform: uppercase;
-      color: #000000;
-      cursor: pointer;
-      text-align: left;
+      width: 100%; padding: 18px 0; background: none; border: none; display: flex; justify-content: space-between; align-items: center;
+      font-family: inherit; font-size: 18px; font-weight: 300; text-transform: uppercase; color: #000000; cursor: pointer; text-align: left;
     }
+    .accordion-icon { font-size: 20px; font-weight: 200; transition: transform 0.3s ease; }
+    .accordion-item.is-open .accordion-icon { transform: rotate(45deg); }
+    .accordion-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .accordion-item.is-open .accordion-panel { max-height: 600px; }
+    .accordion-content { padding: 0 0 22px; font-size: 15px; font-weight: 300; line-height: 1.6; color: #000000; }
 
-    .accordion-icon {
-      font-size: 20px;
-      font-weight: 200;
-      transition: transform 0.3s ease;
-    }
-
-    .accordion-item.is-open .accordion-icon {
-      transform: rotate(45deg);
-    }
-
-    .accordion-panel {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .accordion-item.is-open .accordion-panel {
-      max-height: 600px;
-    }
-
-    .accordion-content {
-      padding: 0 0 22px;
-      font-size: 15px;
-      font-weight: 300;
-      line-height: 1.6;
-      color: #000000;
-    }
-
-    .buy-links-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .buy-links-grid { display: flex; flex-direction: column; gap: 10px; }
     .buy-channel-btn {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      border: 1px solid #000000;
-      background: rgba(255, 255, 255, 0.35);
-      text-decoration: none;
-      color: #000000;
-      font-size: 14px;
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      transition: background 0.2s ease, color 0.2s ease;
+      display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border: 1px solid #000000;
+      background: rgba(255, 255, 255, 0.35); text-decoration: none; color: #000000; font-size: 14px; font-weight: 400;
+      letter-spacing: 0.04em; text-transform: uppercase; transition: background 0.2s ease, color 0.2s ease;
     }
+    .buy-channel-btn:hover { background: #000000; color: #ffffff; }
 
-    .buy-channel-btn:hover {
-      background: #000000;
-      color: #ffffff;
-    }
-
-    .desktop-product-gallery {
-      position: relative;
-      width: 54%;
-      height: 100%;
-      padding: 28px 32px 54px;
-      background: #9F9D87;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .desktop-product-gallery { position: relative; width: 54%; height: 100%; padding: 28px 32px 54px; background: #9F9D87; display: flex; align-items: center; justify-content: center; }
+    /* Пропорция кадра зафиксирована под мобильный блок (1 : 1.97) */
     .desktop-h-carousel {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: #ffffff;
-      border: 1px solid #000000;
-      overflow: hidden;
+      position: relative; height: 100%; width: auto; max-width: 100%; aspect-ratio: 1 / 1.97;
+      background: #ffffff; border: 1px solid #000000; overflow: hidden;
     }
+    .desktop-h-track { display: flex; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .desktop-h-slide { flex: 0 0 100%; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #ffffff; }
+    .desktop-h-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .desktop-h-dots { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; z-index: 10; }
+    .desktop-h-dot { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 1px solid #000000; background: transparent; cursor: pointer; transition: 0.25s ease; }
+    .desktop-h-dot.is-active { background: #000000; transform: scale(1.25); }
+    .mobile-reels-feed { display: none; }
 
-    .desktop-h-track {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .desktop-h-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .desktop-h-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .desktop-h-dots {
-      position: absolute;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      z-index: 10;
-    }
-
-    .desktop-h-dot {
-      width: 8px;
-      height: 8px;
-      padding: 0;
-      border-radius: 50%;
-      border: 1px solid #000000;
-      background: transparent;
-      cursor: pointer;
-      transition: background 0.25s ease, transform 0.25s ease;
-    }
-
-    .desktop-h-dot.is-active {
-      background: #000000;
-      transform: scale(1.25);
-    }
-
-    .mobile-reels-feed {
-      display: none;
-    }
-    /* ================= ПОЛНОЭКРАННЫЙ ФУТЕР (КАК НА ГЛАВНОЙ) ================= */
+    /* ================= ПОЛНОЭКРАННЫЙ ФУТЕР ================= */
     .site-footer {
-      width: 100%;
-      min-height: 100vh;
-      padding: 40px 32px 40px;
-      box-sizing: border-box;
-      background: #9F9D87;
-      border-top: 1px solid #000000;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      z-index: 1;
-      color: #000000;
+      width: 100%; min-height: 100vh; padding: 40px 32px; background: #9F9D87; border-top: 1px solid #000000;
+      display: flex; flex-direction: column; justify-content: space-between; position: relative; z-index: 1; color: #000000;
     }
-
-    .footer-logo-wrap {
-      width: 100%;
-    }
-
-    .footer-logo-img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .footer-columns {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin: auto 0;
-      padding: 36px 0;
-      box-sizing: border-box;
-    }
-
-    .footer-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .footer-col--left {
-      align-items: flex-start;
-      text-align: left;
-    }
-
-    .footer-col--right {
-      align-items: flex-end;
-      text-align: right;
-    }
-
-    .footer-link {
-      text-decoration: none;
-      color: #000000;
-      font-size: 22px;
-      font-weight: 300;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      transition: opacity 0.25s ease;
-    }
-
-    .footer-link--sub {
-      font-size: 17px;
-      opacity: 0.85;
-    }
-
-    .footer-link:hover {
-      opacity: 0.55;
-    }
-
-    .footer-bottom {
-      position: relative;
-      width: 100%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      min-height: 60px;
-    }
-
-    .footer-legal {
-      font-size: 13px;
-      font-weight: 300;
-      line-height: 1.5;
-      color: #000000;
-      text-align: left;
-    }
-
+    .footer-logo-wrap, .footer-logo-img { width: 100%; height: auto; display: block; }
+    .footer-columns { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; margin: auto 0; padding: 36px 0; }
+    .footer-col { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col--left { align-items: flex-start; text-align: left; }
+    .footer-col--right { align-items: flex-end; text-align: right; }
+    .footer-link { text-decoration: none; color: #000000; font-size: 22px; font-weight: 300; letter-spacing: 0.02em; text-transform: uppercase; transition: opacity 0.25s ease; }
+    .footer-link--sub { font-size: 17px; opacity: 0.85; }
+    .footer-link:hover { opacity: 0.55; }
+    .footer-bottom { position: relative; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; min-height: 60px; }
+    .footer-legal { font-size: 13px; font-weight: 300; line-height: 1.5; text-align: left; }
     .back-to-top-btn {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      background: none;
-      border: none;
-      padding: 8px 16px;
-      cursor: pointer;
-      color: #000000;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 300;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      transition: opacity 0.25s ease;
+      display: inline-flex; flex-direction: column; align-items: center; gap: 10px; background: none; border: none; padding: 8px 16px;
+      cursor: pointer; color: #000000; font-family: inherit; font-size: 16px; font-weight: 300; letter-spacing: 0.04em; text-transform: uppercase;
     }
-
-    .back-to-top-btn:hover {
-      opacity: 0.65;
-    }
-
-    .back-to-top-arrow {
-      width: 14px;
-      height: 36px;
-      display: block;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .back-to-top-btn:hover .back-to-top-arrow {
-      transform: translateY(-6px);
-    }
-
-    .footer-top-btn {
-      position: absolute;
-      left: 50%;
-      bottom: 0;
-      transform: translateX(-50%);
-    }
-
-    /* Прячем хедер, когда пользователь пролистал до футера (как на главной) */
-    .site-header.is-hidden {
-      opacity: 0;
-      transform: translateY(-100%);
-      pointer-events: none;
-    }
-
+    .back-to-top-arrow { width: 14px; height: 36px; display: block; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .back-to-top-btn:hover .back-to-top-arrow { transform: translateY(-6px); }
+    .footer-top-btn { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); }
+    .site-header.is-hidden { opacity: 0; transform: translateY(-100%); pointer-events: none; }
+    
     /* ================= МОБИЛЬНАЯ ВЕРСИЯ (REELS) ================= */
     @media (max-width: 768px) {
-      .site-header {
-        padding: 0 16px;
-        justify-content: space-between;
-      }
+      .site-header { padding: 0 16px; justify-content: space-between; }
+      .site-header.is-transparent { background: transparent; border-bottom-color: transparent; }
+      .nav-links, .desktop-product-layout { display: none; }
+      .mobile-menu-btn { display: flex; align-items: center; justify-content: center; }
+      .header-brand { position: absolute; left: 50%; transform: translate(-50%, -50%); }
+      .mini-logo-img { height: 28px; }
+      .header-search { position: static; transform: none; }
+      .header-search.is-open .header-search-input { position: absolute; right: 52px; top: 50%; transform: translateY(-50%); width: calc(100vw - 110px); z-index: 120; }
 
-      .site-header.is-transparent {
-        background: transparent;
-        border-bottom-color: transparent;
-      }
+      .catalog-view { padding: 84px 16px 40px; }
+      .category-tabs { gap: 8px; }
+      .category-tab { font-size: 14px; padding-bottom: 2px; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 48px 16px; }
+      .grid-card-media { margin-bottom: 20px; }
+      .grid-card-title { font-size: 13px; font-weight: 300; letter-spacing: -0.04em; line-height: 1.3; }
 
-      .nav-links {
-        display: none;
-      }
-
-      .mobile-menu-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .header-brand {
-        position: absolute;
-        left: 50%;
-        transform: translate(-50%, -50%);
-      }
-
-      .mini-logo-img {
-        height: 28px;
-      }
-
-      .header-search {
-        position: static;
-        transform: none;
-      }
-
-      .header-search.is-open .header-search-input {
-        position: absolute;
-        right: 52px;
-        top: 50%;
-        transform: translateY(-50%);
-        width: calc(100vw - 110px);
-        z-index: 120;
-      }
-
-      .catalog-view {
-        padding: 84px 16px 40px;
-      }
-
-      .category-tabs {
-        gap: 8px 8px;
-      }
-
-      .category-tab {
-        font-size: 14px;
-        padding-bottom: 2px;
-      }
-
-      .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 48px 16px;
-      }
-
-      .grid-card-media {
-        margin-bottom: 20px;
-      }
-
-      .grid-card-title {
-        font-size: 13px;
-        font-weight: 300;
-        letter-spacing: -0.04em;
-        line-height: 1.3;
-      }
-
-      .desktop-product-layout {
-        display: none;
-      }
-
-      .product-view.is-active {
-        padding-top: 0;
-        height: 100vh;
-        height: 100dvh;
-        overflow: hidden;
-      }
-
-      body.is-mobile-reel-open .site-footer {
-        display: none;
-      }
+      .product-view.is-active { padding-top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+      body.is-mobile-reel-open .site-footer { display: none; }
 
       .mobile-reels-feed {
-        display: block;
-        width: 100%;
-        height: 100vh;
-        height: 100dvh;
-        overflow-y: scroll;
-        scroll-snap-type: y mandatory;
-        -webkit-overflow-scrolling: touch;
-        position: relative;
+        display: block; width: 100%; height: 100vh; height: 100dvh;
+        overflow-y: scroll; scroll-snap-type: y mandatory; -webkit-overflow-scrolling: touch; position: relative;
       }
+      .mobile-reels-feed::-webkit-scrollbar, .reel-photos-track::-webkit-scrollbar { display: none; }
 
-      .mobile-reels-feed::-webkit-scrollbar {
-        display: none;
+      .reel-item { position: relative; width: 100%; height: 100vh; height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; background: #ffffff; overflow: hidden; }
+      .reel-photos-track { display: flex; width: 100%; height: 100%; overflow-x: scroll; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+      .reel-photo-slide { position: relative; flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; background: #ffffff; overflow: hidden; }
+
+      /* Размытое отражение фото выше и ниже блока */
+      .reel-photo-bg-top, .reel-photo-bg-bottom {
+        position: absolute; left: -24px; right: -24px;
+        background-size: cover; background-position: center;
+        filter: blur(28px) saturate(1.1); transform: scaleY(-1) scaleX(1.15);
+        pointer-events: none; z-index: 1;
       }
+      .reel-photo-bg-top { top: -24px; height: 76px; }
+      .reel-photo-bg-bottom { bottom: -24px; height: 86px; }
 
-      .reel-item {
-        position: relative;
-        width: 100%;
-        height: 100vh;
-        height: 100dvh;
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
-        background: #ffffff;
-        overflow: hidden;
+      /* Блок фото строго от середины логотипа (32px) до середины свёрнутой капсулы (43px) */
+      .reel-photo-frame {
+        position: absolute; top: 32px; bottom: 43px; left: 0; right: 0;
+        z-index: 2; display: flex; align-items: center; justify-content: center; overflow: hidden;
       }
+      .reel-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-      .reel-photos-track {
-        display: flex;
-        width: 100%;
-        height: 100%;
-        overflow-x: scroll;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-      }
+      .reel-photo-dots { position: absolute; top: 66px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; z-index: 15; pointer-events: none; }
+      .reel-photo-dot { width: 6px; height: 6px; border-radius: 50%; border: 1px solid #000000; background: rgba(255, 255, 255, 0.5); transition: 0.2s ease; }
+      .reel-photo-dot.is-active { background: #000000; transform: scale(1.2); }
 
-      .reel-photos-track::-webkit-scrollbar {
-        display: none;
-      }
+      .reel-exit-btn { position: absolute; top: 74px; left: 14px; z-index: 20; background: none; border: none; padding: 6px; display: flex; align-items: center; justify-content: center; color: #000000; cursor: pointer; }
+      .reel-exit-btn svg { width: 32px; height: 18px; display: block; }
 
-      .reel-photo-slide {
-        flex: 0 0 100%;
-        width: 100%;
-        height: 100%;
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #ffffff;
-      }
-
-      .reel-photo-slide img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        display: block;
-      }
-
-      .reel-photo-dots {
-        position: absolute;
-        top: 66px;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        z-index: 15;
-        pointer-events: none;
-      }
-
-      .reel-photo-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        border: 1px solid #000000;
-        background: rgba(255, 255, 255, 0.5);
-        transition: background 0.2s ease, transform 0.2s ease;
-      }
-
-      .reel-photo-dot.is-active {
-        background: #000000;
-        transform: scale(1.2);
-      }
-
-      .reel-exit-btn {
-        position: absolute;
-        top: 74px;
-        left: 14px;
-        z-index: 20;
-        background: none;
-        border: none;
-        padding: 6px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #000000;
-        cursor: pointer;
-      }
-
-      .reel-exit-btn svg {
-        width: 32px;
-        height: 18px;
-        display: block;
-      }
-
-      /* Наименование товара над нижней капсулой (без подложки) */
       .reel-product-title {
-        position: absolute;
-        left: 16px;
-        right: 68px;
-        bottom: 80px;
-        z-index: 25;
-        padding: 0;
-        background: transparent;
-        font-size: 16px;
-        font-weight: 600;
-        line-height: 1.2;
-        text-transform: uppercase;
-        color: #000000;
-        pointer-events: none;
+        position: absolute; left: 16px; right: 68px; bottom: 80px; z-index: 25; font-size: 16px; font-weight: 600;
+        line-height: 1.2; text-transform: uppercase; color: #000000; pointer-events: none;
         transition: bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       }
-
       .reel-side-actions {
-        position: absolute;
-        right: 14px;
-        bottom: 86px;
-        z-index: 26;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
+        position: absolute; right: 14px; bottom: 86px; z-index: 26; display: flex; flex-direction: column; align-items: center; gap: 8px;
         transition: bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       }
+      .reel-action-btn { background: transparent; border: none; padding: 4px; cursor: pointer; color: #000000; display: flex; align-items: center; justify-content: center; }
+      .reel-action-btn svg { width: 26px; height: 26px; display: block; }
+      .reel-fav-btn.is-liked svg path { fill: #000000; }
 
-      .reel-action-btn {
-        background: transparent;
-        border: none;
-        padding: 4px;
-        cursor: pointer;
-        color: #000000;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: transform 0.2s ease;
-      }
+      .reel-item.is-sheet-open .reel-product-title { bottom: calc(50vh + 36px); bottom: calc(50dvh + 36px); }
+      .reel-item.is-sheet-open .reel-side-actions { bottom: calc(50vh + 38px); bottom: calc(50dvh + 38px); }
 
-      .reel-action-btn:active {
-        transform: scale(0.9);
-      }
-
-      .reel-action-btn svg {
-        width: 26px;
-        height: 26px;
-        display: block;
-      }
-
-      .reel-fav-btn.is-liked svg path {
-        fill: #000000;
-      }
-
-      .reel-item.is-sheet-open .reel-product-title {
-        bottom: calc(50vh + 36px);
-        bottom: calc(50dvh + 36px);
-      }
-
-      .reel-item.is-sheet-open .reel-side-actions {
-        bottom: calc(50vh + 38px);
-        bottom: calc(50dvh + 38px);
-      }
-
-      /* Чёрный треугольник вершиной вниз — движется и появляется как часть анимации блока */
       .reel-collapse-triangle {
-        position: absolute;
-        left: 50%;
-        bottom: 66px;
-        transform: translateX(-50%) scaleY(0.4);
-        transform-origin: bottom center;
-        z-index: 32;
-        background: transparent;
-        border: none;
-        padding: 8px 16px 4px;
-        cursor: pointer;
-        opacity: 0;
-        pointer-events: none;
-        transition:
-          bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.25s ease,
-          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        position: absolute; left: 50%; bottom: 66px; transform: translateX(-50%) scaleY(0.4); transform-origin: bottom center;
+        z-index: 32; background: transparent; border: none; padding: 8px 16px 4px; cursor: pointer; opacity: 0; pointer-events: none;
+        transition: bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       }
+      .reel-item.is-sheet-open .reel-collapse-triangle { bottom: calc(50vh + 18px); bottom: calc(50dvh + 18px); opacity: 1; pointer-events: auto; transform: translateX(-50%) scaleY(1); }
+      .reel-collapse-triangle svg { width: 18px; height: 8px; display: block; }
 
-      .reel-item.is-sheet-open .reel-collapse-triangle {
-        bottom: calc(50vh + 18px);
-        bottom: calc(50dvh + 18px);
-        opacity: 1;
-        pointer-events: auto;
-        transform: translateX(-50%) scaleY(1);
-      }
-
-      .reel-collapse-triangle svg {
-        width: 18px;
-        height: 8px;
-        display: block;
-      }
-
-      /* Вытянутая полоса-капсула, полупрозрачный основной фон */
       .reel-bottom-sheet {
-        position: absolute;
-        left: 16px;
-        right: 16px;
-        bottom: 16px;
-        height: 54px;
-        z-index: 30;
-        background: rgba(159, 157, 135, 0.65);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border: 1px solid #000000;
-        border-radius: 27px;
-        overflow: hidden;
-        overscroll-behavior: contain;
-        touch-action: pan-y;
-        display: flex;
-        flex-direction: column;
-        transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        position: absolute; left: 16px; right: 16px; bottom: 16px; height: 54px; z-index: 30;
+        background: rgba(159, 157, 135, 0.65); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        border: 1px solid #000000; border-radius: 27px; overflow: hidden; overscroll-behavior: contain; touch-action: pan-y;
+        display: flex; flex-direction: column; transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       }
-
-      /* При выборе кнопки блок разворачивается на половину экрана */
-      .reel-item.is-sheet-open .reel-bottom-sheet {
-        height: 50vh;
-        height: 50dvh;
-      }
-
-      /* Три равные колонки внутри фонового блока с отступами */
-      .reel-tabs-bar {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
-        height: 52px;
-        padding: 6px;
-        flex-shrink: 0;
-      }
-
-      /* Вытянутые горизонтальные капсулы на непрозрачном основном фоне (#9F9D87) */
+      .reel-item.is-sheet-open .reel-bottom-sheet { height: 50vh; height: 50dvh; }
+      .reel-tabs-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; height: 52px; padding: 6px; flex-shrink: 0; }
       .reel-tab-btn {
-        width: 100%;
-        height: 100%;
-        border-radius: 20px;
-        background: #9F9D87;
-        border: 1px solid #000000;
-        color: #000000;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+        width: 100%; height: 100%; border-radius: 20px; background: #9F9D87; border: 1px solid #000000;
+        color: #000000; cursor: pointer; display: flex; align-items: center; justify-content: center;
       }
+      .reel-tab-btn svg { width: 18px; height: 18px; display: block; }
+      .reel-tab-btn.is-active { background: #000000; color: #9F9D87; }
+      .reel-sheet-body { flex: 1; overflow-y: auto; padding: 8px 18px 18px; border-top: 1px solid rgba(0, 0, 0, 0.25); font-size: 14px; font-weight: 400; line-height: 1.5; color: #000000; display: none; }
+      .reel-item.is-sheet-open .reel-sheet-body { display: block; }
 
-      .reel-tab-btn:active {
-        transform: scale(0.96);
-      }
-
-      .reel-tab-btn svg {
-        width: 18px;
-        height: 18px;
-        display: block;
-      }
-
-      .reel-tab-btn.is-active {
-        background: #000000;
-        color: #9F9D87;
-      }
-
-      /* Контент внутри раскрытого полупрозрачного блока */
-      .reel-sheet-body {
-        flex: 1;
-        overflow-y: auto;
-        padding: 8px 18px 18px;
-        border-top: 1px solid rgba(0, 0, 0, 0.25);
-        font-size: 14px;
-        font-weight: 400;
-        line-height: 1.5;
-        color: #000000;
-        display: none;
-      }
-
-      .reel-item.is-sheet-open .reel-sheet-body {
-        display: block;
-      }
-
-            .site-footer {
-        padding: 28px 20px 32px;
-      }
-
-      .footer-columns {
-        flex-direction: column;
-        gap: 28px;
-        padding: 28px 0;
-      }
-
-      .footer-col--right {
-        align-items: flex-start;
-        text-align: left;
-      }
-
-      .footer-link {
-        font-size: 17px;
-      }
-
-      .footer-link--sub {
-        font-size: 14px;
-      }
-
-      .footer-bottom {
-        flex-direction: column-reverse;
-        align-items: center;
-        gap: 24px;
-      }
-
-      .footer-top-btn {
-        position: static;
-        transform: none;
-      }
-
-      .footer-legal {
-        width: 100%;
-        text-align: center;
-        font-size: 12px;
-      }
+      .site-footer { padding: 28px 20px 32px; }
+      .footer-columns { flex-direction: column; gap: 28px; padding: 28px 0; }
+      .footer-col--right { align-items: flex-start; text-align: left; }
+      .footer-link { font-size: 17px; }
+      .footer-link--sub { font-size: 14px; }
+      .footer-bottom { flex-direction: column-reverse; align-items: center; gap: 24px; }
+      .footer-top-btn { position: static; transform: none; }
+      .footer-legal { width: 100%; text-align: center; font-size: 12px; }
     }
   </style>
 </head>
+  
 <body>
-
-  <!-- ХЕДЕР -->
   <header class="site-header" id="siteHeader">
     <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-        <line x1="3" y1="7" x2="21" y2="7"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
+        <line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
     </button>
-
-    <a href="index.html" class="header-brand" aria-label="PLATTÓ">
-      <img src="logo.svg" alt="PLATTÓ" class="mini-logo-img" />
-    </a>
-
+    <a href="index.html" class="header-brand" aria-label="PLATTÓ"><img src="logo.svg" alt="PLATTÓ" class="mini-logo-img" /></a>
     <nav class="nav-links">
       <a href="catalog.html" id="headerCatalogLink">КАТАЛОГ</a>
       <a href="about.html">О НАС</a>
       <a href="info.html">ИНФО</a>
     </nav>
-
     <div class="header-search" id="headerSearch">
       <input type="search" class="header-search-input" id="headerSearchInput" placeholder="Поиск по названию..." aria-label="Поиск" />
       <button type="button" class="header-search-btn" id="headerSearchBtn" aria-label="Открыть поиск">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="7"></circle>
-          <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
+          <circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.35" y2="16.35"></line>
         </svg>
       </button>
     </div>
@@ -1106,7 +279,8 @@
     <nav class="mobile-drawer-links">
       <a href="index.html">ГЛАВНАЯ</a>
       <a href="catalog.html" id="drawerCatalogLink">КАТАЛОГ</a>
-      <a href="index.html#about">О НАС</a>
+      <a href="about.html">О НАС</a>
+      <a href="info.html">ИНФО</a>
       <a href="index.html#contacts">КОНТАКТЫ</a>
     </nav>
     <div style="font-size: 13px; opacity: 0.7;">© PLATTÓ Jewellery 2026</div>
@@ -1126,46 +300,24 @@
         <button type="button" class="back-btn" id="desktopBackBtn">← НАЗАД В КАТАЛОГ</button>
         <div class="breadcrumbs" id="desktopBreadcrumbs"></div>
         <h2 class="desktop-product-title" id="desktopTitle"></h2>
-
         <div class="accordion-group">
           <div class="accordion-item is-open">
-            <button type="button" class="accordion-trigger">
-              <span>Описание</span>
-              <span class="accordion-icon">+</span>
-            </button>
-            <div class="accordion-panel">
-              <div class="accordion-content" id="desktopDescription"></div>
-            </div>
+            <button type="button" class="accordion-trigger"><span>Описание</span><span class="accordion-icon">+</span></button>
+            <div class="accordion-panel"><div class="accordion-content" id="desktopDescription"></div></div>
           </div>
-
           <div class="accordion-item">
-            <button type="button" class="accordion-trigger">
-              <span>Характеристики</span>
-              <span class="accordion-icon">+</span>
-            </button>
-            <div class="accordion-panel">
-              <div class="accordion-content" id="desktopSpecs"></div>
-            </div>
+            <button type="button" class="accordion-trigger"><span>Характеристики</span><span class="accordion-icon">+</span></button>
+            <div class="accordion-panel"><div class="accordion-content" id="desktopSpecs"></div></div>
           </div>
-
           <div class="accordion-item">
-            <button type="button" class="accordion-trigger">
-              <span>Купить</span>
-              <span class="accordion-icon">+</span>
-            </button>
-            <div class="accordion-panel">
-              <div class="accordion-content">
-                <div class="buy-links-grid" id="desktopBuyLinks"></div>
-              </div>
-            </div>
+            <button type="button" class="accordion-trigger"><span>Купить</span><span class="accordion-icon">+</span></button>
+            <div class="accordion-panel"><div class="accordion-content"><div class="buy-links-grid" id="desktopBuyLinks"></div></div></div>
           </div>
         </div>
       </div>
 
       <div class="desktop-product-gallery" id="desktopGalleryWrap">
-        <div class="desktop-h-carousel">
-          <div class="desktop-h-track" id="desktopHTrack"></div>
-        </div>
+        <div class="desktop-h-carousel"><div class="desktop-h-track" id="desktopHTrack"></div></div>
         <div class="desktop-h-dots" id="desktopHDots"></div>
       </div>
     </div>
@@ -1173,14 +325,9 @@
     <div class="mobile-reels-feed" id="mobileReelsFeed"></div>
   </section>
 
-    <!-- Полноэкранный футер (как на главной странице) -->
   <footer class="site-footer" id="footerSection">
-    <div class="footer-logo-wrap">
-      <img src="logo.svg" alt="PLATTÓ" class="footer-logo-img">
-    </div>
-
+    <div class="footer-logo-wrap"><img src="logo.svg" alt="PLATTÓ" class="footer-logo-img"></div>
     <div class="footer-columns">
-      <!-- Левая колонка: Каталог и категории -->
       <nav class="footer-col footer-col--left" aria-label="Категории каталога">
         <a href="catalog.html" class="footer-link" id="footerCatalogLink" data-cat="all">КАТАЛОГ</a>
         <a href="#necklaces" class="footer-link footer-link--sub" data-cat="necklaces">КОЛЬЕ</a>
@@ -1189,8 +336,6 @@
         <a href="#bracelets" class="footer-link footer-link--sub" data-cat="bracelets">БРАСЛЕТЫ</a>
         <a href="#earrings" class="footer-link footer-link--sub" data-cat="earrings">СЕРЬГИ</a>
       </nav>
-
-      <!-- Правая колонка: Информация и соцсети -->
       <nav class="footer-col footer-col--right" aria-label="Информация">
         <a href="index.html#contacts" class="footer-link">КОНТАКТЫ</a>
         <a href="index.html#about" class="footer-link">О НАС</a>
@@ -1199,23 +344,16 @@
         <a href="#" target="_blank" rel="noopener noreferrer" class="footer-link">ИНСТАГРАМ</a>
       </nav>
     </div>
-
     <div class="footer-bottom">
-      <div class="footer-legal">
-        © Platto (Платто) 2026.<br>
-        ИП Козлов Олег Игоревич, ИНН 772970872862
-      </div>
-
+      <div class="footer-legal">© Platto (Платто) 2026.<br>ИП Козлов Олег Игоревич, ИНН 772970872862</div>
       <button type="button" class="back-to-top-btn footer-top-btn" id="footerBackToTopBtn" aria-label="Вернуться в начало страницы">
         <svg class="back-to-top-arrow" viewBox="0 0 14 36" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-          <line x1="7" y1="36" x2="7" y2="2"></line>
-          <polyline points="2,7 7,1.5 12,7"></polyline>
+          <line x1="7" y1="36" x2="7" y2="2"></line><polyline points="2,7 7,1.5 12,7"></polyline>
         </svg>
         <span>ВВЕРХ</span>
       </button>
     </div>
   </footer>
-  
   <script>
     const DEFAULT_STORE_DATA = {
       categories: [
@@ -1225,43 +363,31 @@
         { id: 'bracelets', name: 'Браслеты' },
         { id: 'earrings', name: 'Серьги' }
       ],
-      contacts: {
-        phone: '+7 989 845 99 88',
-        telegram: 'https://t.me',
-        max: 'https://max.ru'
-      },
+      contacts: { phone: '+7 989 845 99 88', telegram: 'https://t.me', max: 'https://max.ru' },
       products: [
         {
-          id: 'p1',
-          categoryId: 'necklaces',
-          title: 'Колье Sculpted Bone',
+          id: 'p1', categoryId: 'necklaces', title: 'Колье Sculpted Bone',
           description: 'Скульптурное колье ручной работы из серебра 925 пробы с органической фактурой.',
           specs: 'Материал: Серебро 925 пробы\nПокрытие: Родий / Позолота 18К\nВес: 14.2 г\nДлина цепи: 42–47 см',
           photos: ['contentphoto-1.jpg', 'pendant-gold-%26103702.jpg'],
           links: { wb: 'https://wildberries.ru', ozon: 'https://ozon.ru', lamoda: '' }
         },
         {
-          id: 'p2',
-          categoryId: 'rings',
-          title: 'Кольцо Raw Signet',
+          id: 'p2', categoryId: 'rings', title: 'Кольцо Raw Signet',
           description: 'Массивное кольцо-печатка с неровными краями, отлитое вручную.',
           specs: 'Материал: Серебро 925 пробы\nВес: 9.8 г\nРазмеры: 16.5 – 19.5',
           photos: ['contentphoto-ring.jpg', 'contentphoto-ring-2.jpg'],
           links: { wb: 'https://wildberries.ru', ozon: '', lamoda: 'https://lamoda.ru' }
         },
         {
-          id: 'p3',
-          categoryId: 'bracelets',
-          title: 'Браслет Fluid Link',
+          id: 'p3', categoryId: 'bracelets', title: 'Браслет Fluid Link',
           description: 'Браслет со звеньями плавной формы и фирменной застёжкой PLATTÓ.',
           specs: 'Материал: Серебро 925 пробы\nДлина: 17–20 см\nРучная полировка',
           photos: ['contentphoto-bracelet.jpeg', 'contentphoto-bracelet-2.jpg'],
           links: { wb: '', ozon: 'https://ozon.ru', lamoda: '' }
         },
         {
-          id: 'p4',
-          categoryId: 'earrings',
-          title: 'Серьги Drop Form',
+          id: 'p4', categoryId: 'earrings', title: 'Серьги Drop Form',
           description: 'Лёгкие пустотелые серьги с зеркальной поверхностью.',
           specs: 'Материал: Серебро 925 пробы\nЗастёжка: Конго\nВес пары: 6.4 г',
           photos: ['contentphoto-earrings.jpg', 'contentphoto-earrings-2.jpg'],
@@ -1271,26 +397,23 @@
     };
 
     function loadStoreData() {
-      try {
-        const saved = localStorage.getItem('platto_store_data');
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
+      try { const saved = localStorage.getItem('platto_store_data'); if (saved) return JSON.parse(saved); } catch (e) {}
       return DEFAULT_STORE_DATA;
     }
 
     function loadFavorites() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem('platto_favorites') || '[]');
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
+      try { const parsed = JSON.parse(localStorage.getItem('platto_favorites') || '[]'); return Array.isArray(parsed) ? parsed : []; } catch (e) { return []; }
     }
 
     function saveFavorites(list) {
-      try {
-        localStorage.setItem('platto_favorites', JSON.stringify(list));
-      } catch (e) {}
+      try { localStorage.setItem('platto_favorites', JSON.stringify(list)); } catch (e) {}
+    }
+
+    function updateUrlHash(hashValue) {
+      const clean = hashValue ? `#${hashValue}` : '';
+      if (window.location.hash !== clean) {
+        history.replaceState(null, '', `${window.location.pathname}${window.location.search}${clean}`);
+      }
     }
 
     const storeData = loadStoreData();
@@ -1303,12 +426,11 @@
     const productView = document.getElementById('productView');
     const categoryTabsEl = document.getElementById('categoryTabs');
     const productsGridEl = document.getElementById('productsGrid');
-
+    
     function buildBuyChannelsHTML(product) {
       const links = product.links || {};
       const contacts = storeData.contacts || DEFAULT_STORE_DATA.contacts;
       let html = '';
-
       if (links.wb) html += `<a href="${links.wb}" target="_blank" rel="noopener" class="buy-channel-btn"><span>WILDBERRIES</span><span>→</span></a>`;
       if (links.ozon) html += `<a href="${links.ozon}" target="_blank" rel="noopener" class="buy-channel-btn"><span>OZON</span><span>→</span></a>`;
       if (links.lamoda) html += `<a href="${links.lamoda}" target="_blank" rel="noopener" class="buy-channel-btn"><span>LAMODA</span><span>→</span></a>`;
@@ -1329,7 +451,6 @@
       });
     }
 
-        // Скрытие хедера при прокрутке до футера и кнопка «ВВЕРХ»
     const footerSection = document.getElementById('footerSection');
     const footerBackToTopBtn = document.getElementById('footerBackToTopBtn');
 
@@ -1340,18 +461,13 @@
     }
 
     window.addEventListener('scroll', updateCatalogHeaderVisibility, { passive: true });
+    if (footerBackToTopBtn) footerBackToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    if (footerBackToTopBtn) {
-      footerBackToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
-
-    // Переключение категорий прямо из левой колонки футера
     document.querySelectorAll('#footerSection .footer-col--left a[data-cat]').forEach((link) => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
         activeCategory = link.dataset.cat;
+        updateUrlHash(activeCategory === 'all' ? '' : activeCategory);
         if (productView.classList.contains('is-active')) closeProductCard();
         renderCategoryTabs();
         renderCatalogGrid();
@@ -1365,10 +481,10 @@
         html += `<button type="button" class="category-tab ${activeCategory === cat.id ? 'is-active' : ''}" data-cat="${cat.id}">${cat.name}</button>`;
       });
       categoryTabsEl.innerHTML = html;
-
       categoryTabsEl.querySelectorAll('.category-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeCategory = btn.dataset.cat;
+          updateUrlHash(activeCategory === 'all' ? '' : activeCategory);
           renderCategoryTabs();
           renderCatalogGrid();
         });
@@ -1381,35 +497,26 @@
         productsGridEl.innerHTML = `<div style="grid-column: 1/-1; padding: 40px 0; opacity: 0.6;">Товары не найдены</div>`;
         return;
       }
-
       productsGridEl.innerHTML = items.map((item) => `
         <article class="grid-card" data-id="${item.id}">
-          <div class="grid-card-media">
-            <img src="${(item.photos && item.photos[0]) || ''}" alt="${item.title}">
-          </div>
+          <div class="grid-card-media"><img src="${(item.photos && item.photos[0]) || ''}" alt="${item.title}"></div>
           <h3 class="grid-card-title">${item.title}</h3>
         </article>
       `).join('');
-
       productsGridEl.querySelectorAll('.grid-card').forEach((card) => {
         card.addEventListener('click', () => openProductCard(card.dataset.id));
       });
     }
-    let hSlideIndex = 0;
-    let hTotalSlides = 0;
-    let hWheelLock = false;
 
+    let hSlideIndex = 0, hTotalSlides = 0, hWheelLock = false;
     function goToDesktopSlide(idx) {
       if (hTotalSlides === 0) return;
       hSlideIndex = (idx + hTotalSlides) % hTotalSlides;
-      const track = document.getElementById('desktopHTrack');
-      const dots = document.querySelectorAll('.desktop-h-dot');
-      track.style.transform = `translateX(-${hSlideIndex * 100}%)`;
-      dots.forEach((d, i) => d.classList.toggle('is-active', i === hSlideIndex));
+      document.getElementById('desktopHTrack').style.transform = `translateX(-${hSlideIndex * 100}%)`;
+      document.querySelectorAll('.desktop-h-dot').forEach((d, i) => d.classList.toggle('is-active', i === hSlideIndex));
     }
 
-    const galleryWrap = document.getElementById('desktopGalleryWrap');
-    galleryWrap.addEventListener('wheel', (e) => {
+    document.getElementById('desktopGalleryWrap').addEventListener('wheel', (e) => {
       if (hTotalSlides <= 1) return;
       e.preventDefault();
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
@@ -1424,13 +531,14 @@
       const product = filtered.find((p) => p.id === productId) || storeData.products.find((p) => p.id === productId);
       if (!product) return;
 
+      updateUrlHash(product.id);
       const catObj = storeData.categories.find((c) => c.id === product.categoryId);
       const catName = catObj ? catObj.name : 'Каталог';
 
       document.getElementById('desktopBreadcrumbs').innerHTML = `
-        <span class="crumb-link" id="crumbHome">Главная</span> / 
-        <span class="crumb-link" id="crumbCatalog">Каталог</span> / 
-        <span class="crumb-link" id="crumbCat">${catName}</span> / 
+        <span class="crumb-link" id="crumbHome">Главная</span> /
+        <span class="crumb-link" id="crumbCatalog">Каталог</span> /
+        <span class="crumb-link" id="crumbCat">${catName}</span> /
         <span>${product.title}</span>
       `;
       document.getElementById('desktopTitle').textContent = product.title;
@@ -1445,96 +553,59 @@
       const hTrack = document.getElementById('desktopHTrack');
       const hDots = document.getElementById('desktopHDots');
       hTrack.style.transform = 'translateX(0)';
-      hTrack.innerHTML = photos.map((src) => `
-        <div class="desktop-h-slide">
-          <img src="${src}" alt="${product.title}">
-        </div>
-      `).join('');
-
-      hDots.innerHTML = photos.length > 1
-        ? photos.map((_, i) => `<button type="button" class="desktop-h-dot ${i === 0 ? 'is-active' : ''}" data-hidx="${i}" aria-label="Фото ${i + 1}"></button>`).join('')
-        : '';
-
-      hDots.querySelectorAll('.desktop-h-dot').forEach((dot) => {
-        dot.addEventListener('click', () => goToDesktopSlide(Number(dot.dataset.hidx)));
-      });
+      hTrack.innerHTML = photos.map((src) => `<div class="desktop-h-slide"><img src="${src}" alt="${product.title}"></div>`).join('');
+      hDots.innerHTML = photos.length > 1 ? photos.map((_, i) => `<button type="button" class="desktop-h-dot ${i === 0 ? 'is-active' : ''}" data-hidx="${i}"></button>`).join('') : '';
+      hDots.querySelectorAll('.desktop-h-dot').forEach((dot) => dot.addEventListener('click', () => goToDesktopSlide(Number(dot.dataset.hidx))));
 
       document.getElementById('crumbHome').onclick = () => window.location.href = 'index.html';
       document.getElementById('crumbCatalog').onclick = closeProductCard;
       document.getElementById('crumbCat').onclick = () => {
         activeCategory = product.categoryId;
-        closeProductCard();
+        renderCategoryTabs(); renderCatalogGrid(); closeProductCard();
       };
-
+      
       const reelsFeed = document.getElementById('mobileReelsFeed');
       reelsFeed.innerHTML = filtered.map((item) => {
         const itemPhotos = item.photos && item.photos.length ? item.photos : [''];
         const isLiked = favorites.includes(item.id);
         return `
           <div class="reel-item" data-product-id="${item.id}">
-            ${itemPhotos.length > 1 ? `
-              <div class="reel-photo-dots">
-                ${itemPhotos.map((_, idx) => `<div class="reel-photo-dot ${idx === 0 ? 'is-active' : ''}"></div>`).join('')}
-              </div>
-            ` : ''}
-
-            <button type="button" class="reel-exit-btn" aria-label="Назад в каталог">
-              <svg viewBox="0 0 32 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="30" y1="9" x2="2" y2="9"></line>
-                <polyline points="9 2 2 9 9 16"></polyline>
+            ${itemPhotos.length > 1 ? `<div class="reel-photo-dots">${itemPhotos.map((_, idx) => `<div class="reel-photo-dot ${idx === 0 ? 'is-active' : ''}"></div>`).join('')}</div>` : ''}
+            <button type="button" class="reel-exit-btn" aria-label="Назад">
+              <svg viewBox="0 0 32 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="30" y1="9" x2="2" y2="9"></line><polyline points="8,3 2,9 8,15"></polyline>
               </svg>
             </button>
-
             <div class="reel-photos-track">
-              ${itemPhotos.map((src) => `<div class="reel-photo-slide"><img src="${src}" alt="${item.title}"></div>`).join('')}
+              ${itemPhotos.map((src) => `
+                <div class="reel-photo-slide">
+                  <div class="reel-photo-bg-top" style="background-image: url('${src}');"></div>
+                  <div class="reel-photo-frame"><img src="${src}" alt="${item.title}"></div>
+                  <div class="reel-photo-bg-bottom" style="background-image: url('${src}');"></div>
+                </div>
+              `).join('')}
             </div>
-
             <div class="reel-product-title">${item.title}</div>
-
             <div class="reel-side-actions">
-              <button type="button" class="reel-action-btn reel-fav-btn ${isLiked ? 'is-liked' : ''}" aria-label="Добавить в избранное">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              <button type="button" class="reel-action-btn reel-fav-btn ${isLiked ? 'is-liked' : ''}" aria-label="В избранное">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20.5C12 20.5 3.5 14.8 3.5 8.8C3.5 6.1 5.6 4 8.2 4C9.8 4 11.2 4.8 12 6.1C12.8 4.8 14.2 4 15.8 4C18.4 4 20.5 6.1 20.5 8.8C20.5 14.8 12 20.5 12 20.5Z"></path>
                 </svg>
               </button>
-
-              <button type="button" class="reel-action-btn reel-share-btn" aria-label="Поделиться товаром">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="22" y1="2" x2="11" y2="13"></line>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              <button type="button" class="reel-action-btn reel-share-btn" aria-label="Поделиться">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 4L3 11.2L10.2 14L13 21.2L21 4Z"></path><line x1="10.2" y1="14" x2="21" y2="4"></line>
                 </svg>
               </button>
             </div>
-
-            <button type="button" class="reel-collapse-triangle" aria-label="Свернуть описание">
-              <svg viewBox="0 0 18 4" fill="#000000">
-                <polygon points="0,0 18,0 9,4"></polygon>
-              </svg>
+            <button type="button" class="reel-collapse-triangle" aria-label="Свернуть">
+              <svg viewBox="0 0 18 8" fill="none"><path d="M1 1.5L9 6.5L17 1.5" stroke="#000000" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-
             <div class="reel-bottom-sheet">
               <div class="reel-tabs-bar">
-                <button type="button" class="reel-tab-btn" data-tab="desc" aria-label="Описание">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 20h9"></path>
-                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-                  </svg>
-                </button>
-
-                <button type="button" class="reel-tab-btn" data-tab="specs" aria-label="Характеристики">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle>
-                    <line x1="12" y1="10.5" x2="12" y2="18.5"></line>
-                  </svg>
-                </button>
-
-
-                <button type="button" class="reel-tab-btn" data-tab="buy" aria-label="Купить">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M8 20V4h5.5a4.5 4.5 0 0 1 0 9H6"></path>
-                    <line x1="6" y1="16.5" x2="14" y2="16.5"></line>
-                  </svg>
-                </button>
+                <button type="button" class="reel-tab-btn" data-tab="desc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="10" x2="20" y2="10"></line><line x1="4" y1="14" x2="17" y2="14"></line><line x1="4" y1="18" x2="12" y2="18"></line></svg></button>
+                <button type="button" class="reel-tab-btn" data-tab="specs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="7" r="1" fill="currentColor"></circle><line x1="9" y1="7" x2="20" y2="7"></line><circle cx="5" cy="12" r="1" fill="currentColor"></circle><line x1="9" y1="12" x2="20" y2="12"></line><circle cx="5" cy="17" r="1" fill="currentColor"></circle><line x1="9" y1="17" x2="20" y2="17"></line></svg></button>
+                <button type="button" class="reel-tab-btn" data-tab="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg></button>
               </div>
               <div class="reel-sheet-body"></div>
             </div>
@@ -1552,40 +623,19 @@
         const favBtn = reel.querySelector('.reel-fav-btn');
         const shareBtn = reel.querySelector('.reel-share-btn');
 
-        reel.querySelector('.reel-exit-btn').addEventListener('click', (e) => {
-          e.stopPropagation();
-          closeProductCard();
-        });
-
+        reel.querySelector('.reel-exit-btn').addEventListener('click', (e) => { e.stopPropagation(); closeProductCard(); });
         favBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           const idx = favorites.indexOf(itemData.id);
-          if (idx === -1) {
-            favorites.push(itemData.id);
-            favBtn.classList.add('is-liked');
-          } else {
-            favorites.splice(idx, 1);
-            favBtn.classList.remove('is-liked');
-          }
+          if (idx === -1) { favorites.push(itemData.id); favBtn.classList.add('is-liked'); }
+          else { favorites.splice(idx, 1); favBtn.classList.remove('is-liked'); }
           saveFavorites(favorites);
         });
-
         shareBtn.addEventListener('click', async (e) => {
           e.stopPropagation();
           const shareUrl = `${window.location.origin}${window.location.pathname}#${itemData.id}`;
-          if (navigator.share) {
-            try {
-              await navigator.share({
-                title: `${itemData.title} — PLATTÓ Jewellery`,
-                text: itemData.description || itemData.title,
-                url: shareUrl
-              });
-            } catch (err) {}
-          } else if (navigator.clipboard) {
-            try {
-              await navigator.clipboard.writeText(shareUrl);
-            } catch (err) {}
-          }
+          if (navigator.share) { try { await navigator.share({ title: `${itemData.title} — PLATTÓ Jewellery`, text: itemData.description || itemData.title, url: shareUrl }); } catch (err) {} }
+          else if (navigator.clipboard) { try { await navigator.clipboard.writeText(shareUrl); } catch (err) {} }
         });
 
         track.addEventListener('scroll', () => {
@@ -1599,88 +649,38 @@
             const tab = btn.dataset.tab;
             const alreadyActive = btn.classList.contains('is-active');
             tabBtns.forEach((b) => b.classList.remove('is-active'));
-
-            if (alreadyActive) {
-              reel.classList.remove('is-sheet-open');
-              return;
-            }
-
+            if (alreadyActive) { reel.classList.remove('is-sheet-open'); return; }
             btn.classList.add('is-active');
-            if (tab === 'desc') {
-              sheetBody.textContent = itemData.description || '';
-            } else if (tab === 'specs') {
-              sheetBody.innerHTML = (itemData.specs || '').replace(/\n/g, '<br>');
-            } else if (tab === 'buy') {
-              sheetBody.innerHTML = `<div class="buy-links-grid">${buildBuyChannelsHTML(itemData)}</div>`;
-            }
+            if (tab === 'desc') sheetBody.textContent = itemData.description || '';
+            else if (tab === 'specs') sheetBody.innerHTML = (itemData.specs || '').replace(/\n/g, '<br>');
+            else if (tab === 'buy') sheetBody.innerHTML = `<div class="buy-links-grid">${buildBuyChannelsHTML(itemData)}</div>`;
             reel.classList.add('is-sheet-open');
           });
         });
 
-        const collapseTriangle = reel.querySelector('.reel-collapse-triangle');
-
-        const closeSheet = () => {
-          reel.classList.remove('is-sheet-open');
-          tabBtns.forEach((b) => b.classList.remove('is-active'));
-        };
-
-        let sheetTouchStartY = 0;
-        let sheetStartScrollTop = 0;
-
-        sheet.addEventListener('touchstart', (e) => {
-          if (!reel.classList.contains('is-sheet-open')) return;
-          sheetTouchStartY = e.touches[0].clientY;
-          sheetStartScrollTop = sheetBody.scrollTop;
-        }, { passive: true });
-
+        const closeSheet = () => { reel.classList.remove('is-sheet-open'); tabBtns.forEach((b) => b.classList.remove('is-active')); };
+        let sheetTouchStartY = 0, sheetStartScrollTop = 0;
+        sheet.addEventListener('touchstart', (e) => { if (reel.classList.contains('is-sheet-open')) { sheetTouchStartY = e.touches[0].clientY; sheetStartScrollTop = sheetBody.scrollTop; } }, { passive: true });
         sheet.addEventListener('touchmove', (e) => {
           if (!reel.classList.contains('is-sheet-open')) return;
-          const deltaY = e.touches[0].clientY - sheetTouchStartY;
-
-          // Блокируем прокрутку ленты/экрана, если тянем вниз из верхней точки текста или по панели кнопок
-          if (deltaY > 0 && (sheetStartScrollTop <= 0 || !sheetBody.contains(e.target))) {
-            if (e.cancelable) e.preventDefault();
-          }
+          if (e.touches[0].clientY - sheetTouchStartY > 0 && (sheetStartScrollTop <= 0 || !sheetBody.contains(e.target)) && e.cancelable) e.preventDefault();
         }, { passive: false });
-
         sheet.addEventListener('touchend', (e) => {
-          if (!reel.classList.contains('is-sheet-open')) return;
-          const deltaY = e.changedTouches[0].clientY - sheetTouchStartY;
-
-          if (deltaY > 45 && (sheetStartScrollTop <= 0 || !sheetBody.contains(e.target))) {
-            closeSheet();
-          }
+          if (reel.classList.contains('is-sheet-open') && e.changedTouches[0].clientY - sheetTouchStartY > 45 && (sheetStartScrollTop <= 0 || !sheetBody.contains(e.target))) closeSheet();
         }, { passive: true });
 
-        collapseTriangle.addEventListener('click', (e) => {
-          e.stopPropagation();
-          closeSheet();
-        });
-
-        collapseTriangle.addEventListener('click', (e) => {
-          e.stopPropagation();
-          closeSheet();
-        });
-
-        reel.addEventListener('click', (e) => {
-          if (reel.classList.contains('is-sheet-open') && !sheet.contains(e.target)) {
-            closeSheet();
-          }
-        });
-
+        reel.querySelector('.reel-collapse-triangle').addEventListener('click', (e) => { e.stopPropagation(); closeSheet(); });
+        reel.addEventListener('click', (e) => { if (reel.classList.contains('is-sheet-open') && !sheet.contains(e.target)) closeSheet(); });
       });
 
-      // Автоматическое сворачивание блока с информацией при перелистывании на другой товар
-      let lastActiveReelIdx = filtered.findIndex((p) => p.id === product.id);
-      if (lastActiveReelIdx < 0) lastActiveReelIdx = 0;
-
+      let lastActiveReelIdx = Math.max(0, filtered.findIndex((p) => p.id === product.id));
       reelsFeed.onscroll = () => {
         const reelHeight = reelsFeed.clientHeight;
         if (!reelHeight) return;
-
         const currentIdx = Math.round(reelsFeed.scrollTop / reelHeight);
         if (currentIdx !== lastActiveReelIdx) {
           lastActiveReelIdx = currentIdx;
+          if (filtered[currentIdx]) updateUrlHash(filtered[currentIdx].id);
           reelsFeed.querySelectorAll('.reel-item.is-sheet-open').forEach((openReel) => {
             openReel.classList.remove('is-sheet-open');
             openReel.querySelectorAll('.reel-tab-btn').forEach((b) => b.classList.remove('is-active'));
@@ -1691,6 +691,7 @@
       catalogView.style.display = 'none';
       productView.classList.add('is-active');
       siteHeader.classList.add('is-transparent');
+      siteHeader.classList.remove('is-hidden');
       document.body.classList.add('is-mobile-reel-open');
       window.scrollTo(0, 0);
 
@@ -1703,84 +704,48 @@
       siteHeader.classList.remove('is-transparent');
       document.body.classList.remove('is-mobile-reel-open');
       catalogView.style.display = 'block';
+      updateUrlHash(activeCategory === 'all' ? '' : activeCategory);
       window.scrollTo(0, 0);
+      updateCatalogHeaderVisibility();
     }
 
-    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
-      trigger.addEventListener('click', () => trigger.parentElement.classList.toggle('is-open'));
-    });
-
+    document.querySelectorAll('.accordion-trigger').forEach((t) => t.addEventListener('click', () => t.parentElement.classList.toggle('is-open')));
     document.getElementById('desktopBackBtn').addEventListener('click', closeProductCard);
 
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
-    const mobileDrawerClose = document.getElementById('mobileDrawerClose');
-
-    mobileMenuBtn.addEventListener('click', () => mobileDrawer.classList.add('is-open'));
-    mobileDrawerClose.addEventListener('click', () => mobileDrawer.classList.remove('is-open'));
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileDrawer.classList.add('is-open'));
+    document.getElementById('mobileDrawerClose').addEventListener('click', () => mobileDrawer.classList.remove('is-open'));
     document.getElementById('drawerCatalogLink').addEventListener('click', (e) => {
-      e.preventDefault();
-      mobileDrawer.classList.remove('is-open');
-      closeProductCard();
+      e.preventDefault(); mobileDrawer.classList.remove('is-open'); if (productView.classList.contains('is-active')) closeProductCard();
     });
 
-    const headerCatalogLink = document.getElementById('headerCatalogLink');
-    if (headerCatalogLink) {
-      headerCatalogLink.addEventListener('click', (e) => {
-        if (productView.classList.contains('is-active')) {
-          e.preventDefault();
-          closeProductCard();
-        }
-      });
-    }
-
-    const footerCatalogLink = document.getElementById('footerCatalogLink');
-    if (footerCatalogLink) {
-      footerCatalogLink.addEventListener('click', (e) => {
-        if (productView.classList.contains('is-active')) {
-          e.preventDefault();
-          closeProductCard();
-        }
-      });
-    }
-
-    document.querySelectorAll('a[href="#info"]').forEach((link) => {
-      link.addEventListener('click', (e) => e.preventDefault());
+    ['headerCatalogLink', 'footerCatalogLink'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', (e) => { if (productView.classList.contains('is-active')) { e.preventDefault(); closeProductCard(); } });
     });
 
     const searchBox = document.getElementById('headerSearch');
-    const searchBtn = document.getElementById('headerSearchBtn');
     const searchInput = document.getElementById('headerSearchInput');
-
-    searchBtn.addEventListener('click', (e) => {
+    document.getElementById('headerSearchBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      const isOpen = searchBox.classList.toggle('is-open');
-      if (isOpen) {
-        searchInput.focus();
-      } else {
-        searchInput.value = '';
-        searchQuery = '';
-        renderCatalogGrid();
-      }
+      if (searchBox.classList.toggle('is-open')) searchInput.focus();
+      else { searchInput.value = ''; searchQuery = ''; renderCatalogGrid(); }
     });
-
     searchInput.addEventListener('input', () => {
       searchQuery = searchInput.value.trim();
       if (productView.classList.contains('is-active')) closeProductCard();
       renderCatalogGrid();
     });
 
-    const initialHash = window.location.hash.replace('#', '');
-    if (storeData.categories.some((c) => c.id === initialHash)) {
-      activeCategory = initialHash;
-    }
-    
+    const initialHash = decodeURIComponent(window.location.hash.replace('#', ''));
+    const initialProduct = storeData.products.find((p) => p.id === initialHash);
+    if (storeData.categories.some((c) => c.id === initialHash)) activeCategory = initialHash;
+    else if (initialProduct) activeCategory = initialProduct.categoryId || 'all';
+
     renderCategoryTabs();
     renderCatalogGrid();
-
-    if (storeData.products.some((p) => p.id === initialHash)) {
-      openProductCard(initialHash);
-    }
+    if (initialProduct) openProductCard(initialProduct.id);
   </script>
 </body>
 </html>
+
