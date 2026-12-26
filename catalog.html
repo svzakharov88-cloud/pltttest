@@ -182,7 +182,7 @@
       .reel-photo-bg-top, .reel-photo-bg-bottom {
         position: absolute; left: -24px; right: -24px;
         background-size: cover; background-position: center;
-        filter: blur(14px) saturate(1.1) brightness(0.7); transform: scaleY(-1) scaleX(1.15);
+        filter: blur(14px) saturate(1.1) brightness(0.8); transform: scaleY(-1) scaleX(1.15);
         pointer-events: none; z-index: 1;
       }
       .reel-photo-bg-top { top: -24px; height: 76px; }
@@ -414,7 +414,11 @@
     }
 
     function updateUrlHash(hashValue) {
-      const clean = hashValue ? `#${hashValue}` : '';
+      let target = hashValue || '';
+      if (productView && productView.classList.contains('is-active') && target) {
+        target = `${activeCategory}/${target}`;
+      }
+      const clean = target ? `#${target}` : '';
       if (window.location.hash !== clean) {
         history.replaceState(null, '', `${window.location.pathname}${window.location.search}${clean}`);
       }
@@ -535,7 +539,6 @@
       const product = filtered.find((p) => p.id === productId) || storeData.products.find((p) => p.id === productId);
       if (!product) return;
 
-      updateUrlHash(product.id);
       const catObj = storeData.categories.find((c) => c.id === product.categoryId);
       const catName = catObj ? catObj.name : 'Каталог';
 
@@ -694,6 +697,7 @@
 
       catalogView.style.display = 'none';
       productView.classList.add('is-active');
+      updateUrlHash(product.id);
       siteHeader.classList.add('is-transparent');
       siteHeader.classList.remove('is-hidden');
       document.body.classList.add('is-mobile-reel-open');
@@ -742,9 +746,26 @@
     });
 
     const initialHash = decodeURIComponent(window.location.hash.replace('#', ''));
-    const initialProduct = storeData.products.find((p) => p.id === initialHash);
-    if (storeData.categories.some((c) => c.id === initialHash)) activeCategory = initialHash;
-    else if (initialProduct) activeCategory = initialProduct.categoryId || 'all';
+    let initialCat = null;
+    let initialProductId = null;
+
+    if (initialHash.includes('/')) {
+      const parts = initialHash.split('/');
+      initialCat = parts[0];
+      initialProductId = parts[1];
+    } else if (initialHash === 'all' || storeData.categories.some((c) => c.id === initialHash)) {
+      initialCat = initialHash;
+    } else if (initialHash) {
+      initialProductId = initialHash;
+    }
+
+    const initialProduct = initialProductId ? storeData.products.find((p) => p.id === initialProductId) : null;
+
+    if (initialCat === 'all' || storeData.categories.some((c) => c.id === initialCat)) {
+      activeCategory = initialCat;
+    } else if (initialProduct) {
+      activeCategory = initialProduct.categoryId || 'all';
+    }
 
     renderCategoryTabs();
     renderCatalogGrid();
