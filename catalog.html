@@ -63,6 +63,7 @@
       text-transform: uppercase; color: rgba(0, 0, 0, 0.5); cursor: pointer; padding-bottom: 4px;
       border-bottom: 1.5px solid transparent; transition: 0.2s ease;
     }
+    
     .category-tab:hover, .category-tab.is-active { color: #000000; border-bottom-color: #000000; }
     .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; }
     .grid-card { display: flex; flex-direction: column; cursor: pointer; text-decoration: none; color: #000; }
@@ -91,6 +92,7 @@
       width: 100%; padding: 18px 0; background: none; border: none; display: flex; justify-content: space-between; align-items: center;
       font-family: inherit; font-size: 18px; font-weight: 300; text-transform: uppercase; color: #000000; cursor: pointer; text-align: left;
     }
+    
     .accordion-icon { font-size: 20px; font-weight: 200; transition: transform 0.3s ease; }
     .accordion-item.is-open .accordion-icon { transform: rotate(45deg); }
     .accordion-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -103,9 +105,11 @@
       background: rgba(255, 255, 255, 0.35); text-decoration: none; color: #000000; font-size: 14px; font-weight: 400;
       letter-spacing: 0.04em; text-transform: uppercase; transition: background 0.2s ease, color 0.2s ease;
     }
+    
     .buy-channel-btn:hover { background: #000000; color: #ffffff; }
 
     .desktop-product-gallery { position: relative; width: 54%; height: 100%; padding: 28px 32px 54px; background: #9F9D87; display: flex; align-items: center; justify-content: center; }
+   
     /* Пропорция кадра зафиксирована под мобильный блок (1 : 1.97) */
     .desktop-h-carousel {
       position: relative; height: 100%; width: auto; max-width: 100%; aspect-ratio: 1 / 1.97;
@@ -178,7 +182,7 @@
       .reel-photo-bg-top, .reel-photo-bg-bottom {
         position: absolute; left: -24px; right: -24px;
         background-size: cover; background-position: center;
-        filter: blur(14px) saturate(1.1); transform: scaleY(-1) scaleX(1.15);
+        filter: blur(14px) saturate(1.1) brightness(0.7); transform: scaleY(-1) scaleX(1.15);
         pointer-events: none; z-index: 1;
       }
       .reel-photo-bg-top { top: -24px; height: 76px; }
